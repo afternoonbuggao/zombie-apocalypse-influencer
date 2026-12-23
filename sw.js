@@ -1,5 +1,5 @@
 // แก้เกมแล้วอัปโหลดใหม่: แอปโหลดของใหม่เองเมื่อมีเน็ต ถ้าไม่มีเน็ตจะใช้ชุดที่เก็บไว้
-const C='zombie-v5',F=['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts/itim-latin-400-normal.woff2', 'fonts/itim-thai-400-normal.woff2', 'fonts/mali-latin-400-normal.woff2', 'fonts/mali-latin-600-normal.woff2', 'fonts/mali-thai-400-normal.woff2', 'fonts/mali-thai-600-normal.woff2'];
+const C='zombie-v6',F=['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts/itim-latin-400-normal.woff2', 'fonts/itim-thai-400-normal.woff2', 'fonts/mali-latin-400-normal.woff2', 'fonts/mali-latin-600-normal.woff2', 'fonts/mali-thai-400-normal.woff2', 'fonts/mali-thai-600-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('zombie-')&&n!=C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
