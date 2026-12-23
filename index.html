@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ซอมบี้สายอินฟลู</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#c08e5e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ซอมบี้อินฟลู">
+<style>
+@font-face{font-family:Itim;font-weight:400;font-display:swap;src:url(fonts/itim-thai-400-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Itim;font-weight:400;font-display:swap;src:url(fonts/itim-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mali;font-weight:400;font-display:swap;src:url(fonts/mali-thai-400-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:400;font-display:swap;src:url(fonts/mali-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(fonts/mali-thai-600-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(fonts/mali-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light;--ink:#4a3222;--wood:#c08e5e;--wood2:#a5733f;--paper:#fff8e9;--cream:#f6e6c6;--sage:#a9cf95;--pink:#f3b3b4;--gold:#f6d489}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Mali,'Noto Sans Thai',sans-serif;overflow:hidden}
+h1,h2,button,.num,.lab{font-family:Itim,Mali,'Noto Sans Thai',sans-serif;font-weight:400}
+h1,h2,p{margin:0}
+button{border:0;background:none;color:inherit;font-size:17px;min-height:44px;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #b8485a;outline-offset:2px}
+.go{background:var(--gold);border:2.5px solid var(--ink);border-radius:16px 13px 17px 12px;padding:8px 20px;outline:2px dashed #a5733f;outline-offset:-8px;box-shadow:0 4px 0 var(--wood2)}
+.go:focus-visible{outline:3px solid #b8485a;outline-offset:2px}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wood2)}
+.plank{background:repeating-linear-gradient(178deg,#0000 0 13px,#a5733f55 13px 14.5px,#0000 14.5px 25px),var(--wood)}
+.logo{color:#fff4d8;text-shadow:-2px 0 var(--ink),2px 0 var(--ink),0 -2px var(--ink),0 2px var(--ink),1.5px 1.5px var(--ink),-1.5px 1.5px var(--ink),1.5px -1.5px var(--ink),-1.5px -1.5px var(--ink)}
+.logo i{font-style:normal;color:var(--sage)}.logo b{font-weight:400;color:var(--pink)}
+.tg{stroke:#fff6d0;stroke-width:4;stroke-dasharray:9 8;animation:tg 1.2s steps(2) infinite}@keyframes tg{50%{stroke:#f0a03c}}
+.ink{stroke:#4a3222;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" filterUnits="userSpaceOnUse" x="-420" y="-520" width="1200" height="1020"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter><defs>
+<linearGradient id="gMer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0c4"/><stop offset="1" stop-color="#8fb0e0"/></linearGradient><linearGradient id="gOmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6fd0"/><stop offset="1" stop-color="#f58fae"/></linearGradient><linearGradient id="gAur"><stop offset="0" stop-color="#7fdcb8"/><stop offset=".5" stop-color="#8fb0f0"/><stop offset="1" stop-color="#d79ae6"/></linearGradient><linearGradient id="gGal"><stop offset="0" stop-color="#3b3f8a"/><stop offset="1" stop-color="#a05fc0"/></linearGradient><linearGradient id="gSun"><stop offset="0" stop-color="#f6c04e"/><stop offset="1" stop-color="#ea6f86"/></linearGradient><linearGradient id="gCry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9e0f0"/><stop offset="1" stop-color="#c79ae8"/></linearGradient>
+<pattern id="pNight" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#4b5590"/><path d="M10 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fbe08a"/><circle cx="30" cy="10" r="1.8" fill="#fff3c4"/><circle cx="24" cy="28" r="1.8" fill="#fff3c4"/><circle cx="6" cy="32" r="1.8" fill="#c9cef0"/><path d="M34 26l1.500 3.500 3.500 1.500-3.500 1.500-1.500 3.500-1.500-3.500-3.500-1.500 3.500-1.500Z" fill="#fbe08a"/></pattern>
+<pattern id="pKim" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#fffaf2"/><g fill="#f0a0ac"><circle cx="14" cy="8" r="4"/><circle cx="20" cy="13" r="4"/><circle cx="18" cy="20" r="4"/><circle cx="10" cy="20" r="4"/><circle cx="8" cy="13" r="4"/></g><circle cx="14" cy="15" r="2.400" fill="#c63c62"/><circle cx="35" cy="34" r="3.500" fill="#f7c9cf"/><circle cx="30" cy="38" r="2.500" fill="#f7c9cf"/></pattern>
+<pattern id="pDir" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#c25a56"/><circle cx="7" cy="7" r="3" fill="#fff6e2"/><circle cx="20" cy="20" r="3" fill="#f6d489"/><path d="M18 6l5 4M4 19l5 4" stroke="#8fb07c" stroke-width="3"/></pattern>
+<pattern id="pGin" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#fff6e2"/><path d="M0 0H10V20H0Z" fill="#f0bd55" opacity=".5"/><path d="M0 0H20V10H0Z" fill="#f0bd55" opacity=".5"/></pattern>
+<pattern id="pPla" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#b98a62"/><path d="M0 4H28V12H0ZM4 0H12V28H4Z" fill="#7d5742" opacity=".55"/><path d="M0 21H28M21 0V28" stroke="#fbe0b0" stroke-width="1.6"/></pattern>
+<pattern id="pGrn" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#a3bf86"/><g fill="#fffaf0"><circle cx="8" cy="5" r="3"/><circle cx="8" cy="11" r="3"/><circle cx="5" cy="8" r="3"/><circle cx="11" cy="8" r="3"/><circle cx="23" cy="20" r="3"/><circle cx="23" cy="26" r="3"/><circle cx="20" cy="23" r="3"/><circle cx="26" cy="23" r="3"/></g><circle cx="8" cy="8" r="2" fill="#f0bd55"/><circle cx="23" cy="23" r="2" fill="#f0bd55"/></pattern>
+<pattern id="pFlo" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#fff6e2"/><g fill="#ea9a94"><circle cx="8" cy="5" r="3"/><circle cx="8" cy="11" r="3"/><circle cx="5" cy="8" r="3"/><circle cx="11" cy="8" r="3"/></g><g fill="#8db4bf"><circle cx="23" cy="20" r="3"/><circle cx="23" cy="26" r="3"/><circle cx="20" cy="23" r="3"/><circle cx="26" cy="23" r="3"/></g><path d="M20 6l5 4M5 22l5 4" stroke="#8fb07c" stroke-width="3"/></pattern>
+<pattern id="pLil" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#cdb9e3"/><circle cx="6" cy="6" r="2.4" fill="#fffaf0"/><circle cx="17" cy="17" r="2.4" fill="#fffaf0"/></pattern>
+<pattern id="pLac" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fbf0da"/><circle cx="12" cy="12" r="6" fill="none" stroke="#dcc39a" stroke-width="1.6"/><circle cx="12" cy="12" r="1.8" fill="#dcc39a"/><circle cx="0" cy="0" r="2.4" fill="#e8d3ab"/><circle cx="24" cy="24" r="2.4" fill="#e8d3ab"/></pattern>
+<pattern id="pArg" width="32" height="40" patternUnits="userSpaceOnUse"><rect width="32" height="40" fill="#cdb9e3"/><path d="M16 2L30 20L16 38L2 20Z" fill="#f7c3cc"/><path d="M0 0L32 40M32 0L0 40" stroke="#fffaf0" stroke-width="1.6"/></pattern>
+<pattern id="pStr" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#fff6e2"/><rect width="20" height="5" fill="#d98a83"/></pattern></defs></svg>
+<style>
+#app{height:100%;display:grid;grid-template:"top" auto "say" auto "stage" minmax(0,1fr) "side" auto "tabs" auto/minmax(0,1fr)}
+.top{grid-area:top;display:flex;align-items:center;gap:6px;padding:4px 10px;border-bottom:3px solid var(--ink)}
+.top h1{font-size:clamp(15px,4.4vw,21px);flex:1;white-space:nowrap}
+.top button{background:var(--paper);border:2px solid var(--ink);border-radius:12px 10px 13px 9px;font-size:15px;min-width:44px;min-height:44px;padding:0 6px}.top svg{width:26px;height:26px;display:block;margin:auto}
+.say{grid-area:say;display:flex;align-items:center;gap:8px;background:var(--cream);padding:7px 12px 7px 8px;border-bottom:3px solid var(--ink)}
+#cat{flex:none;width:84px;height:54px}#cat svg{width:84px;height:50px;overflow:visible;display:block}
+.tail{transform-origin:106px 60px;animation:tail 2.6s ease-in-out infinite alternate}@keyframes tail{from{transform:rotate(-7deg)}to{transform:rotate(16deg)}}
+.ce{transform-origin:38px 31px;animation:blink 4.2s infinite}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+#cat.hop svg{animation:hop .45s}@keyframes hop{40%{transform:translateY(-12px) rotate(-3deg)}}
+#bub{position:relative;flex:1;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px 13px 17px 12px;padding:6px 12px;font-size:15px;line-height:1.35;min-height:54px;display:grid;align-content:center;text-align:left}
+#bub::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--paper);border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+#bub.warn{background:#fbe0dc}
+.stage{grid-area:stage;position:relative;overflow:hidden;background:#f3dfba}
+.stage.wash{cursor:none}
+#doll{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:none}
+#order{position:absolute;left:8px;top:8px;text-align:left;background:#fff8e9ee;border:2.5px solid var(--ink);border-radius:13px 10px 14px 9px;padding:5px 9px 6px;font:400 13px/1.45 Mali,sans-serif;max-width:39%}
+#order b{display:block;font:400 16px/1.3 Itim,sans-serif}#order span{display:flex;gap:5px;align-items:flex-start}#order svg{flex:none;width:14px;height:14px;margin-top:2px}#order .ok{color:#80664f;text-decoration:line-through}
+#fol{position:absolute;right:8px;top:8px;background:var(--gold);border:2px solid var(--ink);border-radius:12px 10px 13px 9px;padding:2px 9px;font-size:15px}
+#mapb{position:absolute;right:8px;top:42px;border:2px solid var(--ink);background:var(--sage);border-radius:12px 10px 13px 9px;padding:0 12px;font-size:16px}
+#cur{position:absolute;left:0;top:0;width:76px;height:76px;pointer-events:none;opacity:0;z-index:2;will-change:transform}#cur.on{opacity:1}#cur svg{width:100%;height:100%;filter:drop-shadow(0 3px 0 #4a322255)}#cur.rub svg{animation:scrub .22s linear infinite}@keyframes scrub{25%{transform:translateX(-6px) rotate(-7deg)}75%{transform:translateX(6px) rotate(7deg)}}
+.pop{position:absolute;width:14px;height:14px;border-radius:50%;background:#fffc;border:2px solid #a9d0dc;pointer-events:none;animation:pop .7s ease-out forwards}@keyframes pop{to{transform:translate(var(--dx),-54px) scale(1.7);opacity:0}}
+#side{grid-area:side;background:var(--paper);border-top:3px solid var(--ink)}
+.bar2{display:flex;align-items:center;gap:7px;padding:6px 8px 0}
+#undo{flex:none;width:44px;border:2px solid var(--ink);border-radius:13px 16px 12px 15px;background:var(--cream)}#undo svg{width:24px;height:24px;display:block;margin:auto}
+#next{flex:none;min-height:46px;padding:0 18px;outline:none}#next.hint{animation:nudge 1.1s ease-in-out infinite}@keyframes nudge{50%{transform:scale(1.06)}}
+#chips{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+#chips button{flex:none;min-height:44px;padding:0 12px;border:2px solid var(--wood2);border-radius:14px 11px 15px 10px;background:var(--cream);font-size:15px}
+#chips [aria-pressed=true]{background:var(--gold);border-color:var(--ink)}#chips p{font-size:14px;line-height:1.3}
+#tray{display:flex;gap:4px;overflow-x:auto;padding:8px 10px 7px;height:104px;scrollbar-width:thin}
+.it{flex:none;width:70px;align-self:start;font:400 13px/1.2 Mali,sans-serif;text-align:center}
+.it svg{width:54px;height:54px;display:block;margin:0 auto 2px;border-radius:50%;background:#f8e7c8;border:2.5px solid var(--wood2);overflow:hidden}
+.it[aria-pressed=true] svg{background:#f9cfca;border-color:var(--ink);box-shadow:0 0 0 3px #e98f98}
+.it[aria-pressed=true]{font-weight:600}.tl{width:112px}.tl svg{width:60px;height:60px}
+.it.lk{position:relative;color:#80664f}.it.lk svg{filter:grayscale(1) brightness(.8);opacity:.38}
+.it.lk::after{content:"";position:absolute;left:50%;top:14px;width:26px;height:28px;margin-left:-13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 32'%3E%3Cg stroke='%234a3222' stroke-width='2.500' stroke-linejoin='round'%3E%3Cpath d='M8 15V10C8 1 22 1 22 10V15' fill='none' stroke-width='5'/%3E%3Cpath d='M4 14H26V29H4Z' fill='%23f6d489'/%3E%3Cpath d='M15 19V24' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.it.soon{color:var(--ink);font-weight:600}.it.soon svg{opacity:.6}
+.new .grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.new .it{width:86px}.new .it svg{width:74px;height:74px;border-color:var(--ink);background:var(--paper)}
+.cap{flex:none;width:212px;text-align:left;background:var(--cream);border:2px solid var(--wood2);border-radius:13px 10px 14px 9px;padding:7px 11px;font:15px/1.35 Mali,sans-serif;margin-right:4px}
+.cap[aria-pressed=true]{background:#f9cfca;border-color:var(--ink);font-weight:600}
+.tabs{grid-area:tabs;display:flex;gap:2px;padding:0 4px 5px;border-top:3px solid var(--ink)}
+.tabs button{flex:1;background:var(--cream);border:2.5px solid var(--ink);border-top:0;border-radius:0 0 13px 13px;font-size:14px;line-height:1.2;padding:4px 0 3px;white-space:nowrap}
+.tabs svg{width:25px;height:25px;display:block;margin:auto}.tabs [aria-selected=true]{background:#f9cfca}.tabs .hint{animation:glow 1.1s ease-in-out infinite}@keyframes glow{50%{background:var(--gold)}}
+#sheet{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#4a322299;padding:16px;overflow-y:auto}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px 16px 22px 15px;padding:16px 18px 18px;max-width:420px;width:100%;text-align:center}
+.card>svg{width:150px;height:92px;overflow:visible}.card h2{font-size:27px;line-height:1.2}.card .q{margin:6px 0 10px}.card ul{list-style:none;margin:0 0 14px;padding:10px 14px;background:var(--cream);border-radius:14px;text-align:left}.card li{padding:2px 0}.card .go{width:100%;min-height:54px;font-size:20px}
+@media(max-height:620px) and (max-width:819px){#tray{height:92px}.it svg{width:46px;height:46px}#bub{min-height:48px;font-size:14px}}
+@media(min-width:820px){#app{grid-template:"top top" auto "stage say" auto "stage tabs" auto "stage side" minmax(0,1fr)/minmax(0,1.5fr) minmax(360px,1fr)}.top h1{font-size:32px}.stage{border-right:3px solid var(--ink)}#cat{width:128px;height:82px}#cat svg{width:128px;height:77px}#bub{font-size:18px;padding:12px 16px;min-height:86px}#order{font-size:16px;max-width:240px;left:16px;top:16px;padding:10px 14px}#order b{font-size:21px}#fol{right:16px;top:16px;font-size:18px}#mapb{right:16px;top:58px}.tabs{border:0;border-bottom:3px solid var(--ink);padding:0 8px 8px;gap:4px}.tabs button{font-size:16px;padding:7px 0 5px}#side{display:grid;grid-template-rows:auto minmax(0,1fr);border:0}.bar2{padding:12px 14px 4px}#tray{height:auto;flex-wrap:wrap;align-content:flex-start;overflow-y:auto;gap:12px 6px;padding:12px 14px}.it{width:84px;font-size:14px}.it svg{width:68px;height:68px}.tl{width:120px}.cap{width:100%}}
+</style>
+<div id="app">
+  <header class="top plank"><h1 class="logo" id="logo"></h1><button id="mus"></button><button id="snd" aria-pressed="true"></button><button id="lang"></button></header>
+  <div class="say"><button id="cat"></button><button id="bub" aria-live="polite"></button></div>
+  <main class="stage" id="stage"><svg id="doll" viewBox="0 40 360 420" preserveAspectRatio="xMidYMax meet" role="img" aria-label="ซอมบี้ที่กำลังแปลงโฉม"></svg><button id="order"></button><span class="num" id="fol"></span><button id="mapb"></button><div id="cur" aria-hidden="true"></div></main>
+  <section id="side"><div class="bar2"><button id="undo"></button><div id="chips"></div><button class="go" id="next"></button></div><div id="tray"></div></section>
+  <div class="tabs plank" role="tablist" id="tabs"></div>
+  <div id="sheet" hidden></div>
+</div>
+<style>
+.over{position:fixed;inset:0;overflow-y:auto;z-index:5;background:var(--cream);padding:20px 16px 28px}
+.start{display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;min-height:100%}
+.sign{border:3px solid var(--ink);border-radius:14px 11px 16px 10px;padding:8px 26px 12px;position:relative;margin-bottom:-34px;z-index:1}
+.sign h2{font-size:clamp(34px,10vw,54px);line-height:1.15}
+.start>svg{width:min(100%,50vh);height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:20px 16px 22px 15px;overflow:hidden}
+.lg{background:var(--paper);border:2.5px solid var(--ink);border-radius:13px 16px 12px 15px;padding:0 18px}
+.duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}.st3{display:inline-flex;gap:2px;vertical-align:middle}
+.mapw{max-width:980px;margin:auto}.maph{display:flex;align-items:center;gap:12px;position:sticky;top:-20px;z-index:2;background:var(--cream);padding:8px 0}.maph h2{flex:1;font-size:30px;line-height:1.2}.maph .num{display:flex;align-items:center;gap:4px;font-size:18px}
+.mapg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:12px}
+.nd{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;background:var(--paper);border:2.5px solid var(--ink);border-radius:15px 12px 16px 11px;padding:0 4px 7px;font:400 13px/1.3 Mali,sans-serif;overflow:hidden}
+.nd>svg{width:calc(100% + 8px);height:74px;margin:0 -4px 2px;border-bottom:2.5px solid var(--ink)}.nd>b{position:absolute;left:5px;top:5px;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--gold);border:2px solid var(--ink);font:400 18px/26px Itim,sans-serif}
+.nd em{position:absolute;right:5px;top:7px;background:#c94f5c;color:#fff;border:2px solid var(--ink);border-radius:8px;font:400 14px/1.3 Itim,sans-serif;padding:0 6px}.nd .nt{min-height:34px}.nd.bs{background:#f9cfca}.nd.now{box-shadow:0 0 0 4px #e98f98}.nd.lkd{color:#80664f}.nd.lkd>svg{filter:grayscale(1);opacity:.45}.nd.no{animation:no .3s}@keyframes no{30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+.who2{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.who2 .it{font-size:15px;min-width:84px}.who2 .it svg{width:84px;height:84px}
+.start p{max-width:34ch}
+.res{max-width:980px;margin:auto;display:grid;gap:20px}
+.post{background:var(--paper);border:3px solid var(--ink);border-radius:18px 14px 20px 13px;overflow:hidden}
+.who{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.who svg{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2.5px solid var(--ink)}
+.who b{display:block;line-height:1.2}.who small{font-size:13px}
+.ba{position:relative;aspect-ratio:5/6;overflow:hidden;border-block:3px solid var(--ink)}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .bf{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-4px;background:var(--paper)}
+.sl{display:flex;align-items:center;gap:10px;padding:4px 14px;font-size:14px}
+.sl input{flex:1;height:44px;accent-color:#d9707e}
+.txt{padding:0 14px 14px}.txt .num{font-size:24px}
+.com{list-style:none;margin:8px 0 0;padding:0;font-size:15px}.com li{padding:3px 0}
+.side h2{font-size:38px;line-height:1.15}
+.gain{margin:4px 0 12px}
+.bar{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.bar i{height:16px;border:2px solid var(--ink);border-radius:8px;background:#d9bf97;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#ee96a0,#f9dc84)}
+.bar span:last-child{text-align:right}
+.side .go{width:100%;margin-top:14px;min-height:56px;font-size:20px}
+.new{background:var(--sage);border:2.5px solid var(--ink);border-radius:14px 11px 15px 10px;padding:9px 14px;margin-top:12px}
+@media(min-width:760px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:100%}}
+</style>
+<div class="over" id="over"></div>
+<script>
+{
+const $=i=>document.getElementById(i),K='zombie-influ-1',INK='#4a3222';
+// ---------- ข้อมูลเกม: แก้หรือเพิ่มไอเท็มได้ตรงนี้ ----------
+const SKIN={z:['#a3bf8e','#84a273'],mint:['#b5d9b4','#93bd98'],fair:['#fbdcc4','#eebb9f'],tan:['#dfab7e','#c28a5e'],deep:['#94634a','#774a35'],lilac:['#d3c3e2','#b5a2ca']};
+const SKN={z:'ซอมบี้',mint:'มินต์',fair:'พีช',tan:'น้ำผึ้ง',deep:'โกโก้',lilac:'ไลแลค'};
+const HC={black:['#574a4c','#40353a','#8a7a7c'],brown:['#94674a','#754c34','#c0926f'],blonde:['#ecc987','#d2a45c','#fae6b4'],pink:['#eea6ae','#d38390','#fbd2d3'],red:['#c9674c','#a54a35','#e89a7c'],blue:['#7ba3b8','#58829a','#aecbd7'],silver:['#d5d3cc','#b0aeaa','#f2f0e8']};
+const HCN={black:'ดำ',brown:'น้ำตาล',blonde:'บลอนด์',pink:'ชมพู',red:'แดงอิฐ',blue:'ฟ้าหม่น',silver:'เงิน'};
+const LIP={nude:'#cf9079',pink:'#ea7f93',red:'#c63c40',plum:'#8d4260',orange:'#ea8450',berry:'#b04468',coral:'#f0806e',violet:'#8a62b8'},LIPN={nude:'นู้ด',pink:'ชมพู',red:'แดง',plum:'พลัม',orange:'ส้ม',berry:'เบอร์รี่',coral:'คอรัล',violet:'ม่วงมนตรา'};
+const SHA={rose:'#e59aa2',gold:'#dfab4c',blue:'#7fb2c9',smoke:'#7a6a70',green:'#86ad6c',lilac:'#b59bd2',aurora:'url(#gAur)',sunset:'url(#gSun)'},SHAN={rose:'กุหลาบ',gold:'ทอง',blue:'ฟ้า',smoke:'สโมกกี้',green:'ใบไม้',lilac:'ไลแลค',aurora:'แสงเหนือ',sunset:'อาทิตย์ตก'};
+const BLU={pink:'#f0838f',peach:'#f29d6e',berry:'#c25a72',fairy:'#c99be0'},BLUN={pink:'ชมพู',peach:'พีช',berry:'เบอร์รี่',fairy:'ม่วงแฟรี่'};
+const HAIR=[['long','ลอนยาว'],['bob','บ๊อบหน้าม้า'],['short','ซอยสั้น'],['buns','ดังโงะคู่'],['pony','หางม้า'],['curl','หยิกฟู'],['braids','เปียคู่'],['ribbon','เปียโบแดง'],['wave','ลอนสลวย'],['mermaid','ลอนติดดอกไม้'],['topbun','มวยสูง'],['halfup','ครึ่งหัวหนีบ'],['wolf','วูล์ฟคัต'],['pixie','พิกซี่ฟู'],['crown','เปียมงกุฎ'],['twotone','มัดแกละทูโทน']];
+const FIT=[['knit','ไหมพรม','cafe'],['dress','เดรสดอกไม้','cafe beach picnic'],['y2k','กลิตเตอร์','concert'],['hood','ฮู้ดดี้','street gym'],['gown','ราตรี','gala'],['aloha','ฮาวาย','beach'],['sport','สปอร์ต','gym'],['suit','สูทขาว','gala street'],['butter','แฟรี่ปีกผีเสื้อ','fairy picnic'],['wizard','เสื้อคลุมพ่อมด','magic'],['mermaid','นางเงือก','beach fairy'],['mahou','สาวน้อยเวทมนตร์','magic concert'],['princess','เจ้าหญิงดอกไม้','gala fairy']];
+const ACC=[['flower','ดอกไม้','beach cafe picnic','pin',0,'84 88 90 80'],['shades','แว่นดำ','beach concert street','face',0,'104 160 152 72'],['band','ผ้าคาดผม','gym','head',0,'92 96 176 76'],['round','แว่นกลม','cafe','face',0,'104 160 152 72'],['beret','เบเรต์','cafe street','head',0,'80 40 200 110'],['phones','หูฟัง','gym concert','head',0,'74 74 212 190'],['tiara','เทียร่า','gala','head',80000,'112 38 136 84'],['pearl','ไข่มุก','gala','neck',0,'126 282 108 72'],['choker','โชกเกอร์','concert','neck',0,'146 262 68 56'],['hoops','ต่างหูห่วง','concert gala street','ear',0,'84 206 192 60'],['straw','หมวกฟาง','beach picnic','head',0,'60 50 240 110'],['camera','กล้องฟิล์ม','street picnic beach','bag',0,'118 330 124 130'],['fcrown','มงกุฎดอกไม้','picnic concert','head',0,'88 80 184 90'],['bfly','กิ๊บผีเสื้อ','fairy picnic','pin',0,'220 88 70 80'],['wings','ปีกผีเสื้อ','fairy','back',0,'0 210 360 280'],['witch','หมวกแม่มดดอกไม้','magic','head',0,'50 -16 262 180'],['moontiara','เทียร่าพระจันทร์','magic gala','head',0,'100 60 160 90'],['moonneck','สร้อยพระจันทร์','magic','neck',0,'130 290 100 90'],['star','สติกเกอร์ดาว','concert','face',0,'104 204 152 50']];
+const BG=[['fairy','ป่าแฟรี่'],['magic','ปราสาทเวทมนตร์'],['cafe','คาเฟ่'],['concert','คอนเสิร์ต'],['beach','ทะเล'],['gala','พรมแดง'],['gym','ฟิตเนส'],['picnic','ปิกนิก'],['street','ย่านช้อปปิ้ง'],['room','ห้องนอน']];
+const LASH=[['mascara','มาสคาร่า'],['curl','ดัดงอน'],['cat','อายไลเนอร์'],['doll','ขนตาล่าง'],['wing','ไลเนอร์ผีเสื้อ'],['white','ไลเนอร์ขาว']],BROW=[['arch','คิ้วโก่ง'],['bold','คิ้วเข้ม'],['flat','คิ้วตรง']],FIN=[['gloss','กลอส'],['matte','แมตต์'],['balm','ลิปบาล์ม']],DECO=[['freckle','กระ'],['hi','ไฮไลต์'],['stub','ตอหนวด'],['beard','เคราเต็ม']];
+const SLOT=[['head','หมวกและคาดผม'],['pin','กิ๊บและโบ'],['face','แว่นตา'],['ear','ต่างหู'],['neck','สร้อย'],['bag','กระเป๋า'],['wrist','ข้อมือ']],SK=SLOT.map(x=>x[0]);
+// ---------- ชุดแฟนตาซี คอนแทคเลนส์ และเครื่องประดับเวทมนตร์ ----------
+const LENS={green:['#2f7a4a','#86cf8d','','เขียวมรกต'],purple:['#5a3d96','#a98be0','','ม่วงอเมทิสต์'],galaxy:['#33378a','#8d6fe0','star','กาแล็กซี'],heart:['#e27a9c','#fbc3d2','heart','หัวใจชมพู'],honey:['#a86a1c','#f2bd4e','','น้ำผึ้งทอง'],aqua:['#1f8a90','#7fdcd6','','อควา'],red:['#8d1722','#e2464c','','แดงทับทิม'],olive:['#66702a','#b9bf5a','sun','มะกอก'],silver:['#7d8794','#dfe6ec','','เทาเงิน'],brown:['#5e3820','#b07a4a','','น้ำตาลอุ่น'],lilac:['#9d8ac4','#efe6fb','sun','ไลแลค'],coral:['#c8604e','#f8b09a','','คอรัล'],starry:['#1f3566','#4d74b4','star','ฟ้าราตรี'],sunny:['#8a6312','#f7d64a','sun','ทานตะวัน'],leaf:['#3f6f34','#8fbf62','leaf','ใบไม้'],violet:['#432a78','#7d58bd','sun','ไวโอเล็ต'],clear:['#8f7358','#d9c4a8','','ธรรมชาติ'],turq:['#13778f','#4fd0dc','sun','เทอร์ควอยซ์'],opal:['#9fb4c8','#f3e6f6','opal','โอปอล'],amber:['#7a3f0c','#e8933a','sun','อำพัน']};
+
+const NAIL={rose:['#ea7f93','ชมพู'],wine:['#8d2f45','ไวน์'],navy:['#3f4a80','กรมท่า'],lilac:['#b59bd2','ไลแลค'],mint:['#8fcab0','มินต์'],gold:['#e6b84e','ทอง']};
+SLOT.splice(5,0,['back','ปีก']);SLOT.splice(7,0,['hold','ของถือ']);SK.length=0;SK.push(...SLOT.map(x=>x[0]));
+const JOB=[
+ {t:'cafe',n:'น้องเน่า',h:'nao.latte',hc:'brown',title:'รีวิวคาเฟ่เปิดใหม่',d:'อยากได้ลุคอุ่นๆ นุ่มๆ นั่งจิบลาเต้ได้ทั้งวัน',w:['lip','nude','ขอปากสีนู้ด'],c:'ลาเต้ร้อนหนึ่งแก้ว กับวันที่ใจเต้นอีกครั้ง'},
+ {t:'concert',n:'พี่ผุ',h:'phu.onstage',hc:'black',title:'แถวหน้าคอนเสิร์ต',d:'ขอแซ่บ ขอวิบวับ กล้องจับแล้วต้องเจอ',w:['hc','pink','ขอผมสีชมพู'],c:'เสียงแหบเพราะกรี๊ด ไม่ใช่เพราะเพิ่งลุกจากหลุม'},
+ {t:'beach',n:'เจ๊ซาก',h:'zaak.vitaminsea',hc:'red',title:'ทริปทะเลกับรีสอร์ต',d:'สดใส รับแดด เห็นแล้วอยากลาพักร้อน',w:['lip','orange','ขอปากสีส้ม'],c:'วิตามินซีไม่พอ ต้องวิตามิน sea'},
+ {t:'gala',n:'คุณหลุม',h:'loom.official',hc:'silver',title:'เดินพรมแดงงานประกาศรางวัล',d:'หรู แพง สง่า ชนิดที่ช่างภาพต้องเรียกชื่อ',w:['lip','red','ขอปากแดงชัดๆ'],c:'ขอบคุณทุกคนที่ขุดฉันขึ้นมาถึงจุดนี้'},
+ {t:'gym',n:'โค้ชโครง',h:'krong.fit',hc:'blonde',title:'พรีเซนเตอร์ฟิตเนส',d:'ทะมัดทะแมง พร้อมเหงื่อ ดูมีพลังชีวิต (สักนิด)',w:['hc','black','ขอผมสีดำ'],c:'กล้ามเนื้อเน่าได้ แต่วินัยห้ามเน่า'},
+ {t:'picnic',n:'หนูหญ้า',h:'yaa.cottage',hc:'blonde',title:'ปิกนิกกับแบรนด์แยมโฮมเมด',d:'หวานๆ แบบสาวบ้านสวน มีดอกไม้เยอะๆ',w:['blu','peach','ขอบลัชสีพีช'],c:'แยมสตรอว์เบอร์รี่ค่ะ ไม่ใช่อย่างอื่น'},
+ {t:'street',n:'เฮียศพ',h:'sop.streetwear',hc:'black',title:'ถ่ายสตรีทแฟชั่นลงนิตยสาร',d:'เท่ มีเลเยอร์ เดินๆ อยู่แล้วโดนขอถ่ายรูป',w:['sha','smoke','ขอตาสโมกกี้'],c:'เดินลากขาไม่ใช่เพราะเป็นซอมบี้ แค่ชิล'},
+ {t:'fairy',n:'น้องเห็ด',h:'hed.fairycore',hc:'pink',title:'ถ่ายแบบธีมป่าแฟรี่',d:'เหมือนหลุดออกมาจากเทพนิยาย มีปีกหรือดอกไม้ยิ่งดี',w:['sha','green','ขอตาสีเขียวใบไม้'],c:'เกิดใหม่เป็นแฟรี่ แต่ยังชอบกินสมองอยู่นะ'},
+ {t:'magic',n:'อาจารย์ซอม',h:'som.spellbook',hc:'silver',title:'โปรโมตคาเฟ่แม่มด',d:'ลึกลับ มีเวทมนตร์ ดวงดาวกับพระจันทร์ต้องมา',w:['sha','lilac','ขอตาสีไลแลค'],c:'คาถาวันนี้คือ นอนให้พอ แล้วค่อยลุกจากหลุม'},
+ {t:'gala',boss:1,n:'ท่านเคานต์ฝาโลง',h:'count.coffin',hc:'silver',title:'ขึ้นปกนิตยสารสุสานรายเดือน',d:'ปกนี้ต้องเป็นตำนาน พลาดแม้แต่นิดเดียวไม่ได้',ws:[['lip','red','ขอปากแดง'],['hc','black','ผมสีดำ'],['sha','smoke','ตาสโมกกี้']],c:'ปกแรกในชีวิต หลังจากตายไปแล้วรอบหนึ่ง'},
+ {t:'gala',bg:'wedding',n:'เจ้าสาวผี',h:'boo.bride',hc:'brown',title:'แขกคนสำคัญในงานแต่ง',d:'สวยได้เต็มที่ แต่ห้ามแย่งซีนเจ้าสาว',w:['blu','pink','ขอบลัชสีชมพู'],c:'รักกันจนกว่าความตายจะ... อ้าว ตายแล้วนี่'},
+ {t:'magic',bg:'halloween',n:'ลุงฟักทอง',h:'pumpkin.uncle',hc:'red',title:'ปาร์ตี้ฮาโลวีน',d:'คืนเดียวในรอบปีที่เราไม่ต้องแต่งผี',w:['lip','plum','ขอปากสีพลัม'],c:'ไม่ได้แต่งคอสตูมค่ะ หน้าจริง'},
+ {t:'beach',bg:'songkran',n:'น้องชุ่ม',h:'choom.splash',hc:'black',title:'รีวิวเล่นน้ำสงกรานต์',d:'เปียกแค่ไหนก็ต้องสวย สดใสสู้แดด',w:['sha','blue','ขอตาสีฟ้า'],c:'น้ำล้างโคลนออกหมดเลย ขอบคุณทุกขัน'},
+ {t:'cafe',bg:'snow',n:'ซานต้าซอม',h:'santa.zom',hc:'silver',title:'เมนูพิเศษวันคริสต์มาส',d:'อบอุ่นเหมือนโกโก้ร้อนกลางหิมะ',w:['lip','red','ขอปากแดง'],c:'ของขวัญปีนี้คือสมองอุ่นๆ หนึ่งถ้วย'},
+ {t:'street',bg:'fair',n:'เจ๊ม้าหมุน',h:'je.carousel',hc:'pink',title:'พาเที่ยวงานวัดยามค่ำ',d:'ลุคเท่ๆ เดินกินสายไหม นั่งชิงช้าสวรรค์',w:['hc','blonde','ขอผมบลอนด์'],c:'บ้านผีสิงให้เข้าฟรี เพราะนึกว่าเป็นพนักงาน'},
+ {t:'beach',bg:'sea',n:'พี่ปะการัง',h:'coral.reef',hc:'blue',title:'ถ่ายแบบใต้ทะเลลึก',d:'อยากได้ความเป็นเงือก พลิ้วๆ ระยิบระยับ',w:['sha','blue','ขอตาสีฟ้า'],c:'ข้อดีของการไม่ต้องหายใจ คือดำน้ำได้นานมาก'},
+ {t:'concert',n:'ผู้จัดการแก๊ก',h:'gag.management',hc:'brown',title:'เดบิวต์วงไอดอลซอมบี้',d:'ตำแหน่งเซ็นเตอร์ต้องเด่นที่สุดบนเวที',w:['hc','blue','ขอผมสีฟ้า'],c:'ชื่อวงคือ Dead Six เต้นพร้อมกันเพราะข้อแข็งเหมือนกัน'},
+ {t:'cafe',bg:'room',n:'ทาสแมว',h:'meow.servant',hc:'black',title:'ไลฟ์สดรีวิวของกินแมว',d:'ลุคอยู่บ้านนุ่มๆ น่ากอด แมวจะได้มานั่งตัก',w:['lip','pink','ขอปากชมพู'],c:'แมวเลือกฉันแล้ว ฉันไม่มีสิทธิ์เลือก'},
+ {t:'magic',n:'ศาสตราจารย์เงา',h:'prof.shadow',hc:'brown',title:'ปฐมนิเทศโรงเรียนเวทมนตร์',d:'ดูฉลาด ลึกลับ เสกคาถาได้จริงหรือไม่ก็ได้',w:['lip','violet','ขอปากสีม่วง'],c:'สอบตกวิชาคืนชีพ เพราะทำสำเร็จไปแล้ว'},
+ {t:'street',bg:'runway',boss:1,n:'มาดามกระดูก',h:'madame.bones',hc:'blonde',title:'เดินแบบแฟชั่นวีกหลุมศพ',d:'ฉันเห็นมาหมดแล้ว ทำให้ฉันลุกจากเก้าอี้ให้ได้',ws:[['sha','smoke','ขอตาสโมกกี้'],['hc','silver','ผมสีเงิน'],['lip','nude','ปากสีนู้ด']],c:'เดินแบบนี้ไม่ได้ฝึกมา ขามันลากเอง'},
+ {t:'gala',bg:'wedding',n:'คิวปิดปีกหัก',h:'cupid.oops',hc:'red',title:'ดินเนอร์วันวาเลนไทน์',d:'หวาน โรแมนติก ชวนใจเต้น (ถ้ายังมีหัวใจ)',w:['lip','berry','ขอปากสีเบอร์รี่'],c:'หัวใจไม่เต้นแล้ว แต่ยังให้เธอได้'},
+ {t:'fairy',bg:'loy',n:'นางนพผุ',h:'nop.noppu',hc:'brown',title:'คืนลอยกระทง',d:'อ่อนช้อย มีดอกไม้ ต้องแสงจันทร์สวยๆ',w:['hc','black','ขอผมสีดำ'],c:'ลอยทุกข์ลอยโศก แต่อย่าลอยแขนฉันไปด้วย'},
+ {t:'concert',bg:'space',n:'กัปตันดาวตก',h:'capt.meteor',hc:'silver',title:'มิวสิกวิดีโอในอวกาศ',d:'ล้ำอนาคต แวววาว เหมือนมาจากกาแล็กซีอื่น',w:['sha','aurora','ขอตาสีแสงเหนือ'],c:'ในอวกาศไม่มีใครได้ยินเสียงท้องฉันร้อง'},
+ {t:'gym',bg:'beach',n:'ครูโยคะยืดเยื้อ',h:'yued.yoga',hc:'brown',title:'รีทรีตโยคะริมทะเล',d:'คล่องตัว ยืดได้ทุกท่า แขนหลุดก็ไม่เป็นไร',w:['hc','pink','ขอผมสีชมพู'],c:'ท่าศพอาสนะ ถนัดเป็นพิเศษ'},
+ {t:'picnic',n:'คุณนายชาเย็น',h:'lady.cha',hc:'silver',title:'ปาร์ตี้น้ำชาในสวน',d:'หวานละมุน มารยาทงาม นิ้วก้อยต้องกระดก',w:['blu','peach','ขอบลัชสีพีช'],c:'รับชากับสมองกี่ก้อนดีคะ'},
+ {t:'magic',bg:'halloween',n:'แวมไพร์เวหา',h:'vamp.veha',hc:'black',title:'งานเต้นรำแวมไพร์',d:'มืดมน สง่า และห้ามใส่กลิ่นกระเทียม',w:['lip','red','ขอปากแดง'],c:'เขาขอดูดเลือด ฉันบอกว่าแห้งไปนานแล้ว'},
+ {t:'fairy',bg:'concert',n:'เลเยอร์ซ้อนชั้น',h:'layer.cosplay',hc:'black',title:'งานคอสเพลย์ใหญ่ประจำปี',d:'จัดเต็มแบบตัวละครแฟนตาซี ให้คนต่อคิวถ่ายรูป',w:['hc','pink','ขอผมสีชมพู'],c:'มีคนถามว่าใช้เวลาแต่งกี่ชั่วโมง ตอบไปว่าร้อยปี'},
+ {t:'fairy',bg:'snow',n:'ราชินีน้ำแข็งใส',h:'queen.namkhaeng',hc:'black',title:'เทศกาลหิมะแดนเหนือ',d:'งดงามเยือกเย็น เหมือนเทพธิดาแห่งฤดูหนาว',w:['hc','silver','ขอผมสีเงิน'],c:'หนาวแค่ไหนก็ไม่สั่น เพราะตัวเย็นอยู่แล้ว'},
+ {t:'concert',bg:'newyear',n:'ดีเจเที่ยงคืน',h:'dj.midnight',hc:'blue',title:'เคาต์ดาวน์ปีใหม่',d:'ส่งท้ายปีให้ปังกว่าพลุ วิบวับทั้งตัว',w:['sha','gold','ขอตาสีทอง'],c:'ปีใหม่ คนเดิม ศพเดิม เพิ่มเติมคือสวยขึ้น'},
+ {t:'gala',bg:'runway',boss:1,n:'ราชาอินฟลูโลกหลังความตาย',h:'king.of.afterlife',hc:'black',title:'รางวัลอินฟลูเอนเซอร์แห่งโลกหลังความตาย',d:'เวทีสุดท้าย พิสูจน์ให้เห็นว่าเธอคือที่หนึ่ง',ws:[['hc','pink','ขอผมสีชมพู'],['lip','red','ปากแดง'],['sha','gold','ตาสีทอง']],c:'จากหลุมศพสู่เวทีโลก ขอบคุณทุกฟอลนะคะ'}];
+const TABS=[['spa','ล้างหน้า'],['face','แต่งหน้า'],['hair','ผม'],['fit','ชุด'],['acc','ของแต่ง'],['post','โพสต์']];
+const TOOLS=[['sponge','ฟองน้ำ','ถูคราบโคลน'],['tweeze','แหนบ','คีบหนอน ใบไม้'],['cream','ครีมกู้หน้า','ทาแผลเย็บ']];
+const NEED={mud:'sponge',worm:'tweeze',leaf:'tweeze',cut:'cream'};
+// ---------- ลายเส้น: S = รูปมีเส้นหมึก, N = สีน้ำไม่มีเส้น ----------
+const S=(d,f)=>`<path d="${d}" fill="${f}"/>`,N=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}" stroke="none"/>`,L=(d,w=2.5,c=INK)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`,T=(d,c,w)=>L(d,w+6)+L(d,w,c),C=(x,y,r,f,x2='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${x2}/>`,D=(x,y,r,f,o=1)=>C(x,y,r,f,`stroke="none" opacity="${o}"`),EL=(x,y,a,b,f,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" opacity="${o}" stroke="none"/>`,R=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,G=(x,y,c,k=1,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${c}</g>`,rep=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const BLOOM=(f,c='#f0bd55')=>rep(5,i=>`<ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="${f}" stroke-width="2" transform="rotate(${i*72})"/>`)+C(0,0,5,c,'stroke-width="2"');
+const LEAF=f=>S('M0 0C-14-10-12-30 0-42C12-30 14-10 0 0Z',f)+L('M0-2V-32',1.8);
+const POT=(f='#c9794f')=>S('M-26 0H26L19 44H-19Z',f)+S('M-31-10H31V4H-31Z',f)+N('M8 4H25L19 43H6Z','#7a3d22',.25);
+const PLANT=[-70,-42,-14,14,42,70].map((a,i)=>G(0,-8,LEAF(i%2?'#7fa268':'#98b87c'),1.5,a)).join('')+POT();
+const HB='M108 130C96 160 98 204 106 230H254C262 204 264 160 252 130C220 84 140 84 108 130Z';
+const BANG='M104 200C90 120 124 82 180 82C238 82 270 122 256 200C250 188 246 174 243 160C240 172 234 180 227 184C228 170 224 160 218 152C214 166 205 175 194 179C196 168 192 158 186 150C178 166 165 175 152 180C154 168 152 160 148 154C142 168 132 179 121 184C119 176 118 170 118 164C114 178 110 188 104 200Z',BL='M178 84C168 106 152 128 148 154M197 84C208 108 215 128 218 152M150 91C132 110 121 136 118 164M224 94C238 112 244 136 243 160';
+const BLUNT='M103 208C88 118 126 82 180 82C236 82 272 118 257 208C250 194 247 178 246 164C232 171 218 167 206 170C190 173 172 171 156 170C142 170 126 172 114 164C113 180 110 194 103 208Z';
+const PART='M103 208C88 120 126 82 180 82C236 82 272 120 257 208C252 178 228 160 182 106C142 160 112 176 103 208Z',SWEEP='M103 204C88 118 126 80 184 80C244 80 272 122 257 204C254 178 242 150 216 120C196 152 150 168 124 170C114 176 108 188 103 204Z';
+const HAIRS={
+ mess:['M112 120C76 140 92 180 70 206C82 207 88 205 92 200C86 230 76 250 62 270C78 270 90 264 98 254C98 274 94 288 86 304C106 296 122 282 130 262H230C240 284 256 298 276 304C266 288 264 272 264 254C274 264 284 270 300 270C286 250 276 230 270 200C276 206 284 207 292 204C272 180 284 140 248 120C220 84 140 84 112 120Z',BANG,BL+'M176 82C164 66 150 66 142 74M184 82C184 62 198 54 210 60'],
+ long:['M112 120C84 150 94 210 78 270C66 316 74 350 58 386C80 396 106 392 126 372L140 262H220L234 372C254 392 280 396 302 386C286 350 294 316 282 270C266 210 276 150 248 120C220 84 140 84 112 120Z',PART,'M176 88C150 110 124 134 116 170M188 88C214 110 238 136 245 172','M90 280C82 320 92 350 86 380M106 270C98 320 108 350 104 384M270 280C278 320 268 350 274 380M254 270C262 320 252 350 256 384'],
+ bob:['M112 120C84 150 90 220 76 262C88 264 96 260 101 254C101 268 97 278 90 287C110 286 122 276 130 264H230C238 276 250 286 270 287C263 278 259 268 259 254C264 260 272 264 284 262C270 220 276 150 248 120C220 84 140 84 112 120Z',BLUNT,'M178 84C172 110 160 140 156 168M196 84C204 110 208 140 206 168M146 92C128 112 116 136 114 162M222 94C240 114 246 138 246 162'],
+ buns:[HB,BANG,BL],pony:[HB,SWEEP,'M214 118C204 100 194 90 184 84M206 128C180 150 150 160 124 168M222 128C238 146 246 164 250 180'],
+ short:['M108 130C90 160 92 206 98 232C106 230 112 224 116 216H244C248 224 254 230 262 232C268 206 270 160 252 130C220 84 140 84 108 130Z','M104 202C88 128 118 84 160 80C166 66 182 62 194 66C188 70 186 74 188 79C242 78 272 124 256 202C252 184 246 168 238 154C234 166 226 172 216 174C216 160 210 148 202 138C190 158 172 168 154 170C156 160 154 152 150 146C142 164 128 174 114 176C110 184 107 192 104 202Z','M160 82C150 100 146 120 150 146M188 80C194 100 198 120 202 138M222 92C234 112 238 132 238 154'],
+ curl:['','','']};
+const BUB=(p,f)=>p.map(([x,y,r])=>C(x,y,r,f)).join('')+p.map(([x,y,r])=>D(x,y,r-1.4,f)).join('');
+const CB=[[180,84,34],[140,92,32],[220,92,32],[108,120,32],[252,120,32],[92,160,32],[268,160,32],[86,204,32],[274,204,32],[98,244,30],[262,244,30],[130,250,26],[230,250,26]],CF=[[116,146,19],[138,130,20],[164,122,20],[192,122,20],[220,130,20],[242,146,19],[180,104,24],[150,108,22],[212,108,22]];
+const SW=(x,y,c)=>L(`M${x} ${y}c7-7 15 2 9 9s-18 5-18-6`,2.2,c);
+function hairBack(v,[h,d]){
+ if(v=='curl')return BUB(CB,d)+[[92,160],[86,210],[268,160],[272,210],[110,118],[248,118]].map(([x,y])=>SW(x,y,INK)).join('');
+ const [b,,,x]=HAIRS[v];
+ return (v=='buns'?[110,250].map(X=>C(X,92,31,h)+L(`M${X-16} 96C${X-14} 72 ${X+18} 74 ${X+14} 96C${X+10} 112 ${X-8} 106 ${X-3} 94`)).join(''):v=='pony'?S('M226 96C298 56 334 118 314 186C304 230 324 262 306 308C278 298 260 262 268 214C270 170 256 130 226 110Z',h)+L('M256 104C296 116 296 180 288 220C286 250 298 270 300 290M276 96C312 120 308 160 302 190'):'')+S(b,d)+(x?L(x,2):'');
+}
+function hairFront(v,[h,d,l]){
+ if(v=='curl')return BUB(CF,h)+[[138,126],[176,104],[218,126],[160,122],[198,122]].map(([x,y])=>SW(x,y,INK)).join('')+EL(168,92,16,6,l,.8);
+ const [,f,k]=HAIRS[v];
+ return S(f,h)+N('M126 118C140 98 160 92 182 91C160 100 144 112 134 130Z',l,.85)+N('M206 94C222 98 234 108 240 120C228 112 216 106 206 104Z',l,.7)+L(k,2)+(v=='pony'?G(240,98,S('M0 0C-22-20-28 14 0 0C22-20 28 14 0 0Z','#d9707e')+C(0,0,5,'#d9707e')):'');
+}
+const STI=(d,n)=>`<path d="${d}" fill="none" stroke-width="2" stroke-dasharray="5 5" stroke="${n||'#f7e7c4'}"/>`;
+const ACCS={
+ star:[[122,226,'#f6d489'],[138,236,'#e58a9c'],[238,226,'#9cc4d2'],[222,236,'#f6d489']].map(([x,y,c])=>`<path d="M${x} ${y-9}l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1Z" fill="${c}" stroke-width="1.8"/>`).join(''),
+ beret:S('M98 132C80 88 140 54 206 62C260 68 282 102 260 132C214 110 144 110 98 132Z','#8e5b45')+N('M204 64C258 70 280 102 260 130C246 122 232 118 220 116C236 100 228 80 204 64Z','#5e3627',.35)+L('M116 112C124 92 142 82 164 78',2,'#c2937a')+T('M190 60L194 48','#8e5b45',2),
+ phones:T('M106 196C92 58 268 58 254 196','#fff2d6',9)+R(92,178,28,52,'#e58a9c',13)+R(240,178,28,52,'#e58a9c',13)+L('M100 190V216M260 190V216',2),
+ flower:G(112,152,LEAF('#98b87c'),.6,-110)+G(140,112,LEAF('#98b87c'),.6,40)+G(118,144,BLOOM('#fffaf0'),1.15)+G(140,122,BLOOM('#f0a78a'),.95)+G(116,118,BLOOM('#fbe09a','#d9705c'),.7),
+ band:T('M107 156C140 124 220 124 253 156','#a9cf95',13)+L('M107 156C140 124 220 124 253 156',3,'#fff6e2'),
+ tiara:S('M132 112L125 72L152 90L180 50L208 90L235 72L228 112C200 97 160 97 132 112Z','#f6d489')+C(180,80,7,'#e58a9c')+C(152,99,4,'#fffaf0')+C(208,99,4,'#fffaf0')+C(180,50,4,'#fffaf0')+C(125,72,4,'#fffaf0')+C(235,72,4,'#fffaf0'),
+ shades:L('M108 190H252',5)+S('M122 182H175C177 210 168 224 149 224C130 224 121 210 122 182ZM185 182H238C239 210 230 224 211 224C192 224 183 210 185 182Z','#6b463a')+L('M134 192L148 212M197 192L211 212',4,'#c79a86'),
+ round:`<g fill="#ffffff44" stroke-width="4"><circle cx="149" cy="197" r="26"/><circle cx="211" cy="197" r="26"/></g>`+L('M175 195Q180 190 185 195M123 194L110 190M237 194L250 190',4),
+ pearl:rep(11,i=>{const a=Math.PI*(.06+.88*i/10);return C(+(180-42*Math.cos(a)).toFixed(1),+(304+34*Math.sin(a)).toFixed(1),6.5,'#fffaf0','stroke-width="2"')}),
+ choker:T('M160 283C170 292 190 292 200 283','#6b463a',6)+S('M180 292c-10-10-18 4 0 14c18-10 10-24 0-14Z','#e58a9c'),
+ hoops:[108,252].map(x=>`<circle cx="${x}" cy="236" r="14" fill="none" stroke-width="8"/><circle cx="${x}" cy="236" r="14" fill="none" stroke="#f0bd55" stroke-width="3.5"/>`).join('')};
+const W=(f,y=-600,h=1300)=>`<rect x="-600" y="${y}" width="1560" height="${h}" fill="${f}" stroke="none"/>`,H=y=>L(`M-600 ${y}H960`),FL=(y,f)=>W(f,y)+H(y)+L(rep(5,i=>`M-600 ${y+18+i*20}H960`),1.6,'#a5733f');
+const GAR=(y,f)=>L(`M-420 ${y}Q-300 ${y+44} -170 ${y}T80 ${y}T330 ${y}T580 ${y}T830 ${y}`,2.5,'#6d8a55')+rep(26,i=>{const x=-400+i*42;return G(x,y+(i%6<3?16:-4),LEAF(i%2?'#98b87c':'#7fa268'),.5,i%2?150:200)+(i%4==2?G(x+12,y+14,BLOOM(f),.8):'')});
+const BGS={
+ studio:W('#f4e2be')+EL(330,150,230,170,'#fff6dc',.8)+FL(392,'#d3a673')
+  +R(286,40,150,214,'#c99a68')+R(298,52,58,190,'#d8ecdf',2)+R(366,52,58,190,'#d8ecdf',2)+N('M300 160C320 130 340 150 354 134V240H300ZM368 170C390 140 410 160 422 140V240H368Z','#b2cf9c',.9)+N('M302 120L340 54H352L302 146Z','#fff',.6)+L('M298 146H356M366 146H424',5,'#8a5a34')+S('M262 30H300C304 110 296 180 276 256H254C262 180 264 100 262 30Z','#fff3da')+S('M462 30H424C420 110 428 180 448 256H470C462 180 460 100 462 30Z','#fff3da')+L('M276 40C278 110 274 180 264 250M448 40C446 110 450 180 460 250',2)+S('M276 254H446V270H276Z','#b98352')+G(330,214,PLANT,.72)
+  +R(94,54,46,58,'#c99a68')+R(101,61,32,44,'#fff6e2',1)+G(117,86,BLOOM('#eea6ae'),.8)
+  +S('M-84 344V150C-84 60 76 60 76 150V344Z','#b98352')+S('M-66 344V154C-66 84 58 84 58 154V344Z','#dcebe4')+N('M-50 250L30 110L50 130L-50 300Z','#fff',.6)+S('M-26 78C-24 56 -8 62 -4 50C0 62 16 56 18 78C6 86 -14 86 -26 78Z','#c99a68')+[[-75,170],[-75,220],[-75,270],[67,170],[67,220],[67,270],[-58,118],[50,118]].map(([x,y])=>D(x,y,17,'#fff2ae',.6)+C(x,y,8,'#fff8d8')).join('')
+  +S('M-220 340H100V360H-220Z','#c99a68')+S('M-210 360H90V484H-210Z','#b98352')+S('M-60 376H70V414H-60Z','#c99a68')+C(4,395,5,'#f0bd55')
+  +R(-46,306,26,34,'#f3c7a4')+R(-40,292,14,14,'#fff6e2',2)+R(-12,298,22,42,'#c9b2d6')+R(-7,284,12,14,'#6b463a',2)+R(20,314,34,26,'#f0a9ab',7)+R(17,306,40,10,'#fff6e2',3)+R(66,316,22,24,'#a9cf95')+T('M72 314L66 284','#c99a68',2)+T('M80 314L86 280','#c99a68',2)+S('M60 286C56 272 64 264 68 262C72 270 74 278 71 286ZM81 282C80 268 86 262 90 260C94 268 94 276 91 284Z','#c98f74')+G(-88,300,PLANT,.8)
+  +GAR(6,'#fffaf0'),
+ grave:W('#8fa3a8')+EL(300,70,110,100,'#fff2c4',.45)+C(300,70,38,'#fff2c4')+N('M-600 320C-200 270 0 310 180 290C400 270 600 310 960 290V700H-600Z','#6f8a80')+[[14,250],[330,262],[-110,262],[450,256]].map(([x,y])=>S(`M${x-34} ${y+120}V${y}C${x-34} ${y-44} ${x+34} ${y-44} ${x+34} ${y}V${y+120}Z`,'#c4c3b4')+L(`M${x-16} ${y-4}H${x+14}M${x-16} ${y+12}H${x+8}M${x+34} ${y+30}l-14 10 6 12-12 10`,2)).join('')+S('M-600 372C-100 346 300 382 960 354V700H-600Z','#5f7a66')+L(rep(30,i=>`M${-400+i*40} 392l5-14 5 14`),2),
+ cafe:W('#f1dcb6')+[-150,-30,296,416].map(x=>S(`M${x} 210V120C${x} 60 ${x+96} 60 ${x+96} 120V210Z`,'#d8ecdf')+N(`M${x+6} 204V160C${x+30} 140 ${x+60} 170 ${x+90} 150V204Z`,'#b2cf9c')+L(`M${x+48} 76V210M${x} 146H${x+96}`)).join('')+[-90,66,300,450].map(x=>L(`M${x} -400V20`)+S(`M${x-28} 48C${x-26} 10 ${x+26} 10 ${x+28} 48Z`,'#c9794f')+D(x,60,22,'#fff2ae',.6)+C(x,54,8,'#fff8d8')).join('')+S('M-600 326H960V346H-600Z','#c99a68')+W('#b98352',346)+L(rep(26,i=>`M${-600+i*60} 348V484`),1.8,'#8a5a34')+S('M300 288H348C348 312 342 326 324 326C306 326 300 312 300 288Z','#fffaf0')+L('M348 294C364 292 364 312 345 312M314 276q-6-8 0-16M332 276q-6-8 0-16')+G(20,282,PLANT,.9),
+ concert:W('#6d5572')+[[-80,'#f3b3b4'],[60,'#a9d0dc'],[300,'#f6d489'],[440,'#f3b3b4']].map(([x,c])=>N(`M${x-8} -80L${x-90} 484H${x+80}L${x+8} -80Z`,c,.45)).join('')+[[40,60],[320,90],[90,150],[290,30],[-40,100],[400,140]].map(([x,y])=>S(`M${x} ${y-13}l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z`,'#fff3c4')).join('')+rep(19,i=>{const x=-300+i*50;return (i%2?T(`M${x+8} 430V366`,'#a9cf95',8)+S(`M${x+8} 366l-7-40h14Z`,i%4==1?'#f6d489':'#f3b3b4'):'')+C(x,452-(i%3)*12,27,'#4b3a50')}),
+ beach:W('#cfe7e6')+C(310,74,34,'#fbe09a')+N('M-60 90C-40 60 0 70 6 86C30 76 50 90 44 104H-70C-76 98-70 92-60 90ZM330 150C346 128 380 134 386 150C404 146 416 156 410 166H320C316 158 322 152 330 150Z','#fff',.9)+W('#8cc4c6',236)+H(236)+L('M-200 262q20-10 40 0t40 0M0 274q20-10 40 0t40 0M290 262q20-10 40 0t40 0M320 296q20-10 40 0t40 0',2.2,'#fffaf0')+S('M-600 344C-300 322 0 356 200 338C500 318 700 348 960 332V700H-600Z','#f3dba6')+T('M34 384C48 290 42 210 20 142','#b98352',12)+['M20 142C-36 100-78 118-96 160C-56 140-14 146 20 142Z','M20 142C70 88 122 108 138 154C98 132 60 142 20 142Z','M20 142C-6 70-54 50-84 70C-44 84-2 112 20 142Z','M20 142C38 70 86 50 116 68C76 84 42 112 20 142Z'].map((d,i)=>S(d,i%2?'#98b87c':'#7fa268')).join('')+G(320,404,S('M0-22l7 14 16 2-11 11 3 16-15-8-15 8 3-16-11-11 16-2Z','#f0a78a'),.8),
+ gala:W('#b0585a')+rep(20,i=>{const x=-420+i*62;return S(`M${x} -400H${x+34}C${x+42} 0 ${x+26} 200 ${x+34} 378H${x}Z`,'#c97570')})+S('M-600 -300H960V34Q880 80 780 34T580 34T380 34T180 34T-20 34T-220 34T-420 34T-600 34Z','#a04a4e')+W('#cf6a66',376)+H(376)+[-60,44,316,420].map(x=>T(`M${x} 276V420`,'#f0bd55',6)+C(x,268,11,'#f6d489')).join('')+T('M-60 290Q-8 346 44 290M316 290Q368 346 420 290','#d98a83',7)+[[60,110],[304,150],[330,90]].map(([x,y])=>S(`M${x} ${y-20}l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z`,'#fff3c4')).join(''),
+ gym:W('#efdcae')+FL(350,'#c99a68')+R(-300,50,960,206,'#dcebe4')+L('M-60 50V256M84 50V256M286 50V256M430 50V256',5,'#8a5a34')+N('M100 240L200 60H226L120 250ZM300 240L380 80H396L316 250Z','#fff',.6)+[-90,290].map(x=>T(`M${x} 326H${x+110}`,'#c4c3b4',5)+R(x+4,294,16,64,'#7f8f88',6)+R(x+22,302,10,48,'#a4b2a8',4)+R(x+90,294,16,64,'#7f8f88',6)+R(x+78,302,10,48,'#a4b2a8',4)).join(''),
+ room:W('#f6d5c4')+L(rep(30,i=>`M${-600+i*52} -400V372`),2,'#edc0ab')+FL(372,'#d3a673')+R(-30,60,110,136,'#fff6e2')+R(-18,72,86,112,'#cfe7e6',1)+L('M25 72V184M-18 128H68',4,'#fff6e2')+L('M-300 16Q-110 66 40 20T380 20T720 20')+rep(16,i=>C(-280+i*48,42-(i%3)*8,7,'#fff2ae'))+S('M270 420V340C270 300 440 300 440 340V420Z','#c99a68')+S('M262 440V380C300 356 420 356 470 380V440Z','#eea6ae')+S('M290 372C286 340 350 336 352 366C340 380 306 382 290 372Z','#fffaf0')+G(-70,330,PLANT,.9)};
+const BLS={
+ mud:S('M-24 2C-28-18-8-24 4-20C22-24 30-6 22 6C26 22 4 24-6 18C-18 24-26 14-24 2Z','#8d6a48')+L('M-13-5C-7-13 4-12 8-6M4 8Q12 8 14 2',2.5,'#c09a70'),
+ worm:T('M-20 8C-14-14-4-12 0 2S16 14 20-8','#eba9a4',9)+D(18,-10,2.2,INK)+D(23,-8,2.2,INK),
+ leaf:S('M-22 14C-22-12 0-22 22-18C22 6 6 22-22 14Z','#d3914f')+L('M-28 20L14-12M-8 5l-1-14M0-1l12 4',2),
+ cut:L('M-24 6Q0-8 24 4',4,'#b8474e')+L('M-15-6L-11 11M-3-10L0 9M10-9L9 10',2.6)};
+const TI={sponge:S('M60 150C62 118 90 120 180 120S298 118 300 150V240C298 272 270 270 180 270S62 272 60 240Z','#f6d489')+[[110,170,14],[190,190,20],[250,160,12],[240,225,14],[120,230,11]].map(([x,y,r])=>C(x,y,r,'#dfb25d')).join('')+C(100,84,26,'#eaf5f2')+C(150,60,16,'#eaf5f2')+C(196,88,12,'#eaf5f2'),tweeze:S('M180 320C126 230 118 130 154 46L176 56C156 140 164 220 180 292C196 220 204 140 184 56L206 46C242 130 234 230 180 320Z','#c4c3b4')+S('M150 30H210V72H150Z','#e58a9c'),cream:S('M76 170H284V262C284 300 260 304 180 304S76 300 76 262Z','#a9d0dc')+S('M84 170C90 120 130 140 150 112C170 80 210 90 206 120C240 116 270 140 276 170Z','#fffaf0')+S('M66 160H294V186H66Z','#dcebe4')+G(180,244,BLOOM('#fffaf0'),2.2)};
+for(const k in TI)TI[k]=TI[k].replace(/<(path|circle)/g,'<$1 stroke-width="8"');
+const MK={lip:c=>S('M34 50H66V88H34Z','#8e5b45')+S('M37 36H63V52H37Z','#f0bd55')+S('M40 36V20C46 10 56 10 60 16V36Z',c),sha:c=>S('M16 44H84V82H16Z','#8e5b45')+S('M20 44L26 14H88L84 44Z','#8e5b45')+S('M32 20H80L77 38H28Z','#dcebe4')+R(22,51,34,25,c,2)+R(61,51,17,25,'#f3dfc0',2),blu:c=>C(58,30,21,'#f3c7b4')+C(58,30,14,'#dcebe4')+C(44,62,25,'#f3c7b4')+C(44,62,17,c),skin:c=>S('M34 30H66L62 84H38Z',c)+S('M30 16H70L66 32H34Z','#fff6e2')+S('M40 84H60V92H40Z','#8e5b45'),hc:c=>S('M46 12C78 20 78 40 62 52C52 62 62 76 54 90C36 82 30 66 38 50C46 38 32 26 46 12Z',c)+L('M50 20C64 30 56 42 50 52C44 64 52 74 52 82',2),none:()=>`<circle cx="50" cy="50" r="24" fill="none" stroke-width="4"/>`+L('M34 66L66 34',4)};
+const TABI={lens:S('M3 17C9 6 24 6 30 17C24 27 9 27 3 17Z','#fffdf6')+C(16.500,16.500,6.500,'#8f7bd0')+D(16.500,16.500,2.800,'#33221a')+D(14.500,14,1.600,'#fff'),shoe:S('M6 6H15V15C22 17 28 19 28 25H6Z','#c9794f')+S('M5 25H29V29H5Z','#fff6e2'),acc:S('M6 13H27L29 29H4Z','#e0b878')+L('M11 15C10 2 23 2 22 15',2.4),spa:S('M8 6H24L22 24H10Z','#a9cf95')+S('M11 24H21V29H11Z','#fff6e2'),face:T('M26 6L17 16','#c99a68',0)+S('M17 13L20 17C18 25 12 28 5 28C8 22 9 15 17 13Z','#d9707e'),hair:S('M5 8H28V14H5Z','#c99a68')+L('M7 14V25M12 14V25M17 14V25M22 14V25M27 14V25',2),fit:S('M11 4L14 9H19L22 4L25 7L21 15L27 28H6L12 15L8 7Z','#f0a9ab'),post:S('M4 10H10L12 6H21L23 10H29V26H4Z','#8b7b70')+C(16.5,18,5.5,'#dcebe4')};
+for(const k in TABI)TABI[k]=TABI[k].replace(/<(path|circle) (?![^>]*stroke)/g,'<$1 stroke-width="2" ');
+const CATSVG='<svg viewBox="0 0 130 78"><g class="ink" stroke-width="2.6">'+'<g class="tail">'+T('M106 58C128 54 126 30 114 26','#a3c0b0',7)+'</g>'+S('M30 74C34 44 62 36 86 42C108 46 114 62 110 74Z','#a3c0b0')+L('M78 46l-3 9M86 46l-2 10M94 49l-1 9',2)+S('M14 20L16 2L32 12H46L62 3L62 24C68 42 58 56 38 56C18 56 8 40 14 20Z','#a3c0b0')+N('M20 8L28 14L19 18ZM57 9L49 14L58 19Z','#eba9a4')+'<g class="ce">'+C(27,31,7.5,'#fbe58f')+C(50,31,7.5,'#fbe58f')+D(28,31,2.6,INK)+D(49,31,2.6,INK)+'</g>'+S('M36 38H41L38.5 41Z','#eba9a4')+L('M38.5 41Q34 47 30 43M38.5 41Q43 47 47 43M34 12l8 7M41 11l-6 9M4 36l10 2M5 44l10-1M72 36l-11 2',2)+S('M20 74C18 62 36 60 36 74ZM42 74C42 62 60 62 58 74Z','#b9d2c2')+'</g></svg>';$('cat').innerHTML=CATSVG;
+// ---------- ผมทรงใหม่ ----------
+const W1='M112 120C78 140 92 176 76 204C62 230 84 246 74 274C64 300 84 318 72 346C90 356 108 352 122 340L140 262H220L238 340C252 352 270 356 288 346C276 318 296 300 286 274C276 246 298 230 284 204C268 176 282 140 248 120C220 84 140 84 112 120Z';
+const WV=(k,c)=>`<g transform="translate(0 ${120-120*k}) scale(1 ${k})">`+S(W1,c)+L('M100 190C90 220 104 240 94 270C88 300 100 316 94 340M260 190C270 220 256 240 266 270C272 300 260 316 266 340',2)+'</g>';
+const FR=(f,k,h,l)=>S(f,h)+N('M126 118C140 98 160 92 182 91C160 100 144 112 134 130Z',l,.85)+N('M206 94C222 98 234 108 240 120C228 112 216 106 206 104Z',l,.7)+L(k,2);
+const BOW=(c,k=1)=>`<g transform="scale(${k})">`+S('M0 0C-10-18-30-18-28 0C-30 16-10 16 0 0C10-18 30-18 28 0C30 16 10 16 0 0Z',c)+S('M-4 4L-14 26L-4 24L0 8L4 24L14 26L4 4Z',c)+C(0,0,6,c)+'</g>';
+const BRD=(x,y,n,dx,h,tie)=>rep(n,i=>{const X=x+dx*i,Y=y+i*17,w=14-i*.5;return S(`M${X} ${Y-9}C${X-w-3} ${Y-12} ${X-w-2} ${Y+8} ${X} ${Y+12}C${X+w+2} ${Y+8} ${X+w+3} ${Y-12} ${X} ${Y-9}Z`,h)+L(`M${X-w+3} ${Y-3}Q${X-3} ${Y} ${X} ${Y+10}`,1.6)})+G(x+dx*n,y+n*17,S('M-6-4C-14 14-6 24 0 28C8 22 14 12 6-4Z',h))+(tie=='bow'?G(x+dx*n,y+n*17-4,BOW('#c63c40',.62)):G(x+dx*n,y+n*17-4,R(-8,-4,16,8,tie||'#d9707e',3)));
+const PK='M176 88C150 110 124 134 116 170M188 88C214 110 238 136 245 172',SKK='M214 118C204 100 194 90 184 84M206 128C180 150 150 160 124 168M222 128C238 146 246 164 250 180',BLK='M178 84C172 110 160 140 156 168M196 84C204 110 208 140 206 168M146 92C128 112 116 136 114 162M222 94C240 114 246 138 246 162';
+const BUN=(x,y,r,h)=>C(x,y,r,h)+L(`M${x-r*.55} ${y+r*.2}C${x-r*.5} ${y-r*.7} ${x+r*.6} ${y-r*.6} ${x+r*.45} ${y+r*.15}C${x+r*.3} ${y+r*.6} ${x-r*.25} ${y+r*.45} ${x-r*.1} ${y}M${x-r*.9} ${y+r*.1}l-8 -8M${x+r*.8} ${y-r*.5}l8-8`,2);
+const WISP='M106 204C98 224 104 240 98 256M254 204C262 224 256 240 262 256';
+const HX={
+ braids:{b:(h,d)=>S(HB,d),f:(h,d,l)=>FR(SWEEP,SKK,h,l)+BRD(98,232,7,-1,h)+BRD(262,232,7,1,h)},
+ ribbon:{b:(h,d)=>S(HB,d),f:(h,d,l)=>FR(BLUNT,BLK,h,l)+BRD(100,232,6,-1,h,'bow')+BRD(260,232,6,1,h,'bow')},
+ bobwave:{b:(h,d)=>WV(.68,d),f:(h,d,l)=>FR(BANG,BL,h,l)},shag:{b:(h,d)=>WV(.94,d),f:(h,d,l)=>FR(BANG,BL,h,l)},
+ wave:{b:(h,d)=>WV(1.15,d),f:(h,d,l)=>FR(PART,PK,h,l)},
+ mermaid:{b:(h,d)=>WV(1.32,d),f:(h,d,l)=>FR(PART,PK,h,l)+[[108,164,'#f6b1a0'],[104,188,'#fffaf0'],[252,164,'#f6b1a0'],[256,188,'#fffaf0']].map(([x,y,c])=>G(x,y,BLOOM(c),.8)).join('')},
+ topbun:{b:(h,d)=>BUN(180,60,32,h)+S(HB,d),f:(h,d,l)=>FR(BANG,BL,h,l)+L(WISP,5)+L(WISP,2.4,h)+R(158,80,44,9,'#e58a9c',4)},
+ updo:{b:(h,d)=>BUN(196,58,30,h)+S(HB,d),f:(h,d,l)=>FR(BLUNT,BLK,h,l)+L(WISP,5)+L(WISP,2.4,h)+L('M176 40l-10-10M216 38l8-12M228 60l12-4',3)},
+ bunbraid:{b:(h,d)=>BUN(112,90,30,h)+BUN(248,90,30,h)+S(HB,d),f:(h,d,l)=>FR(PART,PK,h,l)+BRD(100,228,6,-1,h)+BRD(260,228,6,1,h)},
+ sidepony:{b:(h,d)=>S(HB,d),f:(h,d,l)=>FR(SWEEP,SKK,h,l)+S('M252 222C284 250 268 296 290 346C258 350 234 322 236 280C232 256 238 234 252 222Z',h)+L('M256 240C268 270 258 300 272 334M246 250C250 280 246 304 258 330',2)+R(238,222,26,10,'#d9707e',5)},
+ retro:{b:(h,d)=>BUB([[112,140,30],[248,140,30],[96,176,28],[264,176,28],[94,212,27],[266,212,27],[108,242,25],[252,242,25],[180,110,40]],d)+[[84,176],[82,214],[262,176],[258,214],[100,242],[244,242]].map(([x,y])=>SW(x,y,INK)).join(''),f:(h,d,l)=>FR(SWEEP,SKK,h,l)+BUB([[106,196,13],[254,196,13]],h)},
+ pixie:{b:(h,d)=>BUB([[120,110,26],[150,88,26],[184,80,27],[216,90,26],[242,112,26],[102,146,24],[258,146,24],[102,180,20],[258,180,20]],d),f:(h,d,l)=>BUB([[116,144,18],[134,124,20],[160,112,22],[188,108,22],[214,116,21],[236,134,19],[150,140,16],[182,138,17],[212,142,15]],h)+[[126,122],[154,106],[182,102],[208,112],[146,140],[178,138]].map(([x,y])=>SW(x,y,INK)).join('')+EL(170,92,16,5,l,.8)},
+ halfup:{b:(h,d)=>WV(1.2,d),f:(h,d,l)=>FR(SWEEP,SKK,h,l)+BUN(252,122,17,h)+S('M240 112C256 100 272 112 270 132L262 128L258 136L252 126L246 130Z','#c99a68')},
+ locs:{b:(h,d)=>rep(13,i=>{const a=i-6;return T(`M${180+a*8} 104C${180+a*17} 150 ${180+a*17} 220 ${180+a*(17+i%2*2)} ${300-Math.abs(a)*7+(i%3)*12}`,d,11)})+S(HB,d),f:(h,d,l)=>S(PART,h)+L('M140 98L148 108M120 120L132 128M112 146L124 150M220 98L212 108M240 120L228 128M248 146L236 150',2)+[[104,190,86,286],[256,190,274,286],[116,186,104,262],[244,186,256,262]].map(([a,b,c,e])=>T(`M${a} ${b}Q${a} ${b+50} ${c} ${e}`,h,10)+L(`M${a-4} ${b+24}l8 4M${(a+c)/2-5} ${b+50}l9 4`,2)).join('')+G(86,268,R(-7,-5,14,9,'#f0bd55',3))+G(274,268,R(-7,-5,14,9,'#f0bd55',3))},
+ wolf:{b:(h,d)=>S(HAIRS.mess[0],d),f:(h,d,l)=>FR(BANG,BL,h,l)},
+ twotone:{b:(h,d)=>S('M130 100C70 74 44 130 62 190C66 230 50 262 66 300C96 290 106 250 100 214C98 170 112 130 130 108Z',h)+S('M230 100C290 74 316 130 298 190C294 230 310 262 294 300C264 290 254 250 260 214C262 170 248 130 230 108Z','#eea6ae')+L('M108 108C74 128 78 180 84 230M252 108C286 128 282 180 276 230',2)+S(HB,d),f:(h,d,l)=>FR(SWEEP,SKK,h,l)+N('M186 84C206 82 226 90 238 104C242 124 250 150 254 184C246 160 232 140 216 121Z','#eea6ae')+C(126,104,9,'#e58a9c')+C(236,104,9,'#e58a9c')},
+ crown:{b:(h,d)=>S(HB,d),f:(h,d,l)=>FR(PART,PK,h,l)+rep(13,i=>{const a=Math.PI*(1.03+.94*i/12);return G(+(180+78*Math.cos(a)).toFixed(1),+(156+74*Math.sin(a)).toFixed(1),S('M0-13C14-14 16 6 0 13C-16 8-14-12 0-13Z',h)+L('M-6-6Q4 0 2 10',1.6),1,Math.round(a*57.3+90))})}};
+// ---------- เสื้อผ้าเต็มตัว ----------
+const TF='M104 352C114 328 132 320 150 313C164 330 196 330 210 313C228 320 246 328 256 352C244 384 232 410 232 438L238 478H122L128 438C128 410 116 384 104 352Z',TL='M102 350C112 326 132 320 150 313C164 330 196 330 210 313C228 320 248 326 258 350C250 390 246 430 248 476C220 486 140 486 112 476C114 430 110 390 102 350Z',TC='M104 352C114 328 132 320 150 313C164 330 196 330 210 313C228 320 246 328 256 352C246 380 236 400 235 422H125C124 400 114 380 104 352Z',SQ='M116 352L144 318L152 364H208L216 318L244 352C236 388 231 410 231 436H129C129 410 124 388 116 352Z',TK='M126 372C150 388 210 388 234 372C231 400 230 420 232 438L236 470H124L128 438C130 420 129 400 126 372Z';
+const SKT='M128 432H232C240 470 258 510 268 560C230 572 130 572 92 560C102 510 120 470 128 432Z',SKL='M128 432H232C244 490 262 560 270 624C226 638 134 638 90 624C98 560 116 490 128 432Z',GWN='M128 432H232C250 520 276 620 290 706C226 726 134 726 70 706C84 620 110 520 128 432Z',MINI='M126 440H234L248 540H112Z',PNT='M124 438H236C243 500 246 600 242 694H190L180 520L170 694H118C114 600 117 500 124 438Z',SHT='M124 438H236L250 546H190L180 500L170 546H110Z',COAT='M124 430H236C246 490 258 560 262 616H98C102 560 114 490 124 430Z';
+const JK=(c,o=1)=>`<g fill-opacity="${o}">`+S('M102 350C112 326 132 320 150 313L166 480C146 484 128 482 110 476C114 430 110 390 102 350Z',c)+S('M258 350C248 326 228 320 210 313L194 480C214 484 232 482 250 476C246 430 250 390 258 350Z',c)+'</g>',JC=c=>S('M102 350C112 326 132 320 150 313L164 436H118C118 410 110 384 102 350Z',c)+S('M258 350C248 326 228 320 210 313L196 436H242C242 410 250 384 258 350Z',c);
+const LAP=c=>S('M150 313L170 400L138 372L148 358L128 342L136 320Z',c)+S('M210 313L190 400L222 372L212 358L232 342L224 320Z',c),COL=c=>S('M150 312L180 338L158 356L136 322Z',c)+S('M210 312L180 338L202 356L224 322Z',c),CRW=c=>S('M148 312C158 336 202 336 212 312L220 320C206 350 154 350 140 320Z',c);
+const PLT=L('M146 436L128 564M163 436L154 568M180 436V569M197 436L206 568M214 436L232 564',2),FOLD=L('M150 440C146 490 136 530 130 556M180 440V560M210 440C214 490 224 530 230 556',1.8),FLDL=L('M150 440C144 510 134 580 128 626M180 440V630M210 440C216 510 226 580 232 626',1.8),FLY=L('M180 440V484M130 452H230',2),CRE=L('M146 500C144 560 144 630 146 690M214 500C216 560 216 630 214 690',1.6),BTS=(y,c='#f0bd55',x=180)=>y.map(v=>C(x,v,4,c,'stroke-width="2"')).join(''),LACE=(y,a,b,c='#fffaf0')=>rep(Math.round((b-a)/14)+1,i=>C(a+i*14,y,8,c,'stroke-width="2"')),BELT=(c,b='#f0bd55')=>S('M125 430H235V446H125Z',c)+R(171,427,18,22,b,3),RIB=(c,y=462)=>S(`M112 ${y}H248V${y+18}H112Z`,c)+L(`M126 ${y+3}v12M142 ${y+3}v12M158 ${y+3}v12M174 ${y+3}v12M190 ${y+3}v12M206 ${y+3}v12M222 ${y+3}v12M236 ${y+3}v12`,1.6),HD=c=>S('M124 344C112 290 248 290 236 344C224 376 136 376 124 344Z',c),HD2=(c,s)=>S('M142 326C152 362 208 362 218 326C238 336 234 364 180 376C126 364 122 336 142 326Z',c)+T('M164 366V406',s,2)+T('M196 366V402',s,2),PKT=c=>S('M142 430H218L228 470H132Z',c);
+const BIB=c=>S('M136 326L148 318L156 380H140ZM224 326L212 318L204 380H220Z',c)+S('M138 376H222L230 442H130Z',c);
+const JEAN='#7c9ab1';
+// sl: [สีแขนเสื้อ, ชนิด long/short/puff/none, สีปลายแขน], big: ชิ้นยาว
+const WEAR={
+ torn:{sl:['#d9cfae','long','#c8bc96'],big:1,d:S(TF,'#d9cfae')+CRW('#c8bc96')+S(PNT,JEAN)+BIB(JEAN)+STI('M144 384H216L222 436')+S('M160 396H200V424Q180 434 160 424Z','#6f8ea6')+C(147,384,5,'#e0b04f')+C(213,384,5,'#e0b04f')+N('M198 580C214 572 232 580 236 592C226 604 206 604 198 580ZM126 610C140 604 158 610 162 622C150 632 132 630 126 610Z','#a3bf8e')+L('M198 580C214 572 232 580 236 592C226 604 206 604 198 580ZM126 610C140 604 158 610 162 622C150 632 132 630 126 610ZM204 586h26M132 618h24',2)+S('M212 490l20-6 4 22-20 4Z','#e3b592')+FLY},
+ dress:{sl:['#fff6e2','puff'],d:S(SKT,'url(#pGrn)')+FOLD+S(SQ,'url(#pGrn)')+S('M144 318C132 324 126 336 124 350C146 362 168 356 180 342C192 356 214 362 236 350C234 336 228 324 216 318C200 334 160 334 144 318Z','#fff6e2')+BTS([374,396,418],'#fff6e2')+L('M129 436H231')},
+ cardi:{sl:['#d9b98a','long','#c39a66'],d:S(SKT,'#7d6152')+PLT+S(TF,'#fffaf0')+JK('#d9b98a')+L('M124 360q8 10 0 20t0 20t0 20t0 20t0 20M138 356q8 10 0 20t0 20t0 20t0 20t0 20M236 360q8 10 0 20t0 20t0 20t0 20t0 20M222 356q8 10 0 20t0 20t0 20t0 20t0 20',1.8,'#94683c')+BTS([382,412,442],'#7d6152',200)},
+ blazer:{sl:['#80604e','long'],big:1,d:S(PNT,JEAN)+FLY+CRE+S(TF,'#fff2dc')+COL('#fffaf0')+S('M174 340H186L192 420L180 440L168 420Z','#eea6ae')+JK('#80604e')+LAP('#6b4e3f')+BTS([430],'#e0b04f',200)},
+ overall:{sl:['#fff2dc','short'],big:1,d:S(TF,'url(#pStr)')+CRW('#fff6e2')+S(PNT,JEAN)+BIB(JEAN)+S('M158 394H202V424Q180 436 158 424Z','#6f8ea6')+STI('M144 384H216L222 436M132 452H228')+FLY+CRE+S('M116 672H170V694H117ZM190 672H244V694H191Z','#a9c2d2')+C(147,384,5,'#f0bd55')+C(213,384,5,'#f0bd55')},
+ lilac:{sl:['#c9b4e0','puff'],d:S(SKT,'url(#pLil)')+FOLD+S(SQ,'url(#pLil)')+G(180,366,BOW('#b59bd2',.55))+L('M129 436H231M150 370C146 394 146 416 148 434M210 370C214 394 214 416 212 434',2)},
+ trench:{sl:['#cfa978','long','#b98f5c'],big:1,d:S(COAT,'#cfa978')+L('M180 446V614M140 450L128 612M220 450L232 612',2)+S(TL,'#cfa978')+S('M150 313L180 372L210 313C196 330 164 330 150 313Z','#fffaf0')+LAP('#dfc096')+BELT('#a97f4e')+BTS([410,466,500],'#7d5a36',166)+BTS([410,466,500],'#7d5a36',194)},
+ gingham:{sl:['#fff6e2','puff'],d:S(SKT,'url(#pGin)')+FOLD+LACE(562,98,262)+S(SQ,'url(#pGin)')+LACE(362,154,206)+S('M126 428H234V442H126Z','#f0bd55')+G(222,436,BOW('#f0bd55',.5))},
+ street:{sl:['#4f4a50','long','#3c383e'],big:1,d:S(PNT,'#8b946a')+FLY+S('M112 560H138V606H113ZM222 560H248V606H223Z','#7a835a')+S('M118 678H170V694H118ZM190 678H242V694H190Z','#7a835a')+HD('#a9a7a2')+S(TL,'#bdbbb5')+HD2('#a9a7a2','#fff')+S('M146 392C160 380 176 400 190 388C204 380 214 392 212 408C196 420 182 404 168 414C154 420 142 408 146 392Z','#f3b3b4')+L('M156 400l10 4M176 402l10-4M194 396l10 4',2)+RIB('#a9a7a2')},
+ tee:{sl:['#f7c3cc','short'],d:S(MINI,'#514a50')+S('M124 438H236V452H124Z','#6b636a')+L('M150 446Q170 474 196 450',4,'#d5d3cc')+S(TC,'#f7c3cc')+CRW('#fffaf0')+S('M180 408C156 392 158 366 172 370C178 372 180 378 180 380C180 378 182 372 188 370C202 366 204 392 180 408Z','#d9707e')},
+ plaid:{sl:['#fff6e2','long','#fffaf0'],d:S(TF,'#fff6e2')+S(SKT,'url(#pPla)')+PLT+BIB('url(#pPla)')+C(147,384,4,'#f0bd55')+C(213,384,4,'#f0bd55')+LACE(326,154,206)},
+ fair:{sl:['#f2e4c8','long','#d9c39a'],big:1,d:S(PNT,'#96704f')+CRE+S(TL,'#f2e4c8')+L('M106 368l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10',4,'#b86f5c')+L('M110 388H250M112 416H248',4,'#6f8ea6')+L('M116 402h4M130 402h4M144 402h4M158 402h4M172 402h4M186 402h4M200 402h4M214 402h4M228 402h4M240 402h4',6,'#7fa268')+CRW('#d9c39a')+RIB('#d9c39a')},
+ lace:{sl:['#fbf0da','long','#fffaf0'],big:1,d:S(SKL,'url(#pLac)')+FLDL+LACE(530,112,250)+LACE(626,96,264)+S(TF,'url(#pLac)')+S('M150 313L180 380L210 313C196 330 164 330 150 313Z','#00000000')+LACE(324,150,212)+BTS([360,382,404],'#d9b98a')+S('M126 428H234V440H126Z','#e8d3ab')},
+ varsity:{sl:['#f7efdf','long','#4b5f8a'],d:S(SKT,'#4b5f8a')+PLT+L('M97 546C140 558 220 558 263 546',4,'#fffaf0')+S(TL,'#4b5f8a')+S('M150 313L180 350L210 313C196 330 164 330 150 313Z','#fffaf0')+L('M180 350V464')+BTS([376,404,432],'#f7efdf',188)+G(218,384,S('M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z','#f6d489'))+RIB('#f7efdf')},
+ slip:{sl:['#ecdcc4','long'],big:1,d:T('M134 376L148 322','#514a50',3)+T('M226 376L212 322','#514a50',3)+S('M126 374L150 366L180 384L210 366L234 374C230 410 232 440 240 480L252 580H108L120 480C128 440 130 410 126 374Z','#514a50')+L('M150 440C146 490 142 540 138 574M206 440C212 490 218 540 222 574',2,'#80777e')+`<g transform="translate(180 313) scale(1.04 1.5) translate(-180 -313)">`+JK('#f3e4cc',.86)+'</g>'},
+ jump:{sl:['#c9a981','short'],big:1,d:S(PNT,'#c9a981')+CRE+S(TF,'#c9a981')+COL('#d9bf9b')+L('M180 338V484')+BTS([364,388,412],'#80604e')+S('M136 376H164V396H136ZM196 376H224V396H196Z','#bb9a70')+BELT('#80604e')},
+ denim:{sl:[JEAN,'long','#a9c2d2'],d:S(SKT,'url(#pFlo)')+FOLD+S(TF,'url(#pFlo)')+JC(JEAN)+COL('#a9c2d2')+S('M124 376H150V396H126ZM210 376H236L234 396H210Z','#6f8ea6')+STI('M158 350L166 430M202 350L194 430')+BTS([404,422],'#f0bd55',160)},
+ vest:{sl:['#fffaf0','long','#fff'],d:S(SKT,'#dcc4a0')+PLT+S(TF,'#fffaf0')+S('M112 340L140 322L180 382L220 322L248 340C240 384 234 410 234 438L240 478H120L126 438C126 410 120 384 112 340Z','url(#pArg)')+L('M140 322L180 382L220 322',5,'#b59bd2')+COL('#fffaf0')},
+ racer:{sl:['#a9b8e0','long','#4a4650'],big:1,d:S(PNT,'#4a4650')+CRE+S(TL,'#4a4650')+S('M102 350C112 326 132 320 150 313L168 336L140 400L107 382Z','#eea6ce')+S('M258 350C248 326 228 320 210 313L192 336L220 400L253 382Z','#9cc4d2')+L('M180 334V464',4,'#d5d3cc')+L('M126 420L160 400M234 420L200 400',6,'#fffaf0')+S('M150 313C162 324 198 324 210 313L206 296H154Z','#4a4650')+RIB('#5d5864')},
+ velvet:{sl:['#8d3449','long','#6e2436'],d:S(SKT,'#8d3449')+L('M150 440C144 490 134 530 126 556M180 440V562M210 440C216 490 226 530 234 556',3,'#6e2436')+S(SQ,'#8d3449')+LACE(364,154,206)+L('M129 436H231M180 374V434')+BTS([386,402,418],'#f0bd55')+LACE(564,98,262)},
+ jog:{sl:['#e3c8a8','long','#d0b08a'],big:1,d:S(PNT,'#e3c8a8')+S('M118 676H170V694H118ZM190 676H242V694H190Z','#d0b08a')+HD('#d0b08a')+S(TL,'#e3c8a8')+HD2('#d0b08a','#fffaf0')+PKT('#d9ba94')+RIB('#d0b08a')},
+ knit:{sl:['#d3ab78','long','#c0935c'],d:S(MINI,'#80604e')+S(TL,'#d3ab78')+[132,180,228].map(x=>L(`M${x} 350q10 12 0 24t0 24t0 24t0 24M${x} 350q-10 12 0 24t0 24t0 24t0 24`,2,'#94683c')).join('')+CRW('#e2c093')+RIB('#c0935c')},
+ y2k:{sl:['','none'],d:S(MINI,'#cfcad6')+L('M130 470l20 60M160 450l14 80M200 450l14 80M226 466l10 60',2,'#a59eb0')+T('M132 380L148 322','#e58a9c',5)+T('M228 380L212 322','#e58a9c',5)+S('M126 372C150 388 210 388 234 372C231 396 230 410 231 424H129C130 410 129 396 126 372Z','#e58a9c')+[[146,400],[166,412],[190,402],[212,408],[178,396]].map(([x,y])=>`<path d="M${x} ${y-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#fff3c4" stroke-width="1.6"/>`).join('')},
+ aloha:{sl:['#6fb0ad','short'],d:S(SHT,'#f7e7c4')+FLY+S('M104 352C114 328 132 320 150 313L180 386L210 313C228 320 246 328 256 352C246 390 244 430 248 476H112C116 430 114 390 104 352Z','#6fb0ad')+[[130,372],[146,420],[134,456],[214,420],[232,372],[224,456]].map(([x,y],i)=>G(x,y,BLOOM(i%2?'#fbe09a':'#f6b1a0','#d9705c'),.95)).join('')+S('M150 312L180 386L150 364L136 328ZM210 312L180 386L210 364L224 328Z','#579894')+L('M180 386V476')},
+ gown:{sl:['#b8474e','off'],big:1,d:S(GWN,'#b8474e')+L('M152 440C142 540 124 640 112 712M180 440V720M208 440C218 540 236 640 248 712',2.4,'#7e2c33')+S('M124 372C146 354 170 358 180 378C190 358 214 354 236 372C232 400 231 420 232 438H128C129 420 128 400 124 372Z','#b8474e')+C(180,386,8,'#f6d489')+S('M126 430H234V442H126Z','#e0a050')},
+ sport:{sl:['','none'],big:1,d:S('M126 440H234C240 500 236 600 226 694H190L180 520L170 694H134C124 600 120 500 126 440Z','#5d776c')+L('M131 500C134 570 140 640 146 690M229 500C226 570 220 640 214 690',4,'#f6d489')+S('M126 440H234V462H125Z','#6e8c80')+S('M134 324L150 316C152 368 208 368 210 316L226 324C232 360 234 390 232 418H128C126 390 128 360 134 324Z','#6e8c80')+L('M129 406H231',6,'#f6d489')},
+ hood:{sl:['#e6b26e','long','#d59a5a'],big:1,d:S(PNT,JEAN)+CRE+HD('#d59a5a')+S(TL,'#e6b26e')+HD2('#d59a5a','#fff6e2')+PKT('#d59a5a')+RIB('#d59a5a')},
+ suit:{sl:['#f7efdf','long'],big:1,d:S(PNT,'#f7efdf')+CRE+S(TF,'#5f4a4c')+JK('#f7efdf')+LAP('#fffaf0')+BTS([428],'#e0b04f',198)+G(224,398,BLOOM('#eea6ae'),.8)}};
+const LA='M116 352C101 392 93 430 90 496',RA='M244 352C259 392 267 430 270 496',RU='M244 352C256 396 268 436 282 438C296 438 295 416 294 400';
+const CUF=(d,c)=>`<g stroke-linecap="butt">${L(d,39)}</g>`.replace('stroke-linecap="butt"','style="stroke-linecap:butt"')+`<g style="stroke-linecap:butt">${L(d.replace(/^M(\S+) (\S+)L(\S+) (\S+)$/,(m,a,b,x,y)=>{const f=(+y>+b?3:-3);return `M${a} ${+b+f}L${x} ${+y-f}`}),33,c)}</g>`;
+const BELL='M128 328C108 330 84 344 78 356L56 474C74 484 96 484 110 474L128 396Z',BELR='M232 328C252 330 270 344 280 356L314 414C310 440 288 462 262 466L232 396Z';
+function limbs(s,a,only){
+ const [c,t,k]=WEAR[s.fit].sl,up=s.pose&&s.pose!='down',rr=up?RU:RA,sh=['M116 352C110 370 106 382 103 396',up?'M244 352C250 372 255 384 260 398':'M244 352C250 370 254 382 257 396'];
+ let o=only?'':(C(89,512,12,a)+(up?'':C(271,512,12,a))+T(LA,a,22)+T(rr,a,22));
+ if(t=='long'){o+=T(LA,c,31)+T(rr,c,31);if(k)o+=CUF('M91 474L89 500',k)+(up?CUF('M296 418L293 398',k):CUF('M269 474L271 500',k))}
+ if(t=='short')o+=T(sh[0],c,33)+T(sh[1],c,33);
+ if(t=='puff')o+=S('M126 326C86 320 72 372 88 398C102 406 118 402 126 392Z',c)+S('M234 326C274 320 288 372 272 398C258 406 242 402 234 392Z',c)+L('M100 344Q92 370 98 398M260 344Q268 370 262 398',1.8);
+ if(t=='bell'){const v=S('M56 474C74 484 96 484 110 474L106 466C92 472 76 472 60 466Z','#8a5a52');o+=S(BELL,c)+(up?S(BELR,c):`<g transform="translate(360 0) scale(-1 1)">${S(BELL,c)}</g>`)}
+ if(t=='off')o+=T('M128 374C112 374 102 382 98 392',c,12)+T('M232 374C248 374 258 382 262 392',c,12);
+ return o;
+}
+// ---------- เครื่องประดับใหม่ ----------
+Object.assign(ACCS,{
+ straw:S('M62 142C98 102 262 102 298 142C306 158 240 152 180 150C120 152 54 158 62 142Z','#e6c27c')+S('M112 128C108 56 252 56 248 128C210 116 150 116 112 128Z','#efd094')+L('M118 104C150 92 210 92 242 104M126 84C150 74 210 74 234 84M150 66C170 60 190 60 210 66M84 136C130 118 230 118 276 136',1.6,'#b98a45')+S('M111 114C150 100 210 100 249 114V128C210 116 150 116 111 128Z','#c9794f')+G(244,124,BOW('#c9794f',.75)),
+ redberet:ACCS.beret.replaceAll('#8e5b45','#b8474e').replaceAll('#5e3627','#6e1f28').replaceAll('#c2937a','#e59a9a'),
+ bucket:S('M88 154C140 134 220 134 272 154L246 116H114Z','#e8d6b2')+S('M114 122C114 58 246 58 246 122C210 112 150 112 114 122Z','#f2e4c8')+STI('M100 144C146 128 214 128 260 144M108 134C148 120 212 120 252 134','#b99a68'),
+ bowband:T('M107 156C122 90 238 90 253 156','#e0bf96',8)+G(180,98,BOW('#ecd2ac',1.15)),
+ catphones:S('M118 100L120 54L156 80ZM242 100L240 54L204 80Z','#e9a3b4')+N('M126 88L127 68L143 80ZM234 88L233 68L217 80Z','#fbdce2')+ACCS.phones.replaceAll('#e58a9c','#b59bd2').replaceAll('#fff2d6','#f3b3c4'),
+ fcrown:T('M106 156C124 98 236 98 254 156','#7fa268',6)+rep(9,i=>{const a=Math.PI*(1.06+.88*i/8);return G(+(180+74*Math.cos(a)).toFixed(1),+(160+50*Math.sin(a)).toFixed(1),G(8,-8,LEAF('#98b87c'),.4,40)+BLOOM(i%3==1?'#f6b1a0':'#fffaf0'),i%2?.85:1.05)}),
+ clips:G(120,150,S('M-16-5C-4-10 12-8 20-2C12 4-4 4-16-5Z','#f0bd55')+G(-10,-2,BLOOM('#fffaf0'),.8),1,-24)+G(118,170,S('M-16-5C-4-10 12-8 20-2C12 4-4 4-16-5Z','#e58a9c')+G(-10,-2,BLOOM('#f7c3cc'),.8),1,-14),
+ pinkbow:G(246,110,BOW('#eea6ae',1.15),1,18),
+ daisy:[107,253].map(x=>L(`M${x} 214V228`,2)+G(x,240,BLOOM('#fffaf0'),.95)).join(''),
+ gold:[[34,30],[40,52],[46,74]].map(([w,h],i)=>L(`M${180-w} 306Q180 ${306+h*1.5} ${180+w} 306`,5)+L(`M${180-w} 306Q180 ${306+h*1.5} ${180+w} 306`,2.2,'#f6cf6a')).join('')+C(180,345,5,'#f6cf6a','stroke-width="2"')+C(180,362,7,'#f6cf6a','stroke-width="2"'),
+ tote:L('M74 548C72 508 106 508 104 548',7)+L('M74 548C72 508 106 508 104 548',3,'#f2e4c8')+S('M56 544H122L126 608H52Z','#f7ecd4')+G(82,580,BLOOM('#f6b1a0'),.7)+G(98,574,BLOOM('#fbe09a'),.6)+G(90,598,LEAF('#98b87c'),.45,20),
+ basket:T('M62 552C58 498 120 498 116 552','#b07a4a',5)+S('M48 548H130L120 600H58Z','#d3a666')+L('M52 562H127M55 576H124M57 588H121M68 550l4 48M84 550l2 48M100 550l-2 48M114 550l-6 48',1.8,'#8a5a34')+S('M46 544H132V554H46Z','#e0b878'),
+ satchel:T('M70 544C70 508 108 508 108 544','#80503a',4)+S('M48 540H130V592Q89 600 48 592Z','#a86c48')+S('M48 540H130V562Q89 580 48 562Z','#96593a')+R(83,564,12,14,'#f0bd55',3),
+ camera:L('M150 316C140 360 142 390 148 410M210 316C220 360 218 390 212 410',7)+L('M150 316C140 360 142 390 148 410M210 316C220 360 218 390 212 410',3,'#96663f')+S('M160 396L166 386H194L200 396Z','#d5d3cc')+R(140,394,80,48,'#584f52',7)+S('M140 402H220V412H140Z','#d5d3cc')+C(180,420,17,'#8b8489')+C(180,420,10,'#a9d0dc')+D(176,416,3,'#fff')+C(208,404,3,'#e58a9c','stroke-width="1.6"'),
+ scrunch:BUB([[74,492,9],[82,498,9],[92,499,9],[102,496,9],[107,490,8],[98,486,8],[84,485,8]],'#eea6ae')+L('M80 490l2 8M92 488v10M102 488l-2 8',1.8),
+ watch:T('M75 486L107 489','#a86c48',9)+C(91,488,13,'#fffaf0')+L('M91 480V488L97 491',2)});
+const PACK=S('M118 338C112 330 248 330 242 338L262 470C230 486 130 486 98 470Z','#a86c48'),STRP=T('M134 326C124 360 124 400 132 436','#96593a',8)+T('M226 326C236 360 236 400 228 436','#96593a',8)+C(129,392,4,'#f0bd55')+C(231,392,4,'#f0bd55');
+ACCS.backpack=S('M118 344C120 326 240 326 242 344L252 460C230 474 130 474 108 460Z','#b8784f')+S('M122 344C140 332 220 332 238 344L240 390C210 402 150 402 120 390Z','#a86c48')+S('M134 412H226V462H134Z','#a86c48')+L('M164 334C164 318 196 318 196 334',5)+R(174,382,12,18,'#f0bd55',3)+R(174,424,12,10,'#f0bd55',3);
+// ---------- ฉากใหม่ ----------
+BGS.picnic=W('#d3e8e4')+D(80,76,30,'#fbe09a')+S('M-600 290C-200 220 40 270 200 240C420 210 640 270 960 230V700H-600Z','#b9d19c')+S('M-600 340C-200 300 100 340 300 316C500 300 700 330 960 310V700H-600Z','#9dbd80')+T('M384 330C378 260 392 200 386 150','#96704f',18)+BUB([[386,90,52],[340,120,38],[432,120,40],[370,50,38],[412,56,38]],'#98b87c')+BUB([[-70,250,30],[-40,262,26],[-104,262,28]],'#98b87c')+rep(16,i=>G(-180+i*46,356+(i*37)%50,BLOOM(['#fffaf0','#f6b1a0','#fbe09a'][i%3]),.7))+S('M10 404H350L420 470H-60Z','url(#pGin)')+G(52,430,ACCS.basket.replace(/<path/g,'<path'),.01);
+BGS.street=W('#f3dfc4')+[[-190,'#e3b592',60],[-60,'#b9cfc4',20],[70,'#f3c9b8',90],[200,'#d8c7e0',40],[330,'#ecd29a',70],[460,'#b9cfc4',30]].map(([x,c,y],i)=>S(`M${x} 340V${y}L${x+65} ${y-34}L${x+130} ${y}V340Z`,c)+[0,1].map(r=>[22,76].map(k=>R(x+k,y+22+r*62,32,42,'#dcebe4',3)+L(`M${x+k+16} ${y+22+r*62}v42`,2)).join('')).join('')+S(`M${x+8} 262H${x+122}V340H${x+8}Z`,'#fff3da')+S(`M${x+2} 242H${x+128}L${x+134} 268H${x-4}Z`,['#d9707e','#8fb07c','#e0a050'][i%3])+L(`M${x+30} 242v26M${x+65} 242v26M${x+100} 242v26`,2)).join('')+W('#dccbb0',340)+H(340)+W('#a89b92',372)+H(372)+[-160,-40,80,200,320,440].map(x=>S(`M${x} 392H${x+60}L${x+76} 452H${x+4}Z`,'#fff6e2')).join('');
+const CHAIR=S('M66 484C50 380 76 296 118 288H242C284 296 310 380 294 484Z','#eebfae')+N('M242 290C282 298 308 380 293 482H262C276 400 268 330 242 290Z','#b06a5a',.25);
+// ---------- ไอคอนเครื่องสำอาง ----------
+Object.assign(MK,{
+ fin:v=>({gloss:S('M38 10H62V48H38Z','#fffaf0')+S('M36 48H64V90H36Z','#f0a9b4')+L('M44 56V82',3,'#fff'),matte:S('M34 50H66V90H34Z','#514a50')+S('M38 34H62V50H38Z','#f0bd55')+S('M41 34V18L59 12V34Z','#a8404a'),balm:S('M36 46H64V90H36Z','#f7c3cc')+S('M40 46V22C46 12 54 12 60 22V46Z','#fbdce2')})[v],
+ lash:v=>({mascara:S('M20 60H46V90H20Z','#514a50')+L('M66 88V50',4)+T('M66 50V16','#514a50',5)+L('M56 20h20M56 28h20M56 36h20M56 44h20',2),curl:L('M34 90C30 60 60 60 64 34M62 90C66 60 40 60 34 34',5,'#8b8489')+L('M30 30Q50 8 70 30M32 38Q50 18 68 38',4)+C(32,88,7,'#e58a9c')+C(64,88,7,'#e58a9c'),cat:S('M60 12L70 18L38 74L30 88L28 70Z','#514a50')+L('M10 34Q28 16 46 32L58 22',5),doll:N('M14 46Q50 14 86 46Q50 80 14 46Z','#fffdf6')+C(50,46,14,'#8f9a56')+L('M14 46Q50 14 86 46Q50 80 14 46M30 62l-4 10M42 68l-2 11M58 68l2 11M70 62l4 10',3)})[v],
+ brow:v=>G(0,4,L({arch:'M16 56Q46 20 84 50',bold:'M18 50Q46 34 82 44',flat:'M18 46H82'}[v],v=='bold'?13:7,'#80604e')+S('M34 78L74 70L86 74L76 80L36 88Z','#e0b878')),
+ deco:v=>({freckle:[[24,44],[40,36],[56,46],[74,38],[34,60],[52,64],[70,58]].map(([x,y])=>D(x,y,4,'#a8664a')).join(''),stub:N('M14 40C30 62 70 62 86 40V60C80 86 20 86 14 60Z','#b98a68',.5)+rep(22,i=>D(22+(i*29)%58,56+(i*11)%22,2.2,'#4a3222'))+L('M36 48Q50 58 64 48',4),beard:S('M12 30C26 50 38 48 42 44C48 40 52 40 58 44C62 48 74 50 88 30C92 66 72 92 50 92C28 92 8 66 12 30Z','#94674a')+S('M36 54Q50 48 64 54Q50 66 36 54Z','#fff6e2'),hi:C(50,54,30,'#fbe9b8')+S('M50 30l6 18 18 6-18 6-6 18-6-18-18-6 18-6Z','#fffaf0')})[v]});
+function arm(s,a){
+ if(!s.pose||s.pose=='down')return '';const br=s.pose=='brush'||s.hold,nl=s.nail?NAIL[s.nail][0]:'',nd=(x,y,q)=>nl?`<ellipse cx="${x}" cy="${y}" rx="4" ry="5.5" fill="${nl}" stroke-width="1.6" transform="rotate(${q} ${x} ${y})"/>`:'';
+ return (s.hold?HOLD[s.hold]:br?T('M330 404L286 356','#8e5b45',5)+T('M286 356L274 343','#f0bd55',8)+S('M280 336C268 326 256 316 244 314C244 326 254 340 268 350Z','#c98f74')+L('M250 320L268 340',1.8):T('M290 360L278 312',a,10)+T('M302 358L316 314',a,10))
+ +S('M274 388C266 370 272 354 288 350C308 346 320 358 316 376C314 388 304 396 294 396C284 396 278 394 274 388Z',a)+L('M290 364Q304 360 315 366M289 376Q302 372 315 378',2)+(br?nd(280,368,20)+nd(279,378,10)+nd(281,388,0):L('M276 372Q290 366 294 378',2.4)+nd(277,311,-14)+nd(316.500,312,18)+nd(292,377,60));
+}
+// ---------- ของแฟนตาซี: วาด ----------
+const MIR=c=>c+`<g transform="translate(360 0) scale(-1 1)">${c}</g>`,OP=(o,c)=>`<g opacity="${o}">${c}</g>`;
+const ST=(x,y,r,f='#f6d489',w=1.8)=>`<path d="M${x} ${y-r}l${r*.3} ${r*.66} ${r*.7} ${r*.34}-${r*.7} ${r*.34}-${r*.3} ${r*.66}-${r*.3}-${r*.66}-${r*.7}-${r*.34} ${r*.7}-${r*.34}Z" fill="${f}" stroke-width="${w}"/>`;
+const MOON=f=>S('M6-17C-12-20-20-6-17 5C-14 18 4 22 15 12C4 12-4 6-4-3C-4-9 0-14 6-17Z',f);
+const BF=(a,b)=>S('M0 0C-6-18-26-22-26-8C-26 2-12 4 0 2ZM0 0C6-18 26-22 26-8C26 2 12 4 0 2Z',a)+S('M0 2C-10 4-20 10-14 18C-8 22-2 12 0 4ZM0 2C10 4 20 10 14 18C8 22 2 12 0 4Z',b)+L('M0-6V10M0-6l-5-8M0-6l5-8',2);
+const BWG=(a,b)=>MIR(S('M168 336C140 240 40 210 16 256C2 300 50 350 110 362C62 366 34 410 58 446C88 476 146 436 168 372Z',a)+N('M156 332C130 266 60 236 36 268C30 300 76 336 156 348Z',b,.75)+N('M150 374C110 374 66 396 72 430C96 450 138 416 150 374Z',b,.75)+L('M162 344C120 320 74 290 40 270M160 352C130 350 90 340 56 320M158 366C126 384 96 404 76 432',1.8)+C(34,262,5,'#fffaf0','stroke-width="2"')+C(66,438,5,'#fffaf0','stroke-width="2"'));
+const AWG=MIR(S('M160 344C120 270 60 236 12 246C18 258 24 264 32 268C16 270 10 276 6 286C18 294 28 296 38 296C24 302 20 310 20 320C34 326 46 324 56 322C46 330 46 338 50 348C86 356 130 366 160 384Z','#fffdf6')+L('M32 268C70 280 110 306 146 340M38 296C76 304 112 324 144 350M56 322C88 326 116 340 142 360',2,'#b9c4cf'));
+const LFSK='M128 432H232C244 470 258 508 272 536L246 532L240 566L216 540L198 578L180 544L162 578L144 540L120 566L114 532L88 536C102 508 116 470 128 432Z';
+const CRS=(c,l='#f6d489')=>S('M127 384C150 398 210 398 233 384C230 404 230 420 232 438L236 456C210 466 150 466 124 456L128 438C130 420 130 404 127 384Z',c)+L('M172 402L188 412M188 402L172 412M172 418L188 428M188 418L172 428M172 434L188 444M188 434L172 444',2.2,l)+L('M150 396C148 416 148 436 146 458M210 396C212 416 212 436 214 458',1.8);
+const GEAR=(x,y,r,f='#e0b04f')=>G(x,y,rep(8,i=>`<rect x="-3" y="${-r-4}" width="6" height="7" fill="${f}" stroke-width="2" transform="rotate(${i*45})"/>`)+C(0,0,r,f,'stroke-width="2.2"')+C(0,0,r*.4,'#80563c','stroke-width="1.8"'));
+const STRP2=T('M140 372L152 320','#5b629c',5)+T('M220 372L208 320','#5b629c',5);
+Object.assign(WEAR,{
+ leafy:{sl:['#dbe8c0','puff'],d:S(LFSK,'#93b56c')+L('M150 440C146 480 144 510 144 536M180 440V540M210 440C214 480 216 510 216 536',1.8)+S(SQ,'#7fa25c')+[[132,346,-150],[146,368,-170],[164,376,-178],[196,376,178],[214,368,170],[228,346,150]].map(([x,y,a])=>G(x,y,LEAF('#a9c97f'),.72,a)).join('')+S('M126 428H234V440H126Z','#96704f')+G(180,434,BLOOM('#fffaf0'),.8)},
+ night:{sl:['','none'],b:OP(.72,S('M120 322C88 380 66 460 50 590H310C294 460 272 380 240 322Z','#9a9cd2')),d:S(SKT,'url(#pNight)')+FOLD+STRP2+S(TK,'url(#pNight)')+OP(.6,S('M104 344C130 322 230 322 256 344C262 372 236 388 216 372C196 390 164 390 144 372C124 388 98 372 104 344Z','#b5b7e4'))+C(180,374,7,'#f6d489')+L('M128 434H232',5,'#f6d489')},
+ mahou:{sl:['#cfe3f4','puff'],d:S(SKT,'#f5bfd8')+PLT+L('M106 520C150 532 210 532 254 520',7,'#cfe3f4')+LACE(562,98,262)+S(SQ,'#fdeef4')+S('M126 424H234V442H126Z','#b9a4e0')+S('M116 352L144 318L160 372L134 372ZM244 352L216 318L200 372L226 372Z','#b9d8ee')+G(180,378,BOW('#e889b0',1.2))+C(180,378,7,'#f6d489')},
+ corset:{sl:['#fff2dc','puff'],d:S(SKT,'#f2e4c8')+FOLD+LACE(562,98,262)+S('M126 440C110 470 100 500 94 530C126 530 150 500 160 452ZM234 440C250 470 260 500 266 530C234 530 210 500 200 452Z','#96683f')+S(TF,'#fff2dc')+COL('#fffaf0')+CRS('#80563c')+GEAR(214,372,9)},
+ mermaid:{sl:['#8fd3ca','off'],d:S(SKT,'url(#gMer)')+rep(4,r=>L(rep(7,i=>`M${116-r*6+i*(18+r*2)} ${458+r*24}q${9+r} 12 ${18+r*2} 0`),1.8,'#3f8f8a'))+S('M124 374C146 352 172 358 180 380C188 358 214 352 236 374C232 402 231 420 232 438H128C129 420 128 402 124 374Z','#6fc2b8')+L('M136 376C142 392 148 402 158 412M152 368C156 388 162 400 168 408M224 376C218 392 212 402 202 412M208 368C204 388 198 400 192 408',1.8,'#3f8f8a')+BTS([382],'#fffaf0')+rep(8,i=>C(131+i*14,436,5,'#fffaf0','stroke-width="1.8"'))},
+ ranger:{sl:['#e8dcc0','long','#96704f'],d:S(SKT,'#7d9a5c')+FOLD+S(TF,'#8aa868')+S('M112 340C130 322 230 322 248 340C250 362 214 376 180 392C146 376 110 362 112 340Z','#66804a')+L('M172 362L188 372M188 362L172 372',2.2,'#f6d489')+T('M226 344L134 440','#96704f',8)+BELT('#80563c')+R(132,440,30,28,'#a9764a',5)+L('M132 452H162',2)},
+ goth:{sl:['#4a3f4a','long','#8d3449'],d:S(SKT,'#8d3449')+S('M126 436C112 476 102 510 94 540L130 556L152 444ZM234 436C248 476 258 510 266 540L230 556L208 444Z','#4a3f4a')+LACE(562,98,262,'#4a3f4a')+S(SQ,'#4a3f4a')+LACE(362,156,204,'#8d3449')+CRS('#8d3449','#4a3f4a')+C(180,380,6,'#c63c40')},
+ tavern:{sl:['#fff6e2','puff'],d:S(SKT,'url(#pDir)')+S('M150 440H210L228 552C200 560 160 560 132 552Z','#fff6e2')+LACE(552,136,224)+S(TF,'#fff6e2')+S('M150 313C158 340 202 340 210 313L220 330C206 372 154 372 140 330Z','#fffaf0')+CRS('#6f8f56','#fff6e2')+T('M136 386L142 330','#6f8f56',9)+T('M224 386L218 330','#6f8f56',9)},
+ moon:{sl:['#4f5998','long','#7f88c8'],d:S(SKT,'url(#pNight)')+FOLD+S(TF,'url(#pNight)')+S('M150 313C160 344 200 344 210 313L222 326C206 362 154 362 138 326Z','#7f88c8')+G(180,392,MOON('#f6d489'),1.05)+L('M128 438H232',5,'#f6d489')},
+ kimono:{sl:['url(#pKim)','bell'],d:S(COAT,'url(#pKim)')+L('M190 452C200 510 206 560 208 612',2.4)+S(TF,'url(#pKim)')+S('M210 313L150 420H172L226 328Z','#f3b3b4')+S('M150 313L214 420H190L134 328Z','#fffaf0')+S('M122 408H238V454H122Z','#5f679f')+S('M122 424H238V436H122Z','#e889a0')+G(180,430,BLOOM('#fffaf0'),.8)},
+ cyber:{sl:['#444a60','long','#7fd8d0'],d:S(PNT,'#444a60')+S(TF,'#444a60')+S('M154 296H206L212 324C200 334 160 334 148 324Z','#343a4e')+S('M126 350L156 338L170 440L132 440ZM234 350L204 338L190 440L228 440Z','#7a62a8')+L('M118 356L146 440M242 356L214 440M180 334V476M150 330C160 340 200 340 210 330',3.4,'#7fe3da')+C(180,372,9,'#7fe3da')},
+ angel:{sl:['','none'],b:AWG,d:S(SKL,'#fffdf6')+FLDL+T('M140 372L152 320','#fffdf6',6)+T('M220 372L208 320','#fffdf6',6)+S(TK,'#fffdf6')+L('M180 380L150 432M180 380L210 432M140 384C146 404 146 418 144 432M220 384C214 404 214 418 216 432',1.8,'#a9b4c4')+L('M128 434H232',7)+L('M128 434H232',3.4,'#f6cf6a')+C(180,380,7,'#f6cf6a')},
+ wizard:{sl:['#554d80','bell'],d:S(COAT,'#554d80')+S(TF,'#fff6e2')+COL('#fffaf0')+S('M174 340H186L190 416L180 430L170 416Z','#8d3449')+JK('#554d80')+L('M150 313L166 478M210 313L194 478',4,'#f6cf6a')+ST(128,392,10)+ST(234,404,10)+ST(140,440,7)+ST(222,448,7)+S('M118 330C136 316 150 312 150 312L160 352C140 356 122 350 118 330ZM242 330C224 316 210 312 210 312L200 352C220 356 238 350 242 330Z','#6b62a0')},
+ armor:{sl:['#d9c7a0','long','#80563c'],d:S(SKT,'#b99a68')+S('M130 444H156L150 524H112ZM230 444H204L210 524H248ZM166 444H194L200 530H160Z','#8a5f42')+S(TF,'#8a5f42')+L('M180 332V430M122 384C150 398 210 398 238 384M128 412C150 422 210 422 232 412',2.2)+S('M94 356C90 326 116 312 142 318C148 340 138 362 118 372C106 372 98 366 94 356ZM266 356C270 326 244 312 218 318C212 340 222 362 242 372C254 372 262 366 266 356Z','#a9764a')+L('M100 350C108 332 124 326 140 328M260 350C252 332 236 326 220 328',2)+BTS([350,398],'#e0b04f',160)+BTS([350,398],'#e0b04f',200)+BELT('#5e3f2c')},
+ starball:{sl:['#4b5590','off'],d:S('M128 432H232C262 470 284 520 292 566C240 580 120 580 68 566C76 520 98 470 128 432Z','url(#pNight)')+FOLD+S('M124 374C146 354 172 360 180 380C188 360 214 354 236 374C232 402 231 420 232 438H128C129 420 128 402 124 374Z','#4b5590')+L('M150 384C152 404 150 420 148 434M210 384C208 404 210 420 212 434M180 384V434',1.8)+ST(180,382,11)+ST(150,404,6)+ST(212,408,6)+L('M128 435H232',5,'#c9cef0')},
+ butter:{sl:['#e8f0d0','puff'],b:BWG('#cfe6b0','#f3f4c4'),d:S(LFSK,'#a9c283')+L('M150 446C146 480 144 510 144 536M180 446V540M210 446C214 480 216 510 216 536',1.8)+S(TF,'#f4efd4')+S('M150 313C158 340 202 340 210 313L220 330C206 368 154 368 140 330Z','#cfe0a9')+CRS('#8a5f42','#cfe0a9')+G(180,376,BLOOM('#f6b1a0'),.9)},
+ princess:{sl:['#e8dbf5','puff'],d:S('M128 432H232C262 470 284 520 292 566C240 580 120 580 68 566C76 520 98 470 128 432Z','#d3bce8')+S('M132 438C120 480 96 500 84 530C120 536 150 520 180 484C210 520 240 536 276 530C264 500 240 480 228 438Z','#e6d6f4')+[[98,528],[140,516],[180,488],[220,516],[262,528]].map(([x,y])=>G(x,y,BLOOM('#fffaf0','#e58a9c'),.8)).join('')+S(SQ,'#c6aae0')+L('M154 366L160 434M206 366L200 434',1.8)+G(180,372,BOW('#f0c6dd',.75))+[[150,436],[180,438],[210,436]].map(([x,y])=>G(x,y,BLOOM('#fffaf0','#e58a9c'),.75)).join('')},
+ gear:{sl:['#fff2dc','puff'],d:S(SKT,'#8a6346')+PLT+S('M150 440H210L222 540H138Z','#5e4334')+S(TF,'#fff2dc')+L('M160 340V384M200 340V384',1.8,'#c9b48c')+S('M128 376H232L232 438L236 458H124L128 438Z','#6e4f3c')+T('M136 380L146 324','#6e4f3c',7)+T('M224 380L214 324','#6e4f3c',7)+GEAR(158,414,13)+GEAR(192,426,10,'#c98a4a')+GEAR(208,400,8)+G(180,340,BOW('#8d3449',.65))},
+ cloud:{sl:['#fdfdff','puff'],d:S(SKT,'#bcdcf0')+FOLD+BUB([[96,552,15],[118,560,17],[144,562,18],[172,564,18],[200,564,18],[226,560,17],[252,554,15]],'#fdfdff')+S(SQ,'#d6eaf7')+BUB([[134,436,11],[152,440,13],[172,440,13],[192,440,13],[212,440,13],[228,436,11]],'#fdfdff')+BUB([[158,366,9],[172,370,10],[188,370,10],[202,366,9]],'#fdfdff')+ST(180,402,9)},
+ travel:{sl:['#dccaa4','long','#a98a5c'],d:S(PNT,'#80604e')+S(TL,'#c2a474')+T('M142 380L226 462','#80563c',7)+BELT('#80563c')+R(206,446,34,30,'#96683f',5)+S('M100 346C124 316 236 316 260 346C266 384 230 404 180 408C130 404 94 384 100 346Z','#7a8f58')+S('M130 330C146 366 214 366 230 330C244 350 224 378 180 384C136 378 116 350 130 330Z','#8fa56a')+C(180,392,7,'#e0b04f')+L('M118 372C140 390 160 396 172 398M242 372C220 390 200 396 188 398',1.8)}});
+const HATW=S('M52 146C98 108 262 108 308 146C318 166 244 156 180 154C116 156 42 166 52 146Z','#6b5791')+S('M112 134C130 92 148 44 174 6C188-10 216-2 240 16C222 16 212 24 214 38C222 72 240 106 248 134C210 118 150 118 112 134Z','#7d68a6')+N('M206 30C214 72 226 106 236 130L248 134C240 106 222 72 214 38Z','#4b3a70',.4)+L('M150 60C162 66 176 66 188 60',1.8)+S('M118 112C150 100 210 100 242 112L248 134C210 118 150 118 112 134Z','#4b3a70');
+const NEC=(w,h)=>L(`M${180-w} 306Q180 ${306+h*2} ${180+w} 306`,5)+L(`M${180-w} 306Q180 ${306+h*2} ${180+w} 306`,2.2,'#f6cf6a');
+Object.assign(ACCS,{
+ witch:HATW+[[206,118,'#f6b1a0'],[226,122,'#fffaf0'],[244,130,'#eea6ae']].map(([x,y,c])=>G(x,y,BLOOM(c))).join('')+G(252,116,LEAF('#98b87c'),.6,60),witch2:HATW+G(222,118,BOW('#e5a3c8',1.05))+ST(160,86,9),
+ moontiara:T('M110 146C130 116 230 116 250 146','#f0bd55',4)+G(182,100,MOON('#f6d489'),1.25,-40)+[[136,120],[156,112],[206,112],[226,120]].map(([x,y])=>S(`M${x} ${y-14}l6 9-6 9-6-9Z`,'#bfe0f0')).join('')+C(180,126,5,'#e58a9c'),
+ horns:MIR(S('M136 112C112 96 104 66 122 38C122 60 134 74 152 92Z','#d9b98a')+L('M118 82l14-6M116 66l10-4M126 98l14-8',2))+rep(9,i=>{const a=Math.PI*(1.08+.84*i/8);return G(+(180+72*Math.cos(a)).toFixed(1),+(156+48*Math.sin(a)).toFixed(1),G(6,-6,LEAF('#7fa268'),.45,50)+BLOOM(['#f6b1a0','#fffaf0','#e58a9c'][i%3]),.95)}),
+ laurel:rep(14,i=>{const a=Math.PI*(1.04+.92*i/13);return G(+(180+74*Math.cos(a)).toFixed(1),+(160+50*Math.sin(a)).toFixed(1),LEAF(i%2?'#98b87c':'#7fa268'),.62,Math.round(a*57.3+90)+(i<7?-60:60))})+C(180,110,5,'#f6cf6a'),
+ catberet:S('M112 82L108 34L150 62ZM232 74L246 30L206 56Z','#5a5a94')+N('M118 72L116 48L138 62ZM230 66L238 44L216 58Z','#eea6ae')+S('M98 132C80 84 140 52 206 60C260 66 282 100 260 132C214 110 144 110 98 132Z','#5f5f9c')+N('M204 62C258 68 280 100 260 130C246 122 232 118 220 116C236 100 228 80 204 62Z','#33335e',.35)+ST(140,92,9)+ST(228,94,8)+ST(196,78,6)+G(172,96,MOON('#f6d489'),.6),
+ veil:OP(.62,MIR(S('M180 72C120 72 92 120 84 190C78 250 70 300 66 346C84 352 100 350 112 342C106 270 108 200 124 150C138 116 160 104 180 102Z','#e4e6f8')))+[[96,220],[92,280],[86,324],[264,220],[268,280],[274,324],[108,160],[252,160]].map(([x,y])=>ST(x,y,7,'#f6d489',1.4)).join('')+rep(7,i=>{const a=Math.PI*(1.2+.6*i/6);return ST(+(180+76*Math.cos(a)).toFixed(1),+(150+70*Math.sin(a)).toFixed(1),9)}),
+ circlet:L('M108 148C126 128 146 142 160 134C170 130 176 130 180 134C184 130 190 130 200 134C214 142 234 128 252 148M130 136L122 122M148 138L144 120M230 136L238 122M212 138L216 120',6)+L('M108 148C126 128 146 142 160 134C170 130 176 130 180 134C184 130 190 130 200 134C214 142 234 128 252 148M130 136L122 122M148 138L144 120M230 136L238 122M212 138L216 120',2.6,'#dfe6ec')+S('M180 112L190 128L180 150L170 128Z','#9fd0ec')+[[122,120],[144,118],[216,118],[238,120]].map(([x,y])=>C(x,y,4,'#c9b2e4','stroke-width="1.8"')).join(''),
+ goggle:T('M106 150C130 124 230 124 254 150','#80563c',9)+MIR(S('M118 128C100 122 84 108 78 96C96 98 104 100 110 102C106 96 104 94 104 92C118 96 132 108 136 122Z','#f3e2b8')+L('M94 102C104 110 116 118 128 122',1.6))+[154,206].map(x=>C(x,130,22,'#c98a4a')+C(x,130,15,'#a9d8dc')+L(`M${x-7} 132l9-10`,3,'#fff')).join('')+R(174,125,12,9,'#c98a4a',3),
+ bfly:G(250,112,BF('#a9cdec','#d3bce8'),1,16)+G(264,146,BF('#d3bce8','#a9cdec'),.7,-14)+G(112,140,BF('#a9cdec','#d3bce8'),.7,-20),
+ starpin:L('M212 138L240 124',6)+L('M212 138L240 124',2.4,'#dfe6ec')+G(246,120,S('M0-20l6 12 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z','#f6cf6a')+D(-4,-4,3,'#fffaf0')),
+ wingbow:G(258,112,S('M12-6C20-22 34-28 44-26C42-20 40-18 38-16C44-16 46-14 46-10C42-6 38-6 34-6C38-2 38 0 36 4C26 6 16 4 12 2Z','#fffdf6'),1,-10)+G(244,114,BOW('#b9cdf0',1.1),1,12),
+ elf:MIR(S('M116 190C92 180 74 158 62 134C62 172 80 214 116 218Z','@A')+L('M106 200C92 192 80 176 74 160',2)+L('M98 214V226',2)+S('M98 226l5 8-5 12-5-12Z','#a9d8ec')+C(86,196,3,'#f6cf6a','stroke-width="1.8"')),
+ moonneck:NEC(34,22)+G(180,350,MOON('#f6cf6a'),.9),crystal:NEC(34,20)+S('M172 338H188L192 350L180 376L168 350Z','url(#gCry)')+L('M168 350H192M180 340V374',1.5)+R(173,332,14,7,'#f6cf6a',2),
+ lacechok:LACE(300,154,206)+T('M156 286C168 296 192 296 204 286','#fffaf0',9)+L('M160 288l5 6 5-5 5 6 5-5 5 6 5-5 5 5 5-6',1.4,'#b9a489')+S('M180 300C192 302 192 320 180 328C168 320 168 302 180 300Z','#9a7fd0')+D(177,308,2.5,'#fff'),
+ wings:BWG('#a9d4ee','#e3c6ee')});
+const HOLD={
+ potion:S('M284 296H308V314C326 322 330 354 310 362H282C262 354 266 322 284 314Z','#e6f1f4')+N('M269 336C284 328 304 344 323 334C326 348 318 358 309 360H283C274 356 268 348 269 336Z','#b48fe0')+D(286,346,4,'#e8d6fb')+D(302,350,3,'#e8d6fb')+R(280,288,32,9,'#e0c08a',3)+S('M286 278H306V289H286Z','#b98352')+N('M276 324C276 320 280 318 283 318','#fff')+ST(328,300,9)+ST(264,304,7),
+ lantern:D(294,436,40,'#fff2ae',.55)+L('M280 412C280 382 308 382 308 412',4)+S('M274 414H314L320 424H268Z','#c98a4a')+S('M272 424H316V462H272Z','#fff2ae')+S('M294 434C304 446 302 456 294 456C286 456 284 446 294 434Z','#f0a050')+L('M283 424V462M305 424V462',2.2)+S('M266 462H322V472H266Z','#c98a4a'),
+ wand:T('M330 404L286 356','#7d68a6',5)+T('M286 356L274 343','#f6cf6a',8)+S('M280 336C268 326 256 316 244 314C244 326 254 340 268 350Z','#e5b3d8')+L('M250 320L268 340',1.8)+ST(238,300,11)+ST(262,300,7)+ST(236,336,7)};
+// คอนแทคเลนส์
+function iris(x,y,v){
+ const q=LENS[v];if(!q)return EL(x,y,11.5,14.5,'#5a4632')+EL(x,y+4,9,9,'#8f9a56')+EL(x,y,5.5,7.5,'#33221a');
+ const [c,d,p]=q;return EL(x,y,12.6,15.4,INK)+EL(x,y,11.4,14.2,c)+EL(x,y+2,9,10.6,d)+(p=='opal'?EL(x-4,y+5,4,5,'#a9e4dc',.8)+EL(x+4,y+4,4,5,'#f7b9d6',.8)+EL(x,y-5,5,3,'#fbeeb0',.8):'')
+ +(p=='sun'?L(rep(10,i=>{const a=i*.628;return `M${(x+5*Math.cos(a)).toFixed(1)} ${(y+6.5*Math.sin(a)).toFixed(1)}L${(x+9.5*Math.cos(a)).toFixed(1)} ${(y+12*Math.sin(a)).toFixed(1)}`}),1.5,c):'')
+ +(p=='heart'?`<path d="M${x} ${y+8}c-11-8-8-15-3-13l3 3 3-3c5-2 8 5-3 13Z" fill="#c63c62" stroke="none"/>`:p=='leaf'?`<path d="M${x} ${y+11}c-9-7-7-15 0-21c7 6 9 14 0 21Z" fill="${c}" stroke="none"/>`+L(`M${x} ${y+10}V${y-7}M${x} ${y+4}l-4-4M${x} ${y+4}l4-4`,1.2,d):EL(x,y,5,7,'#2a1c1a'))
+ +(p=='star'?[[-7,5],[6,8],[7,-4],[-3,11],[2,-10]].map(([a,b])=>D(x+a,y+b,1.5,'#fff3a8')).join(''):'');
+}
+const EYEI=v=>N('M6 52C22 20 78 20 94 52C78 78 22 78 6 52Z','#fffdf6')+`<g transform="translate(50 50) scale(1.75)">${iris(0,0,v)}${D(-4,-6,3.4,'#fff')}${D(4,6,1.8,'#fff')}</g>`+L('M6 52C22 20 78 20 94 52',5)+L('M6 52C22 78 78 78 94 52',2)+L('M10 44L2 36M22 32L16 22M78 32L84 22M90 44L98 36',3);
+// ฉากแฟนตาซี
+BGS.fairy=W('#cfe3c4')+D(180,110,150,'#fdf6cf',.6)+[-170,-60,330,450].map((x,i)=>S(`M${x} 400C${x+14} 260 ${x+6} 100 ${x-14} -300H${x+66}C${x+44} 100 ${x+42} 260 ${x+64} 400Z`,i%2?'#96785a':'#a98a68')+L(`M${x+22} 60C${x+28} 160 ${x+26} 260 ${x+20} 340`,2)).join('')+BUB([[-60,-10,54],[10,-30,48],[80,-44,46],[160,-54,46],[240,-44,46],[320,-24,50],[400,-6,54]],'#8fb36c')+S('M-600 372C-200 340 160 384 400 352C600 336 800 360 960 350V700H-600Z','#8fb36c')+[[30,392,1.1],[64,410,.7],[322,398,1.2],[286,416,.7]].map(([x,y,k])=>G(x,y,S('M-9 0C-6-14-6-22-7-32H7C6-22 6-14 9 0Z','#fff6e2')+S('M-28-30C-24-62 24-62 28-30C12-24-12-24-28-30Z','#d9605a')+D(-10,-42,4.5,'#fff')+D(8,-46,5,'#fff')+D(14,-35,3.5,'#fff'),k)).join('')+[[60,130],[110,210],[300,170],[340,250],[20,230],[250,90],[90,60]].map(([x,y])=>D(x,y,9,'#fff2ae',.6)+D(x,y,3.5,'#fffbe0')).join('')+G(76,280,BF('#a9cdec','#d3bce8'),.8,-14);
+BGS.magic=W('#565a92')+D(298,74,56,'#fff2c4',.3)+C(298,74,34,'#fbe9b0')+rep(26,i=>ST(-220+(i*97)%800,-40+(i*61)%290,4+i%4*2,'#fff3c4',1.2))+S('M-20 390V210H10V180H34V210H60V130L84 84L108 130V230H250V150L272 108L294 150V200H330V390Z','#7a78b0')+S('M52 134L84 72L116 134ZM242 154L272 96L302 154Z','#8d3f6a')+[[78,150],[266,172],[24,236],[140,262],[206,262]].map(([x,y])=>S(`M${x} ${y+26}V${y+8}C${x} ${y-4} ${x+14} ${y-4} ${x+14} ${y+8}V${y+26}Z`,'#fbe08a')).join('')+S('M-600 352C-200 320 160 360 400 330C600 316 800 340 960 330V700H-600Z','#44487c')+[[30,404],[330,404]].map(([x,y])=>R(x-26,y,52,14,'#8d3449',3)+R(x-22,y-13,46,13,'#7fa268',3)+R(x-9,y-40,16,27,'#fff6e2',3)+S(`M${x-1} ${y-58}c8 10 6 18 0 18s-8-8 0-18Z`,'#f6b050')).join('');
+// เครื่องสำอางเวทมนตร์
+MK.lens=v=>EYEI(v);
+MK.nail=c=>S('M40 10H60L62 48H38Z','#4a3f4a')+S('M26 48H74V80C74 90 26 90 26 80Z',c)+N('M34 56H42V80H34Z','#fff',.5);
+{const l0=MK.lash;
+MK.lash=v=>v=='wing'?S('M58 40L68 48L40 90L34 92L34 84Z','#4a3f4a')+G(62,30,BF('#a9cdec','#d3bce8'),1):v=='white'?S('M58 14L68 20L40 76L32 88L30 74Z','#fffdf6')+ST(76,60,12)+ST(24,30,9):l0(v);
+}
+// ---------- ฉากของด่านใหม่ ----------
+const WB=(f1,f2,y)=>W(f1)+W(f2,y)+H(y);
+BGS.wedding=WB('#fbe9e4','#e9c9b4',372)+D(180,170,170,'#fffaf0',.7)+T('M20 380V170C20 -20 340 -20 340 170V380','#fffaf0',12)+rep(17,i=>{const a=Math.PI*(1+i/16);return G(+(180+162*Math.cos(a)).toFixed(1),+(172+146*Math.sin(a)).toFixed(1),G(8,-6,LEAF('#98b87c'),.6,i*30)+BLOOM(['#f6b1c0','#fffaf0','#eea6ae'][i%3]),1.35)})+[[20,250],[20,320],[340,250],[340,320]].map(([x,y])=>G(x,y,BLOOM('#f6b1c0'),1.3)).join('')+[-90,430].map(x=>S(`M${x-24} 400V310H${x+24}V400Z`,'#fffaf0')+BUB([[x-18,298,16],[x+4,288,19],[x+22,300,15]],'#f3b3c4')).join('');
+BGS.halloween=W('#4a3f66')+D(276,86,62,'#f8c66a',.35)+C(276,86,44,'#f8d58a')+[[60,70],[110,120],[330,160],[20,150]].map(([x,y])=>S(`M${x} ${y}q-8-12-22-6q-2 8-12 8q10 4 14 14q10-6 20 0q10-6 20 0q4-10 14-14q-10 0-12-8q-14-6-22 6Z`,'#2c2440')).join('')+S('M-70 390V250L-30 200L10 250V220L40 170L70 220V390Z','#332a4c')+[[-40,270],[20,250],[42,300]].map(([x,y])=>R(x,y,16,24,'#f8c66a',2)).join('')+S('M-600 372C-100 340 300 384 960 350V700H-600Z','#3b5148')+[[30,408,1],[322,404,1.15],[288,430,.7]].map(([x,y,k])=>G(x,y,S('M0-36C40-46 46 4 22 14C8 20-8 20-22 14C-46 4-40-46 0-36Z','#e8914f')+L('M-14-34C-24-20-22 4-14 14M14-34C24-20 22 4 14 14',2)+S('M-3-36C-4-46 2-50 8-52L10-46C6-44 5-40 5-36Z','#7fa268')+S('M-18-16L-10-24L-4-14ZM18-16L10-24L4-14ZM-18-4L-8-7L0-3L8-7L18-4C10 8-10 8-18-4Z','#fbe08a'),k)).join('');
+BGS.songkran=W('#aee0ee')+C(306,66,32,'#fbe09a')+[-160,-40,250,380].map((x,i)=>S(`M${x} 340V190L${x+60} 150L${x+120} 190V340Z`,['#f7c9a4','#f3b3b4','#cfe6b0','#f6d489'][i])+R(x+20,210,30,40,'#fffaf0',3)+R(x+70,210,30,40,'#fffaf0',3)).join('')+L('M-200 60Q-60 110 80 60T360 60T640 60',2.5)+rep(16,i=>S(`M${-190+i*46} ${74+(i%6<3?16:4)}h22l-11 24Z`,['#e58a9c','#f6d489','#8fc0d8'][i%3]))+WB('none','#d8cbb8',340).replace(/<rect[^>]*fill="none"[^>]*>/,'')+N('M-300 400C-100 380 200 410 700 390V600H-300Z','#8fcbe0',.75)+rep(18,i=>S(`M${(i*67)%420-30} ${70+(i*83)%260}c-8 13-7 20 0 20s8-7 0-20Z`,'#cdeef8'))+G(26,410,S('M-28-22H28L20 20H-20Z','#c9cdd4')+EL(0,-22,28,7,'#8fcbe0'),1)+T('M300 420L352 396','#e58a9c',16)+T('M318 414L312 432','#f6d489',9)+T('M352 396L366 390','#f6d489',6);
+BGS.snow=W('#c3d6e8')+[-150,-30,270,400].map((x,i)=>S(`M${x} 370V230H${x+100}V370Z`,['#c98a6a','#b98352','#a8705a','#c99a68'][i])+S(`M${x-14} 236L${x+50} 170L${x+114} 236Z`,'#fffdfa')+R(x+34,270,34,40,'#fbe08a',3)+L(`M${x+51} 270v40M${x+34} 290h34`,2)).join('')+[[66,390,1],[246,392,.8]].map(([x,y,k])=>G(x,y,S('M0-130L30-80H16L42-40H22L50 0H-50L-22-40H-42L-16-80H-30Z','#7fa268')+N('M0-130L16-104C6-98-6-98-16-104ZM-26-44C-8-36 8-36 26-44L42-40C16-26-16-26-42-40Z','#fff',.9)+[[-10,-60],[12,-28],[-20,-14],[8,-86]].map(([a,b],i)=>C(a,b,5,['#d9605a','#f6d489'][i%2])).join('')+ST(0,-134,13),k)).join('')+S('M-600 380C-200 356 200 394 960 366V700H-600Z','#fffdfa')+rep(40,i=>D((i*71)%620-130,(i*47)%370-20,2.5+i%3,'#fff'));
+BGS.fair=W('#5b5488')+rep(18,i=>ST((i*83)%560-100,(i*41)%130-10,4+i%2*2,'#fff3c4',1.2))+C(286,170,104,'none','stroke-width="9"')+C(286,170,104,'none','stroke="#e58a9c" stroke-width="4"')+L(rep(8,i=>`M286 170L${(286+104*Math.cos(i*.785)).toFixed(0)} ${(170+104*Math.sin(i*.785)).toFixed(0)}`),3)+rep(8,i=>S(`M${(272+104*Math.cos(i*.785)).toFixed(0)} ${(172+104*Math.sin(i*.785)).toFixed(0)}h28l-4 20h-20Z`,['#f6d489','#8fc0d8','#a9cf95','#f3b3b4'][i%4]))+T('M286 170L236 380M286 170L336 380','#c9cef0',4)+L('M-200 200Q-60 250 60 196T330 210T600 200',2.5)+rep(18,i=>D(-190+i*44,214+(i*7)%16,7,'#fff2ae')+D(-190+i*44,214+(i*7)%16,13,'#fff2ae',.35))+[[-110,'#d9707e'],[10,'#8fb07c']].map(([x,c])=>R(x,300,104,90,'#fff3da')+S(`M${x-10} 300L${x+6} 262H${x+98}L${x+114} 300Z`,c)+L(`M${x+30} 262L${x+22} 300M${x+52} 262V300M${x+74} 262L${x+82} 300`,2)+[20,50,80].map(k=>C(x+k,334,11,'#f3b3d0')).join('')).join('')+W('#7a6a58',388)+H(388);
+BGS.sea=W('#5fa8c0')+W('#4a8fb0',240)+[[40,-1],[160,1],[300,-1]].map(([x,m])=>N(`M${x} -60L${x+60*m} 400H${x+60*m+70}L${x+40} -60Z`,'#fff',.14)).join('')+S('M-600 392C-200 366 200 404 960 376V700H-600Z','#f0dcae')+[[10,400,'#e8857a'],[334,398,'#b59bd2'],[64,420,'#f0a78a']].map(([x,y,c])=>T(`M${x} ${y}V${y-70}M${x} ${y-24}L${x-24} ${y-56}M${x} ${y-34}L${x+24} ${y-66}`,c,10)).join('')+[[280,420],[-30,420]].map(([x,y])=>T(`M${x} ${y}C${x-22} ${y-50} ${x+22} ${y-90} ${x-4} ${y-150}`,'#7fa268',8)).join('')+[[60,130,'#f6b04e',1],[310,90,'#f3b3c4',-1],[330,230,'#fbe08a',-1],[30,250,'#8fd3ca',1]].map(([x,y,c,m])=>`<g transform="translate(${x} ${y}) scale(${m} 1)">`+S('M-22 0C-10-18 14-16 24 0C14 16-10 18-22 0ZM-20 0L-38-13V13Z',c)+D(12,-4,3,INK)+'</g>').join('')+rep(16,i=>C((i*59)%400-20,30+(i*71)%320,3+i%4*2,'#cfeef4','stroke-width="1.6" fill-opacity=".6"'));
+BGS.loy=W('#3d4678')+D(110,80,52,'#fff2c4',.3)+C(110,80,32,'#fbe9b0')+[[260,60,1],[320,130,.8],[220,140,.6],[30,170,.7],[340,40,.6],[60,40,.5]].map(([x,y,k])=>G(x,y,D(0,0,34,'#f8c66a',.35)+S('M-14-20H14L18 16H-18Z','#f8b95e')+S('M-6 18C-4 8 4 8 6 18Z','#fff2ae'),k)).join('')+S('M-600 290C-200 250 200 300 960 262V700H-600Z','#2f4a48')+S('M250 280V240L262 226L274 240V214L290 186L306 214V240L318 226L330 240V280Z','#8a6346')+W('#34508a',318)+H(318)+L('M-100 350h60M0 372h80M240 348h70M300 390h80M120 410h60',2.4,'#7f9ad0')+[[30,366,1.1],[320,372,1.2],[256,336,.7],[80,338,.7],[-60,392,1]].map(([x,y,k])=>G(x,y,D(0,-14,30,'#f8c66a',.4)+S('M-28 0C-20 18 20 18 28 0Z','#7fa268')+rep(6,i=>S(`M${-25+i*10} 2C${-28+i*10}-12 ${-20+i*10}-18 ${-20+i*10}-18C${-20+i*10}-18 ${-12+i*10}-12 ${-15+i*10} 2Z`,i%2?'#f6b1c0':'#fffaf0'))+L('M0-10V-30',3,'#f0bd55')+S('M0-42c6 7 5 13 0 13s-6-6 0-13Z','#f8c66a'),k)).join('');
+BGS.space=W('#3a3566')+N('M-200 260C0 120 200 320 560 120V240C260 400 40 220-200 380Z','#7a62b8',.5)+rep(34,i=>i%4?D((i*89)%620-130,(i*53)%440-20,1.6+i%3,'#fff3c4'):ST((i*89)%620-130,(i*53)%440-20,7,'#fff3c4',1.2))+C(296,90,44,'#eea6ae')+N('M262 74C280 84 310 82 334 72C340 82 340 90 340 94C316 104 280 104 254 96C254 88 256 80 262 74Z','#fbd2d3')+T('M238 108C222 128 372 90 354 72','#f6d489',5)+C(40,170,24,'#8fc0d8')+D(34,164,6,'#6a9cb8')+D(48,178,4,'#6a9cb8')+S('M-600 400C-200 366 200 410 960 380V700H-600Z','#8a80b0')+[[30,420,16],[320,414,20],[90,436,10]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.4}" fill="#6d6496"/>`).join('')+G(330,270,S('M0-46C18-26 18 6 12 22H-12C-18 6-18-26 0-46Z','#fffdf6')+C(0,-12,7,'#8fc0d8')+S('M-13 4L-26 24L-11 22ZM13 4L26 24L11 22Z','#d9605a')+S('M-7 24H7L0 44Z','#f8b95e'),1,18);
+BGS.newyear=W('#3b3a6a')+[[70,90,'#f6d489',56],[290,70,'#f58fae',64],[340,190,'#8fd3ca',40],[16,200,'#c9b2e4',40],[180,20,'#fbe08a',44]].map(([x,y,c,r])=>rep(12,i=>{const a=i*.5236;return L(`M${(x+r*.35*Math.cos(a)).toFixed(0)} ${(y+r*.35*Math.sin(a)).toFixed(0)}L${(x+r*Math.cos(a)).toFixed(0)} ${(y+r*Math.sin(a)).toFixed(0)}`,4,c)+D(+(x+r*1.15*Math.cos(a)).toFixed(0),+(y+r*1.15*Math.sin(a)).toFixed(0),2.6,c)})+D(x,y,5,'#fff')).join('')+rep(14,i=>{const x=-240+i*56,h=70+(i*37)%90;return S(`M${x} 400V${370-h}H${x+50}V400Z`,['#5a5890','#6a5a8c','#4c5a88'][i%3])+rep(6,k=>R(x+8+k%2*20,382-h+(k>>1)*24,10,13,(i+k)%3?'#fbe08a':'#7a78b0',1))})+W('#544a70',384)+H(384)+rep(22,i=>N(`M${(i*61)%520-80} ${(i*97)%430}l8 3-3 8-8-3Z`,['#f58fae','#f6d489','#8fd3ca','#fff'][i%4]));
+BGS.runway=W('#3f3a4c')+[-130,-20,280,400].map(x=>S(`M${x} 340V-200H${x+66}V340Z`,'#57506a')+L(`M${x+12} -200V340M${x+54} -200V340`,3,'#f6d489')).join('')+[[40,-1],[180,0],[320,1]].map(([x,m])=>N(`M${x-8} -80L${x-70-m*40} 400H${x+70-m*40}L${x+8} -80Z`,'#fff6d0',.22)).join('')+S('M180 60L194 96L232 98L202 122L212 160L180 138L148 160L158 122L128 98L166 96Z','#f6cf6a')+W('#2c2838',340)+H(340)+S('M90 340H270L380 500H-20Z','#f7efdf')+T('M90 340L-20 500M270 340L380 500','#f6cf6a',4)+[-60,-10,330,384].map((x,i)=>C(x,384+(i%2)*10,20,'#57506a')+S(`M${x-28} 440C${x-26} 400 ${x+26} 400 ${x+28} 440V500H${x-28}Z`,'#57506a')).join('')+[[14,300],[350,290],[60,320]].map(([x,y])=>ST(x,y,12,'#fff')).join('');
+BG.push(['wedding','งานแต่งงาน'],['halloween','ฮาโลวีน'],['songkran','สงกรานต์'],['snow','เมืองหิมะ'],['fair','งานวัด'],['sea','ใต้ทะเล'],['loy','ลอยกระทง'],['space','อวกาศ'],['newyear','ปีใหม่'],['runway','รันเวย์']);
+// ---------- ทรงผมและชุดแนวผู้ชาย (ใส่ได้ทุกตัวละคร) ----------
+const MB='M108 132C96 156 98 188 104 208H256C262 188 264 156 252 132C220 84 140 84 108 132Z';
+Object.assign(HX,{
+ mmess:{b:(h,d)=>S('M108 132C90 150 100 176 88 200C98 202 102 200 106 198L104 216H256L254 198C258 200 262 202 272 200C260 176 270 150 252 132C220 84 140 84 108 132Z',d),f:(h,d,l)=>FR(BANG,BL+'M176 82C164 66 150 66 142 74M184 82C184 62 198 54 210 60',h,l)},
+ twoblock:{b:(h,d)=>S(MB,d),f:(h,d,l)=>FR('M103 190C90 116 126 76 182 76C240 76 270 116 257 190C253 172 246 160 236 152C212 150 194 132 184 108C176 134 152 152 126 154C114 162 107 174 103 190Z','M176 80C152 100 130 122 118 156M190 80C214 98 232 122 242 154M184 108V84',h,l)},
+ quiff:{b:(h,d)=>S(MB,d),f:(h,d,l)=>FR('M105 180C98 146 108 124 124 114C112 82 150 48 192 52C228 46 262 70 256 102C270 122 264 154 255 180C251 160 245 148 236 140C206 148 158 146 128 138C117 148 109 162 105 180Z','M130 134C128 104 152 76 190 72M158 142C156 112 178 88 220 82M196 142C198 118 216 100 248 100',h,l)},
+ buzz:{b:()=>'',f:(h,d,l)=>S('M109 172C100 104 146 82 180 82C214 82 260 104 251 172C246 150 238 138 226 133C200 126 160 126 134 133C122 138 114 150 109 172Z',h)+rep(26,i=>D(124+(i*37)%112,94+(i*17)%32,1.5,d))+EL(158,98,18,5,l,.6)},
+ spiky:{b:(h,d)=>S(MB,d),f:(h,d,l)=>FR('M104 184C94 152 100 130 112 118L92 92L130 98L124 58L160 82L180 42L200 80L236 56L230 96L268 90L248 118C262 132 266 154 256 184C250 160 244 148 234 142L214 156L200 138L180 158L160 138L146 156L126 142C114 150 108 164 104 184Z','M148 96L156 120M180 72V112M212 96L204 120M126 112L138 128M234 112L222 128',h,l)},
+ manbun:{b:(h,d)=>BUN(180,64,25,h)+S(MB,d),f:(h,d,l)=>FR('M105 182C94 112 130 80 180 80C230 80 266 112 255 182C250 152 240 132 224 123C196 114 164 114 136 123C120 132 110 152 105 182Z','M150 118C152 102 164 90 176 84M180 114V84M210 118C208 102 196 90 184 84M126 130C126 112 142 96 160 88M234 130C234 112 218 96 200 88',h,l)},
+ wavym:{b:(h,d)=>S(MB,d),f:(h,d,l)=>FR('M102 196C88 116 124 74 182 74C246 74 272 118 258 196C254 176 248 164 238 152C230 168 212 166 206 150C196 168 174 166 168 150C158 168 138 166 132 154C118 164 108 178 102 196Z','M170 78C176 98 164 118 168 150M200 80C214 100 200 122 206 150M142 90C132 112 140 130 132 154M232 98C244 118 232 134 238 152',h,l)}});
+Object.assign(WEAR,{
+ biker:{sl:['#4f4a54','long','#3c383e'],big:1,d:S(PNT,'#5f7391')+FLY+CRE+S(TF,'#fffaf0')+CRW('#e8e0d0')+JK('#4f4a54')+LAP('#3c383e')+L('M170 402L166 478M126 420L146 412M234 420L214 412',3,'#d5d3cc')+BTS([362],'#d5d3cc',140)+BTS([362],'#d5d3cc',220)+S('M112 466H166V480Q138 484 111 476ZM248 466H194V480Q222 484 249 476Z','#3c383e')},
+ tux:{sl:['#454357','long','#fffaf0'],big:1,d:S(PNT,'#454357')+CRE+S(TF,'#fffaf0')+COL('#fff')+BTS([372,394,416],'#454357')+JK('#454357')+LAP('#322f40')+G(180,344,BOW('#b8474e',.75))+BTS([438],'#f0bd55',200)+G(226,398,BLOOM('#c63c40'),.8)},
+ linen:{sl:['#f4ead2','short'],big:1,d:S(SHT,'#c9b08a')+FLY+S(TL,'#f4ead2')+COL('#fffaf0')+L('M180 340V476',2)+BTS([362,386,410,434],'#b98352')+S('M200 372H230V398Q215 404 200 398Z','#e8dabb')+L('M136 352L130 460M224 410L230 464',1.6,'#d6c6a0')},
+ prince:{sl:['#6680b8','long','#f0bd55'],big:1,d:S(PNT,'#fffaf0')+CRE+S(TL,'#6680b8')+S('M150 313C160 336 200 336 210 313L206 298H154Z','#f0bd55')+T('M226 340L130 452','#c9565e',15)+BTS([352,378,404,430],'#f6cf6a',162)+BTS([352,378,404,430],'#f6cf6a',198)+[112,248].map(x=>S(`M${x-20} 338C${x-14} 322 ${x+14} 322 ${x+20} 338L${x+16} 348H${x-16}Z`,'#f6cf6a')+L(`M${x-12} 348v11M${x-4} 348v12M${x+4} 348v12M${x+12} 348v11`,2.4,'#c98a2e')).join('')+BELT('#fffaf0')},
+ tank:{sl:['','none'],big:1,d:S(SHT,'#4f6f8a')+L('M116 540L124 452M244 540L236 452',4,'#fffaf0')+S('M134 324L150 316C152 366 208 366 210 316L226 324C230 360 236 400 238 474C200 482 160 482 122 474C124 400 130 360 134 324Z','#e8914f')+L('M140 326C146 376 214 376 220 326',3,'#fffaf0')+S('M160 392H200V404L184 446H170L184 406H160Z','#fffaf0')}});
+const HEADM='M112 168C107 98 253 98 248 168C250 206 245 228 220 247Q180 267 140 247C115 228 110 206 112 168Z';
+const SKIRT=new Set('dress slip cardi leafy lilac moon mermaid goth lace tavern gingham corset plaid mahou kimono vest gear y2k cloud night velvet butter gown starball angel princess denim varsity tee knit'.split(' '));
+let uid=0;
+const hB=(v,H)=>HX[v]?HX[v].b(...H):hairBack(v,H),hF=(v,H)=>HX[v]?HX[v].f(...H):hairFront(v,H);
+const SKIND='M106 350C116 328 132 320 150 313C164 330 196 330 210 313C228 320 244 328 254 350C244 384 230 410 230 438C232 456 238 470 238 492H122C122 470 128 456 130 438C130 410 116 384 106 350Z';
+function doll(s){
+ const id='c'+uid++,[a,b]=SKIN[s.skin],H=HC[s.hc],bad=s.bl.length>0,k=s.bl.length/10,ls=s.lash,w=WEAR[s.fit]||WEAR.torn,m=s.sex=='m',hv=m&&s.hair=='mess'?'mmess':s.hair,HD0='M112 170C106 98 254 98 248 170C250 216 232 240 206 254Q180 268 154 254C128 240 110 216 112 170Z',hp=m?HEADM:HD0,gm=m?'<g transform="translate(180 0) scale(1.08 1) translate(-180 0)">':'<g>';
+ const m0=m;const eye=(x,m)=>{const X=d=>x+m*d;return (s.sha?N(`M${x-21} 194C${x-16} 164 ${x+16} 164 ${x+21} 194C${x+10} 180 ${x-10} 180 ${x-21} 194Z`,SHA[s.sha],.85):'')+(bad?EL(x,207,21,10,'#5d4a5c',+(.2+k*.4).toFixed(2)):'')
+  +N(`M${x-16} 195C${x-14} 177 ${x+14} 177 ${x+16} 195C${x+13} 213 ${x-13} 213 ${x-16} 195Z`,bad?'#fbf0c0':'#fffdf6')
+  +(bad?D(x+m*2,199,6,INK)+N(`M${x-18} 196C${x-14} 174 ${x+14} 174 ${x+18} 196Z`,b)+L(`M${x-18} 196Q${x} ${192+m} ${x+18} 196`,4)
+   :iris(x,196,s.lens)+D(x-4,189,4.2,'#fff')+D(x+5,203,2.4,'#fff')+L(`M${x-18} 195C${x-13} 175 ${x+13} 175 ${x+18} 195`,ls=='mascara'?6:m0?5.2:4.5)
+    +(ls=='wing'?L(`M${X(16)} 190L${X(27)} 182`,3.4)+G(X(29),179,BF('#a9cdec','#d3bce8'),.42,m*18):ls=='white'?L(`M${X(18)} 193L${X(30)} 184`,5.5)+L(`M${X(18)} 193L${X(30)} 184`,2.6,'#fff'):ls=='cat'?S(`M${X(12)} 184L${X(32)} 180L${X(18)} 195Z`,INK):m0&&!ls?'':L(`M${X(18)} 193l${m*7} -4`+(ls?`M${X(14)} 184l${m*7} -7M${X(7)} 180l${m*4} -8`:''),ls=='curl'?3.6:3))
+    +L(`M${x-9} 212Q${x} 215 ${x+9} 212`+(ls=='doll'?`M${X(-6)} 213l${-m*2} 6M${X(2)} 214v7M${X(9)} 212l${m*3} 6`:''),1.8))};
+ const bal=s.fin=='balm'&&!s.lip,lc=s.lip?LIP[s.lip]:'#eda3a0',mouth=bad?L('M162 238Q172 232 180 237T198 234',3)+`<path d="M170 235l3 8 4-7Z" fill="#fffaf0" stroke-width="2"/>`
+  :s.lip||bal||s.fin?`<path d="M163 233C171 228 176 229 180 232C184 229 189 228 197 233C191 247 169 247 163 233Z" fill="${lc}" stroke-width="2.2"/>`+L('M166 234Q180 239 194 234',1.8)+(s.fin=='matte'?'':L('M174 241H184',s.fin=='gloss'?4:2,'#ffffffcc')):L('M165 233Q180 246 195 233',3);
+ const bw=bad?'M134 170L162 176M198 176L226 168':{arch:'M131 174Q146 158 163 169M197 169Q214 158 229 174',flat:'M132 169H162M198 169H228'}[s.brow]||(m?'M131 173Q147 164 164 171M196 171Q213 164 229 173':'M134 172Q148 164 162 170M198 170Q212 164 226 172');
+ const pk=s.bag=='backpack';
+ return `<g class="ink"><defs><clipPath id="${id}"><path d="${hp}"/></clipPath></defs>`
+ +(w.b&&!s.back?w.b:'')+(s.back?ACCS[s.back]:'')+hB(hv,H)+gm+(pk?PACK:'')
+ 
+ +limbs(s,a)+(s.wrist&&s.pose?`<g transform="translate(203 -80)">${ACCS[s.wrist]}</g>`:'')
+ +S(SKIND,a)+S(m?'M155 246C157 282 156 302 146 314C162 330 198 330 214 314C204 302 203 282 205 246Z':'M160 246C162 282 160 302 150 314C164 330 196 330 210 314C200 302 198 282 200 246Z',a)+N('M162 254H198V276C190 284 176 282 162 270Z',b)+L('M168 294l24 6M172 288l-2 12M181 290l-2 12M190 292l-2 13',1.8)
+ +w.d+(pk?STRP:'')
+ +(s.neck?ACCS[s.neck]:'')+(s.bag&&!pk?(s.bag=='camera'?ACCS.camera:T('M118 326C104 350 96 380 94 414','#96593a',4)+`<g transform="translate(6 -122)">${ACCS[s.bag]}</g>`):'')
+ +'</g>'
+ +(s.ear=='elf'?'':S('M114 190C98 182 96 214 116 216ZM246 190C262 182 264 214 244 216Z',a))
+ +`<g clip-path="url(#${id})">`+N('M90 80H270V290H90Z',a)+N('M250 120H280V290H170C222 264 246 214 236 140Z',b,.75)+N('M100 160C120 110 240 110 260 160V184C220 176 140 176 100 200Z',b,.55)+EL(132,222,17,10,s.blu?BLU[s.blu]:'#e8907f',s.blu?.7:bad?0:m?.12:.25)+EL(228,222,17,10,s.blu?BLU[s.blu]:'#e8907f',s.blu?.7:bad?0:m?.12:.25)+(bad||m&&!s.blu?'':L('M124 220l-4 7M132 220l-4 7M228 220l-4 7M236 220l-4 7',1.6,'#b8605a'))
+ +(s.deco=='freckle'?[[128,216],[137,222],[146,217],[214,217],[223,222],[232,216],[174,214],[186,214]].map(([x,y])=>D(x,y,2,'#9c5f45',.8)).join(''):s.deco=='hi'?EL(138,212,15,4,'#fff6d0',.9)+EL(222,212,15,4,'#fff6d0',.9)+EL(180,208,3,9,'#fff6d0',.9):s.deco=='stub'&&!bad?N('M108 206C122 226 138 228 154 224C168 218 192 218 206 224C222 228 238 226 252 206V290H108Z',H[1],.3)+rep(26,i=>D(124+(i*41)%114,232+(i*13)%28,1.2,H[1],.7)):s.deco=='beard'&&!bad?S('M104 196C118 220 136 226 152 223C166 214 194 214 208 223C224 226 242 220 256 196V290H104Z',H[0])+L('M130 232l4 14M150 238l3 16M172 250v12M190 250v12M208 238l-3 16M230 232l-4 14',1.8):'')+'</g>'
+ +S(hp,'none')
+ +eye(149,-1)+eye(211,1)+L(bw,s.brow=='bold'?(m?8:6):m&&!bad?5.5:3)
+ +L('M177 219Q180 222 184 219',2.4)+mouth
+ +hF(hv,H)+['ear','face','head','pin'].map(q=>s[q]?ACCS[s[q]].replaceAll('@A',a):'').join('')+(m?`<g transform="translate(9 0)">${arm(s,a)}</g>`:arm(s,a))
+ +s.bl.map(q=>`<g data-b="${q.i}" transform="translate(${q.x} ${q.y})"><g opacity="${.35+.65*q.hp}">${BLS[q.k]}</g>${s.tool&&NEED[q.k]==s.tool?'<circle class="tg" r="33" fill="none"/>':''}</g>`).join('')+'</g>';
+}
+const bgi=v=>{const c=BGS[v]?v:'studio';return `<g class="ink">${BGS[c]}${c=='studio'?CHAIR:''}</g>`};
+const pic=(s,vb='0 0 360 460',cls='')=>`<svg viewBox="${vb}" class="${cls}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g filter="url(#wob)">${bgi(s.bg)}${doll(s)}</g></svg>`;
+// ---------- สถานะเกม ----------
+const NEW=()=>({fol:0,cur:0,max:0,stars:[],un:0});
+let sv={...NEW(),snd:true,mus:true,sex:'f',lang:/^th/i.test(navigator.language||'th')?'th':'en'};
+try{Object.assign(sv,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+// ---------- คำแปลอังกฤษ: ไทย → English ----------
+const EN={'ขอตาสีเขียวใบไม้':'Leaf green eyeshadow','ขอตาสีไลแลค':'Lilac eyeshadow','ตาสโมกกี้':'smoky eyes','ขอปากสีพลัม':'Plum lips','ขอตาสีฟ้า':'Blue eyeshadow','ขอปากสีม่วง':'Violet lips','ขอปากสีเบอร์รี่':'Berry lips','ขอตาสีแสงเหนือ':'Aurora eyeshadow','เดรสดอกไม้':'Floral dress','หางม้า':'Ponytail','ลอนสลวย':'Flowing waves','สติกเกอร์ดาว':'Star stickers','ผิว':'Skin','ไม่ได้นอนมาร้อยปี แต่หน้าใสมาก':'Have not slept in 100 years, still glowing','ใครเห็นแขนซ้ายบ้าง เมื่อกี้ยังอยู่เลย':'Has anyone seen my left arm? I had it a minute ago','กดไลก์ให้ด้วย ไม่งั้นคืนนี้ไปหาถึงบ้าน':'Like this or I visit you tonight','ชิ้นนี้ใกล้ปลดล็อกแล้ว ผ่านด่านนี้ให้ได้':'Almost yours! Clear this stage','ตัวละคร':'Character','เลือกตัวละคร':'Choose your zombie','ผู้หญิง':'Girl','ผู้ชาย':'Guy','ทูบล็อกแสกกลาง':'Two-block','ควิฟเสย':'Quiff','สกินเฮด':'Buzz cut','ตั้งหนาม':'Spiky','แมนบัน':'Man bun','ลอนสั้นเกาหลี':'Soft waves','เชิ้ตลินิน':'Linen shirt','แจ็กเก็ตหนัง':'Leather jacket','ทักซิโด้':'Tuxedo','เสื้อกล้ามกีฬา':'Sports tank','เจ้าชาย':'Prince','ตอหนวด':'Stubble','เคราเต็ม':'Full beard','ท่านเคานต์ฝาโลง':'Count Coffin','ขึ้นปกนิตยสารสุสานรายเดือน':'Cover of Graveyard Monthly','ปกนี้ต้องเป็นตำนาน พลาดแม้แต่นิดเดียวไม่ได้':'This cover must be legendary. No mistakes.','ขอปากแดง':'Red lips','ผมสีดำ':'black hair','เลนส์แดงทับทิม':'ruby lenses','ปกแรกในชีวิต หลังจากตายไปแล้วรอบหนึ่ง':'My first cover, one death later',
+'เจ้าสาวผี':'Boo the Bride','แขกคนสำคัญในงานแต่ง':'Guest of honour at a wedding','สวยได้เต็มที่ แต่ห้ามแย่งซีนเจ้าสาว':'Look gorgeous, but do not upstage the bride.','ขอบลัชสีชมพู':'Pink blush','รักกันจนกว่าความตายจะ... อ้าว ตายแล้วนี่':'Till death do us... oh wait',
+'ลุงฟักทอง':'Uncle Pumpkin','ปาร์ตี้ฮาโลวีน':'Halloween party','คืนเดียวในรอบปีที่เราไม่ต้องแต่งผี':'The one night a year we need no costume.','ขอเลนส์อำพัน':'Amber lenses','ไม่ได้แต่งคอสตูมค่ะ หน้าจริง':'Not a costume. This is my face',
+'น้องชุ่ม':'Splashy','รีวิวเล่นน้ำสงกรานต์':'Songkran water festival','เปียกแค่ไหนก็ต้องสวย สดใสสู้แดด':'Soaking wet but still pretty, bright as the sun.','ขอเลนส์อควา':'Aqua lenses','น้ำล้างโคลนออกหมดเลย ขอบคุณทุกขัน':'Washed off all the mud. Thanks for every bucket',
+'ซานต้าซอม':'Santa Zom','เมนูพิเศษวันคริสต์มาส':'Christmas special menu','อบอุ่นเหมือนโกโก้ร้อนกลางหิมะ':'As cosy as hot cocoa in the snow.','ของขวัญปีนี้คือสมองอุ่นๆ หนึ่งถ้วย':'This year’s gift: one warm cup of brains',
+'เจ๊ม้าหมุน':'Miss Carousel','พาเที่ยวงานวัดยามค่ำ':'Night at the temple fair','ลุคเท่ๆ เดินกินสายไหม นั่งชิงช้าสวรรค์':'A cool look for candyfloss and the Ferris wheel.','ขอผมบลอนด์':'Blonde hair','บ้านผีสิงให้เข้าฟรี เพราะนึกว่าเป็นพนักงาน':'The haunted house let me in free. They thought I was staff',
+'พี่ปะการัง':'Coral','ถ่ายแบบใต้ทะเลลึก':'Deep sea photo shoot','อยากได้ความเป็นเงือก พลิ้วๆ ระยิบระยับ':'Mermaid mood, flowing and shimmering.','ขอเลนส์เทอร์ควอยซ์':'Turquoise lenses','ข้อดีของการไม่ต้องหายใจ คือดำน้ำได้นานมาก':'Perk of not breathing: very long dives',
+'ผู้จัดการแก๊ก':'Manager Gag','เดบิวต์วงไอดอลซอมบี้':'Zombie idol debut','ตำแหน่งเซ็นเตอร์ต้องเด่นที่สุดบนเวที':'The centre must outshine everyone on stage.','ขอผมสีฟ้า':'Blue hair','ชื่อวงคือ Dead Six เต้นพร้อมกันเพราะข้อแข็งเหมือนกัน':'We are Dead Six. Perfectly in sync, equally stiff',
+'ทาสแมว':'Cat Servant','ไลฟ์สดรีวิวของกินแมว':'Cat treat livestream','ลุคอยู่บ้านนุ่มๆ น่ากอด แมวจะได้มานั่งตัก':'Soft and huggable at home, so the cat picks my lap.','ขอปากชมพู':'Pink lips','แมวเลือกฉันแล้ว ฉันไม่มีสิทธิ์เลือก':'The cat chose me. I had no say',
+'ศาสตราจารย์เงา':'Professor Shade','ปฐมนิเทศโรงเรียนเวทมนตร์':'Magic school welcome day','ดูฉลาด ลึกลับ เสกคาถาได้จริงหรือไม่ก็ได้':'Clever and mysterious. Real spells optional.','ขอเลนส์ม่วงอเมทิสต์':'Amethyst lenses','สอบตกวิชาคืนชีพ เพราะทำสำเร็จไปแล้ว':'Failed Resurrection 101. Already did it',
+'มาดามกระดูก':'Madame Bones','เดินแบบแฟชั่นวีกหลุมศพ':'Grave Fashion Week','ฉันเห็นมาหมดแล้ว ทำให้ฉันลุกจากเก้าอี้ให้ได้':'I have seen it all. Get me out of my seat.','ผมสีเงิน':'silver hair','ปากสีนู้ด':'nude lips','เดินแบบนี้ไม่ได้ฝึกมา ขามันลากเอง':'I never trained this walk. My leg just drags',
+'คิวปิดปีกหัก':'Clumsy Cupid','ดินเนอร์วันวาเลนไทน์':'Valentine dinner','หวาน โรแมนติก ชวนใจเต้น (ถ้ายังมีหัวใจ)':'Sweet and romantic, to make hearts race (if any are left).','ขอเลนส์หัวใจ':'Heart lenses','หัวใจไม่เต้นแล้ว แต่ยังให้เธอได้':'My heart stopped, but it is still yours',
+'นางนพผุ':'Lady Noppu','คืนลอยกระทง':'Loy Krathong night','อ่อนช้อย มีดอกไม้ ต้องแสงจันทร์สวยๆ':'Graceful, with flowers, lovely in the moonlight.','ลอยทุกข์ลอยโศก แต่อย่าลอยแขนฉันไปด้วย':'Float my sorrows away, but please not my arm',
+'กัปตันดาวตก':'Captain Meteor','มิวสิกวิดีโอในอวกาศ':'Music video in space','ล้ำอนาคต แวววาว เหมือนมาจากกาแล็กซีอื่น':'Futuristic and shiny, straight from another galaxy.','ขอเลนส์ฟ้าราตรี':'Starry night lenses','ในอวกาศไม่มีใครได้ยินเสียงท้องฉันร้อง':'In space, no one can hear my stomach growl',
+'ครูโยคะยืดเยื้อ':'Stretchy the Yogi','รีทรีตโยคะริมทะเล':'Seaside yoga retreat','คล่องตัว ยืดได้ทุกท่า แขนหลุดก็ไม่เป็นไร':'Easy to move in, for every pose. Loose arms are fine.','ท่าศพอาสนะ ถนัดเป็นพิเศษ':'Corpse pose is my speciality',
+'คุณนายชาเย็น':'Lady Cha','ปาร์ตี้น้ำชาในสวน':'Garden tea party','หวานละมุน มารยาทงาม นิ้วก้อยต้องกระดก':'Sweet, polite, and pinkies up.','รับชากับสมองกี่ก้อนดีคะ':'One brain or two with your tea?',
+'แวมไพร์เวหา':'Vamp Veha','งานเต้นรำแวมไพร์':'Vampire ball','มืดมน สง่า และห้ามใส่กลิ่นกระเทียม':'Dark, elegant, and no garlic perfume.','ขอปากแดงแวมไพร์':'Vampire red lips','เขาขอดูดเลือด ฉันบอกว่าแห้งไปนานแล้ว':'He asked for blood. I ran dry years ago',
+'เลเยอร์ซ้อนชั้น':'Layla Layers','งานคอสเพลย์ใหญ่ประจำปี':'The big cosplay convention','จัดเต็มแบบตัวละครแฟนตาซี ให้คนต่อคิวถ่ายรูป':'Full fantasy character, with a queue for photos.','มีคนถามว่าใช้เวลาแต่งกี่ชั่วโมง ตอบไปว่าร้อยปี':'They asked how long this took. A hundred years',
+'ราชินีน้ำแข็งใส':'Queen Shaved Ice','เทศกาลหิมะแดนเหนือ':'Northern snow festival','งดงามเยือกเย็น เหมือนเทพธิดาแห่งฤดูหนาว':'Beautiful and frosty, like a winter spirit.','ขอผมสีเงิน':'Silver hair','หนาวแค่ไหนก็ไม่สั่น เพราะตัวเย็นอยู่แล้ว':'I never shiver. I was cold already',
+'ดีเจเที่ยงคืน':'DJ Midnight','เคาต์ดาวน์ปีใหม่':'New Year countdown','ส่งท้ายปีให้ปังกว่าพลุ วิบวับทั้งตัว':'Outshine the fireworks, sparkling head to toe.','ขอตาสีทอง':'Gold eyeshadow','ปีใหม่ คนเดิม ศพเดิม เพิ่มเติมคือสวยขึ้น':'New year, same corpse, better looking',
+'ราชาอินฟลูโลกหลังความตาย':'King of the Afterlife','รางวัลอินฟลูเอนเซอร์แห่งโลกหลังความตาย':'Afterlife Influencer Awards','เวทีสุดท้าย พิสูจน์ให้เห็นว่าเธอคือที่หนึ่ง':'The final stage. Prove you are number one.','ปากแดง':'red lips','ตาสีทอง':'gold eyeshadow','จากหลุมศพสู่เวทีโลก ขอบคุณทุกฟอลนะคะ':'From the grave to the world stage. Thank you all',
+'งานแต่งงาน':'Wedding','ฮาโลวีน':'Halloween','สงกรานต์':'Songkran','เมืองหิมะ':'Snowy town','งานวัด':'Temple fair','ใต้ทะเล':'Under the sea','ลอยกระทง':'Loy Krathong','อวกาศ':'Space','ปีใหม่':'New Year','รันเวย์':'Runway','แว่นตา':'Glasses','แผนที่':'Map','แผนที่ด่าน':'Stage map','ปิด':'Close','ด่านต่อไป':'Next stage','ลองใหม่อีกครั้ง':'Try again','เล่นซ้ำเก็บดาว':'Replay for stars','ดูฉากจบ':'See the ending','ยังไม่ผ่าน ลองใหม่ได้เลย':'Not quite, give it another go','บอสยังไม่ยอมรับ!':'The boss is not convinced!','ปราบบอสสำเร็จ!':'Boss defeated!','ยังล็อกอยู่ ผ่านด่านก่อนหน้าก่อนนะ':'Still locked. Clear the stage before it first','แตะด่านที่ผ่านแล้วเพื่อเล่นซ้ำเก็บดาว':'Tap a cleared stage to replay it for more stars','กระ ไฮไลต์ และหนวด':'Freckles, highlight and beard','เล่นต่อ':'Keep playing',
+'ถัดไป':'Next','ล็อกอยู่':'Locked','ชิ้นนี้ใกล้ปลดล็อกแล้ว ผ่านด่านนี้ให้ได้คะแนนสูงๆ':'Almost yours! Score high on this stage to unlock it','ยังล็อกอยู่ ผ่านด่านไปเรื่อยๆ เพื่อปลดล็อก':'Still locked. Keep clearing stages to reach it','ปลดล็อกใหม่!':'New unlocks!','ยิ่งคะแนนสูง ยิ่งปลดล็อกชุดได้เยอะ (สูงสุด 4 ชุดต่องาน)':'Higher scores unlock more outfits (up to 4 per job)','ปลดล็อกครบทุกชุดแล้ว เก่งมาก!':'Every outfit unlocked. Amazing!','เลนส์':'Lenses','ล้างหน้า':'Cleanse','แตะหรือถูบนตัวซอมบี้':'Tap or rub the zombie','ใช้ 3 อย่างขึ้นไปหน้าจะฉ่ำ':'Use 3 or more for a dewy glow','คอนแทคเลนส์':'Contact lenses','ไม่ใส่':'None','ปาก':'Lips','เนื้อลิป':'Lip finish','ตา':'Eyes','แก้ม':'Cheeks','แต้มหน้า':'Face art','เล็บ':'Nails','แฟนตาซี':'Fantasy','แฟชั่น':'Fashion','ปีก':'Wings','ของถือ':'Held items',
+'เขียวมรกต':'Emerald','ม่วงอเมทิสต์':'Amethyst','กาแล็กซี':'Galaxy','หัวใจชมพู':'Pink heart','น้ำผึ้งทอง':'Honey gold','อควา':'Aqua','แดงทับทิม':'Ruby','มะกอก':'Olive','เทาเงิน':'Silver','น้ำตาลอุ่น':'Warm brown','ฟ้าราตรี':'Starry night','ทานตะวัน':'Sunflower','ไวโอเล็ต':'Violet','ธรรมชาติ':'Natural','เทอร์ควอยซ์':'Turquoise','โอปอล':'Opal','อำพัน':'Amber',
+'แฟรี่ใบไม้':'Leaf fairy','เดรสราตรีดาว':'Starlight cape','สาวน้อยเวทมนตร์':'Magical girl','คอร์เซ็ตสตีมพังก์':'Steampunk corset','นางเงือก':'Mermaid','นักล่าแห่งป่า':'Forest ranger','โกธิคกุหลาบ':'Gothic rose','สาวหมู่บ้าน':'Village dirndl','เดรสจันทรา':'Moon dress','กิโมโนซากุระ':'Sakura kimono','ไซเบอร์สูท':'Cyber suit','นางฟ้าปีกขาว':'White angel','เสื้อคลุมพ่อมด':'Wizard robe','เกราะหนัง':'Leather armour','บอลกาวน์ดวงดาว':'Star ball gown','แฟรี่ปีกผีเสื้อ':'Butterfly fairy','เจ้าหญิงดอกไม้':'Flower princess','เฟืองทองเหลือง':'Brass gears','เดรสก้อนเมฆ':'Cloud dress','นักเดินทาง':'Traveller',
+'หมวกแม่มดดอกไม้':'Floral witch hat','หมวกแม่มดโบ':'Bow witch hat','เทียร่าพระจันทร์':'Moon tiara','เขากวางดอกไม้':'Flower horns','มงกุฎใบลอเรล':'Laurel crown','เบเรต์แมวดวงดาว':'Starry cat beret','ผ้าคลุมดาว':'Star veil','มงกุฎคริสตัล':'Crystal circlet','แว่นนักบินติดปีก':'Winged goggles','กิ๊บผีเสื้อ':'Butterfly clips','กิ๊บดาว':'Star pin','โบติดปีก':'Winged bow','หูเอลฟ์':'Elf ears','สร้อยพระจันทร์':'Moon necklace','สร้อยคริสตัล':'Crystal necklace','โชกเกอร์ลูกไม้':'Lace choker','ปีกผีเสื้อ':'Butterfly wings','ขวดยาวิเศษ':'Magic potion','ตะเกียง':'Lantern','แปรงเวทมนตร์':'Magic brush',
+'ไวน์':'Wine','กรมท่า':'Navy','ไล่สีเวทมนตร์':'Magic ombré','ม่วงมนตรา':'Spell violet','ชมพูน้ำแข็ง':'Ice pink','แดงแวมไพร์':'Vampire red','แสงเหนือ':'Aurora','อาทิตย์ตก':'Sunset','เงือก':'Mermaid','พิกซี่':'Pixie','ม่วงแฟรี่':'Fairy violet','ยามเย็น':'Dusk','ไลเนอร์ผีเสื้อ':'Butterfly liner','ไลเนอร์ขาว':'White liner','เพชรติดหน้า':'Face gems','กลิตเตอร์ทอง':'Gold glitter','ไฮไลต์จันทร์':'Moon glow','ดาวน้อย':'Tiny stars','เกล็ดเงือก':'Mermaid scales','อักขระจันทร์':'Moon rune','น้ำหอมดวงดาว':'Star perfume','ครีมแสงจันทร์':'Moonlight cream','โทนเนอร์สมุนไพร':'Herbal brew','ผงแฟรี่':'Fairy dust',
+'ป่าแฟรี่':'Fairy forest','ปราสาทเวทมนตร์':'Magic castle','น้องเห็ด':'Little Shroom','อาจารย์ซอม':'Professor Zom','ถ่ายแบบธีมป่าแฟรี่':'Fairy forest photo shoot','เหมือนหลุดออกมาจากเทพนิยาย มีปีกหรือดอกไม้ยิ่งดี':'Straight out of a fairy tale. Wings or flowers welcome.','ขอเลนส์ลายใบไม้':'Leaf lenses','เกิดใหม่เป็นแฟรี่ แต่ยังชอบกินสมองอยู่นะ':'Reborn as a fairy. Still love brains though','โปรโมตคาเฟ่แม่มด':'Promote a witch café','ลึกลับ มีเวทมนตร์ ดวงดาวกับพระจันทร์ต้องมา':'Mysterious and magical, with stars and moons.','ขอเลนส์กาแล็กซี':'Galaxy lenses','คาถาวันนี้คือ นอนให้พอ แล้วค่อยลุกจากหลุม':'Today’s spell: sleep well, then rise from the grave',
+'เลนส์สวยมาก ตาหวานเยิ้ม':'Those lenses! Dreamy eyes','ลองใส่คอนแทคเลนส์ดูไหม':'Maybe try some contact lenses?','ใส่คอนแทคเลนส์ด้วยสิ':'add some contact lenses',
+'ซอมบี้':'Zombie','สปา':'Spa','เมคอัพ':'Makeup','ผม':'Hair','ชุด':'Outfit','รองเท้า':'Shoes','ของแต่ง':'Extras','โพสต์':'Post','ออร่า':'Glow','ซูมหน้า':'Close-up','เต็มตัว':'Full body','ย้อนกลับ':'Undo','ถัดไป':'Next','โพสต์เลย':'Post it','ฟอล':'fans',
+'ฟองน้ำ':'Sponge','ถูคราบโคลน':'Scrubs mud','แหนบ':'Tweezers','คีบหนอน ใบไม้':'Worms, leaves','ครีมกู้หน้า':'Rescue cream','ทาแผลเย็บ':'Heals stitches',
+'เลือกเครื่องมือ แล้วแตะหรือถูบนตัวซอมบี้':'Pick a tool, then tap or rub the zombie','บำรุงผิว (ทำ 3 อย่างขึ้นไปหน้าจะฉ่ำ)':'Skincare (use 3 or more for a dewy glow)','แผ่นมาสก์':'Sheet mask','แผ่นใต้ตา':'Eye patches','สเปรย์น้ำแร่':'Face mist','โทนเนอร์':'Toner','กันแดด':'Sunscreen','พัฟฟองน้ำ':'Beauty blender','โรลเลอร์':'Face roller','เซรั่ม':'Serum',
+'สีปาก':'Lip colour','เนื้อลิป (แตะซ้ำเพื่อลบ)':'Lip finish (tap again to remove)','อายแชโดว์':'Eyeshadow','ขนตาและอายไลเนอร์':'Lashes and liner','คิ้ว':'Brows','บลัช':'Blush','แต้มเพิ่ม':'Finishing touches','รองพื้น':'Foundation','ไม่ทา':'None',
+'มินต์':'Mint','พีช':'Peach','น้ำผึ้ง':'Honey','โกโก้':'Cocoa','ไลแลค':'Lilac','ดำ':'Black','น้ำตาล':'Brown','บลอนด์':'Blonde','ชมพู':'Pink','แดงอิฐ':'Brick red','ฟ้าหม่น':'Dusty blue','เงิน':'Silver','นู้ด':'Nude','แดง':'Red','พลัม':'Plum','ส้ม':'Orange','เบอร์รี่':'Berry','คอรัล':'Coral','กุหลาบ':'Rose','ทอง':'Gold','ฟ้า':'Blue','สโมกกี้':'Smoky','ใบไม้':'Leaf','มอฟ':'Mauve',
+'มาสคาร่า':'Mascara','ดัดงอน':'Curled','อายไลเนอร์':'Cat eye','ขนตาล่าง':'Doll lashes','คิ้วโก่ง':'Arched','คิ้วเข้ม':'Bold','คิ้วตรง':'Straight','กลอส':'Gloss','แมตต์':'Matte','ลิปบาล์ม':'Lip balm','กระ':'Freckles','ไฮไลต์':'Highlight','หัวใจ':'Hearts',
+'ทรงผม':'Hairstyle','สีผม':'Hair colour','เปียคู่':'Twin braids','บ๊อบลอน':'Wavy bob','ลอนประบ่า':'Soft shag','มวยสูง':'Top bun','โงะถักเปีย':'Braided buns','หางม้าข้าง':'Side pony','ลอนวินเทจ':'Vintage curls','ลอนติดดอกไม้':'Flower waves','ดังโงะคู่':'Space buns','บ๊อบหน้าม้า':'Blunt bob','เปียโบแดง':'Red-bow braids','พิกซี่ฟู':'Fluffy pixie','ลอนยาว':'Long waves','ครึ่งหัวหนีบ':'Half-up clip','เดรดล็อก':'Locs','หางม้าสูง':'High pony','วูล์ฟคัต':'Wolf cut','มัดแกละทูโทน':'Two-tone tails','มวยหน้าม้า':'Bun and bangs','เปียมงกุฎ':'Crown braid','ตรงยาว':'Long straight','ซอยสั้น':'Short crop','หยิกฟู':'Big curls',
+'เดรสดอกเขียว':'Green floral dress','คาร์ดิแกน':'Cardigan','เบลเซอร์ยีนส์':'Blazer and jeans','เอี๊ยมยีนส์':'Dungarees','เดรสไลแลค':'Lilac dress','เทรนช์โค้ต':'Trench coat','เดรสตาราง':'Gingham dress','ฮู้ดคาร์โก้':'Hoodie and cargos','เสื้อครอป':'Crop tee','เอี๊ยมลายสก็อต':'Plaid pinafore','ไหมพรมลาย':'Fair Isle knit','เดรสลูกไม้':'Lace dress','วาร์ซิตี้':'Varsity jacket','สลิปเดรส':'Slip dress','จัมป์สูท':'Jumpsuit','แจ็กเก็ตยีนส์':'Denim jacket','เสื้อกั๊กถัก':'Knit vest','แจ็กเก็ตเรซซิ่ง':'Racer jacket','เดรสกำมะหยี่':'Velvet dress','ชุดจ็อกเกอร์':'Jogger set','ไหมพรม':'Cable knit','กลิตเตอร์':'Glitter set','ฮาวาย':'Aloha shirt','ราตรี':'Evening gown','สปอร์ต':'Activewear','ฮู้ดดี้':'Hoodie','สูทขาว':'White suit',
+'ใส่ได้หมวดละชิ้น แตะซ้ำเพื่อถอด':'One item per group. Tap again to take it off.','หมวกและคาดผม':'Hats and headbands','กิ๊บและโบ':'Clips and bows','แว่นและสติกเกอร์':'Glasses and stickers','ต่างหู':'Earrings','สร้อย':'Necklaces','กระเป๋า':'Bags','ข้อมือ':'Wrist',
+'หมวกฟาง':'Straw hat','เบเรต์':'Brown beret','เบเรต์แดง':'Red beret','หมวกบักเก็ต':'Bucket hat','คาดผมโบ':'Bow headband','หูฟังแมว':'Cat headphones','มงกุฎดอกไม้':'Flower crown','หูฟัง':'Headphones','ผ้าคาดผม':'Sweatband','เทียร่า':'Tiara','กิ๊บดอกไม้':'Flower clips','โบชมพู':'Pink bow','ดอกไม้':'Flowers','แว่นกลม':'Round glasses','แว่นดำ':'Sunglasses','สติกเกอร์ดาว':'Star stickers','ต่างหูเดซี่':'Daisy earrings','ต่างหูห่วง':'Hoops','สร้อยทองซ้อน':'Layered gold','โชกเกอร์':'Choker','ไข่มุก':'Pearls','ถุงผ้า':'Tote bag','ตะกร้าสาน':'Basket bag','กระเป๋าหนัง':'Satchel','เป้หนัง':'Backpack','กล้องฟิล์ม':'Film camera','ยางมัดผม':'Scrunchie','นาฬิกา':'Watch',
+'ฉากหลัง':'Background','แคปชั่น':'Caption','คาเฟ่':'Café','คอนเสิร์ต':'Concert','ทะเล':'Beach','พรมแดง':'Red carpet','ฟิตเนส':'Gym','ปิกนิก':'Picnic','ย่านช้อปปิ้ง':'Shopping street','ห้องนอน':'Bedroom','ห้องแต่งตัว':'Dressing room',
+'น้องเน่า':'Rotty','พี่ผุ':'Moldy','เจ๊ซาก':'Madame Corpse','คุณหลุม':'Sir Graves','โค้ชโครง':'Coach Bones','หนูหญ้า':'Little Moss','เฮียศพ':'Big Stiff',
+'รีวิวคาเฟ่เปิดใหม่':'Review a new café','อยากได้ลุคอุ่นๆ นุ่มๆ นั่งจิบลาเต้ได้ทั้งวัน':'Something warm and soft for a whole day of lattes.','ขอปากสีนู้ด':'Nude lips','ลาเต้ร้อนหนึ่งแก้ว กับวันที่ใจเต้นอีกครั้ง':'One hot latte, and my heart is beating again',
+'แถวหน้าคอนเสิร์ต':'Front row at a concert','ขอแซ่บ ขอวิบวับ กล้องจับแล้วต้องเจอ':'Bold and sparkly, so every camera finds me.','ขอผมสีชมพู':'Pink hair','เสียงแหบเพราะกรี๊ด ไม่ใช่เพราะเพิ่งลุกจากหลุม':'Hoarse from screaming, not from the grave',
+'ทริปทะเลกับรีสอร์ต':'Beach trip with a resort','สดใส รับแดด เห็นแล้วอยากลาพักร้อน':'Bright, sunny, and makes people book time off.','ขอปากสีส้ม':'Orange lips','วิตามินซีไม่พอ ต้องวิตามิน sea':'Vitamin C is good. Vitamin sea is better',
+'เดินพรมแดงงานประกาศรางวัล':'Red carpet at an awards night','หรู แพง สง่า ชนิดที่ช่างภาพต้องเรียกชื่อ':'So elegant that photographers shout my name.','ขอปากแดงชัดๆ':'Bold red lips','ขอบคุณทุกคนที่ขุดฉันขึ้นมาถึงจุดนี้':'Thanks to everyone who dug me up to get here',
+'พรีเซนเตอร์ฟิตเนส':'Face of a new gym','ทะมัดทะแมง พร้อมเหงื่อ ดูมีพลังชีวิต (สักนิด)':'Sporty, ready to sweat, and (slightly) alive.','ขอผมสีดำ':'Black hair','กล้ามเนื้อเน่าได้ แต่วินัยห้ามเน่า':'Muscles may rot. Discipline never does',
+'ปิกนิกกับแบรนด์แยมโฮมเมด':'Picnic with a homemade jam brand','หวานๆ แบบสาวบ้านสวน มีดอกไม้เยอะๆ':'Sweet cottage style, with lots of flowers.','ขอบลัชสีพีช':'Peach blush','แยมสตรอว์เบอร์รี่ค่ะ ไม่ใช่อย่างอื่น':'It is strawberry jam. Definitely just jam',
+'ถ่ายสตรีทแฟชั่นลงนิตยสาร':'Street style shoot for a magazine','เท่ มีเลเยอร์ เดินๆ อยู่แล้วโดนขอถ่ายรูป':'Cool and layered, like I got stopped for a photo.','ขอตาสโมกกี้':'Smoky eyes','เดินลากขาไม่ใช่เพราะเป็นซอมบี้ แค่ชิล':'I drag my feet because I am chill, not undead',
+'วันนี้ดูดีเป็นพิเศษ ขอลงรูปหน่อย':'Feeling cute today, had to post','ตายแล้ว... สวยตายแล้ว':'I am dead... dead gorgeous',
+'หน้าใสกิ๊ง ไปแต่งหน้าต่อได้เลย':'Squeaky clean! On to makeup','เลือกแคปชั่นก่อนโพสต์':'Pick a caption first','ล้างหน้าให้สะอาดก่อนนะ':'Clean the face first',
+'ยังล้างหน้าไม่หมดเลย':'the face is not clean yet','บำรุงผิวให้ครบ 3 อย่างสิ':'use 3 skincare items','ทาปาก ตา แก้ม ปัดขนตา ให้ครบสิ':'do the lips, eyes, cheeks and lashes','ผมยังยุ่งอยู่นะ':'that hair is still a mess','เป๊ะแล้ว เลือกแคปชั่นแล้วโพสต์เลย':'perfect! Pick a caption and post',
+'ความสะอาด':'Cleanliness','บำรุงผิว':'Skincare','แต่งหน้า':'Makeup','ทำผม':'Hair','ชุดตรงโจทย์':'Outfit match','เครื่องประดับ':'Accessories','คำขอลูกค้า':'Client wish',
+'ผิวใสมาก ใช้ครีมอะไรคะ':'That skin! What cream do you use?','มีอะไรดุ๊กดิ๊กอยู่บนหน้าอ่ะ':'Something on your face is wriggling','ชุดนี้คือตรงคอนเซปต์สุดๆ':'This outfit nails the brief','ชุดนี้ใส่ไปงานไหนนะ':'Where is this outfit going?','ลูกค้าบอกว่าปลื้มมาก':'The client says they love it','รองเท้าคู่นั้น!! พิกัดด่วน':'Those shoes!! Link please','รองเท้ายังไม่เข้ากับลุคนะ':'The shoes do not match the look','โลเคชั่นปัง อยากไปตาม':'Stunning location, I need to go','ฉากหลังดูไม่เข้ากับงานเลย':'That background does not fit the job','เมคอัพเป๊ะ ทำคลิปสอนหน่อย':'Flawless makeup, tutorial please','ลืมแต่งหน้าบางส่วนหรือเปล่า':'Did you forget some of your makeup?',
+'ไวรัลทั้งสุสาน!':'Viral across the graveyard!','ขึ้นหน้าฟีดแล้ว':'You made the feed','พอมีคนเหลียวมอง':'A few heads turned','ยังมีกลิ่นหลุมอยู่':'Still smells like the grave','หลัง':'After','ก่อน':'Before','ถูกใจ':'likes','รับงานต่อไป':'Next job','ครบหนึ่งล้านผู้ติดตาม! เอเจนซี่ของคุณดังที่สุดในสุสานแล้ว เล่นต่อได้เรื่อยๆ':'One million followers! Yours is the top agency in the graveyard. Keep playing as long as you like.','ปลดล็อกใหม่: ':'Unlocked: ',
+'ขุดซอมบี้ขึ้นจากหลุม จับแปลงโฉมให้ตรงโจทย์ลูกค้า แล้วโพสต์ปั้นยอดให้ถึงล้านฟอล':'Dig up a zombie, style it to match the client brief, then post your way to a million followers.','เริ่มแปลงโฉม':'Start the makeover','เริ่มใหม่ตั้งแต่ศูนย์':'Start over from zero'};
+const tr=x=>sv.lang=='en'?EN[x]??x:x,two=(a,b)=>sv.lang=='en'?b:a;
+const LOGO=()=>two('<i>ซอมบี้</i>สาย<b>อินฟลู</b>','<i>Zombie</i> <b>Influencer</b>');
+if(sv.day!=null||typeof sv.un!='number'){ // เซฟจากเวอร์ชันก่อนมีแผนที่ด่าน
+ const d=Math.min(5,sv.day||0);sv.max=d;sv.cur=d;sv.stars=Array(d).fill(1);sv.un=d*2;delete sv.day}
+// ---------- คิวปลดล็อก: ผ่านด่านแล้วได้ของชิ้นถัดไปตามลำดับนี้ ----------
+const Q='fit:gown sha:blue head:beret fit:aloha hair:buns lip:orange fit:sport neck:pearl fit:butter hair:pony head:fcrown fit:wizard sha:smoke head:phones hair:braids blu:peach neck:moonneck lip:plum hair:wave head:tiara fit:suit sha:green ear:hoops hair:ribbon lip:berry fit:mermaid pin:bfly hair:topbun neck:choker blu:berry hair:pixie head:straw sha:lilac fit:mahou head:witch hair:wolf lip:coral bag:camera hair:halfup sha:sunset fit:princess head:moontiara hair:curl lip:violet back:wings hair:mermaid blu:fairy face:star hair:crown sha:aurora hair:twotone'.split(' ');
+const wl=j=>j.ws||[j.w];
+const slotOf=v=>ACC.find(a=>a[0]==v)?.[3];
+const lent=()=>{ // ลูกค้าให้ยืมของที่ขอ และให้ยืมชุดกับของแต่งเข้าธีมอย่างละชิ้น ถ้ายังไม่ปลดล็อก
+ const j=job(),o=wl(j).map(w=>w[0]+':'+w[1]);
+ for(const [A,f] of [[FIT,()=>'fit'],[ACC,a=>a[3]]]){const m=A.filter(a=>a[2].split(' ').includes(j.t)).map(a=>f(a)+':'+a[0]);if(!m.some(x=>Q.indexOf(x)<sv.un))o.push(m.sort((a,b)=>Q.indexOf(a)-Q.indexOf(b))[0])}
+ return o};
+const waitN=(k,v)=>{const x=k+':'+v,i=Q.indexOf(x);return i<sv.un||lent().includes(x)?-1:i-sv.un}; // <0 = ใช้ได้
+const isLk=(k,v)=>waitN(k,v)>=0,lk=(k,v)=>{const n=waitN(k,v);return n<0?0:n<3?'ถัดไป':'ล็อกอยู่'},srt=(k,A)=>[...A].sort((a,b)=>Math.max(-1,waitN(k,a[0]))-Math.max(-1,waitN(k,b[0])));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(sv))}catch(e){}};
+let subs={},s,before,tab='spa',tool='sponge',hist=[],view='start',last=null;
+const job=()=>JOB[sv.cur],fmt=n=>Math.round(n).toLocaleString('th-TH'),clone=o=>JSON.parse(JSON.stringify(o));
+const POS=[[132,132],[230,136],[182,112],[126,222],[236,218],[180,258],[116,366],[222,350],[176,340],[180,178]];
+function fresh(){
+ subs={};
+ const ks=['mud','mud','mud','mud','worm','leaf','worm','cut','cut','cut'].sort(()=>Math.random()-.5);
+ s={sex:sv.sex,skin:'z',hc:job().hc,hair:'mess',fit:'torn',sha:'',lip:'',blu:'',lash:'',brow:'',fin:'',deco:'',lens:'',nail:'',back:'',hold:'',head:'',pin:'',face:'',ear:'',neck:'',bag:'',wrist:'',bg:'studio',cap:-1,bl:POS.map(([x,y],i)=>({i,x,y,k:ks[i],hp:1}))};
+ before={...clone(s),bg:'grave'};tab='spa';tool='sponge';hist=[];
+}
+let ac;const beep=(f,d=.09,t='sine',w=0)=>{if(!sv.snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+d);g.gain.setValueAtTime(.09,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}};
+// ---------- เพลงประกอบ: แต่งเองทั้งหมด เล่นด้วย Web Audio ----------
+// เมโลดี้แต่ละห้อง: [โน้ต MIDI, จำนวนจังหวะ] (0 = หยุด)
+const SONGS={
+ cozy:{n:['ลาเต้ใต้ต้นไม้','Latte Under the Tree'],bpm:104,beats:3,ch:['C','Am','F','G','C','Em','F','G','F','Em','Dm','C','F','G','C','C'],m:[[76,2,79,1],[76,1.5,74,.5,72,1],[69,2,72,1],[74,3],[76,2,79,1],[83,1.5,81,.5,79,1],[81,2,79,.5,77,.5],[76,1,74,2],[81,1,84,2],[83,1,79,2],[77,1,81,1,77,1],[76,3],[69,1,72,1,77,1],[76,1,74,1,71,1],[72,3],[0,3]]},
+ dream:{n:['แสงจันทร์ในป่าแฟรี่','Fairy Forest Moonlight'],bpm:80,beats:4,ch:['Am','F','C','G','Am','F','Dm','E','F','G','Em','Am','Dm','F','E','Am'],m:[[81,1.5,76,.5,72,2],[77,1,76,1,72,2],[79,1.5,76,.5,79,2],[74,3,71,1],[76,1,81,1,84,2],[81,1.5,79,.5,77,2],[74,1,77,1,81,2],[80,3,0,1],[84,1.5,81,.5,77,2],[83,1.5,79,.5,74,2],[79,1,83,1,76,2],[81,4],[77,1,74,1,81,2],[76,1,77,1,81,2],[80,2,76,2],[81,3,0,1]]},
+ pop:{n:['เดินแบบออกจากหลุม','Catwalk from the Grave'],bpm:112,beats:4,ch:['G','D','Em','C','G','D','C','D','Em','C','G','D','Em','C','D','G'],m:[[79,.5,83,.5,86,1,83,1,79,1],[78,.5,81,.5,86,1.5,81,.5,78,1],[79,.5,83,.5,88,1,86,1,83,1],[84,1.5,83,.5,79,2],[79,.5,83,.5,86,1,83,1,79,1],[81,1,78,1,74,2],[76,1,79,1,84,1,83,1],[81,3,0,1],[83,.5,83,.5,79,1,76,2],[84,.5,84,.5,79,1,76,2],[83,1,86,1,83,1,79,1],[81,1.5,78,.5,74,2],[83,.5,83,.5,79,1,76,2],[84,1,83,1,79,1,76,1],[78,1,81,1,86,2],[79,3,0,1]]}};
+const CH={C:[48,64,67,72],Am:[45,60,64,69],F:[41,60,65,69],G:[43,59,62,67],Em:[40,59,64,67],Dm:[50,62,65,69],E:[40,59,64,68],D:[50,62,66,69]};
+const hz=m=>440*2**((m-69)/12);
+function voice(c,out,f,t,d,g,type='sine',att=.008){const o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+att);a.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(a).connect(out);o.start(t);o.stop(t+d+.05)}
+const box=(c,o,m,t,d,g)=>{const f=hz(m);voice(c,o,f,t,Math.max(.9,d*1.4),g);voice(c,o,f*2,t,.5,g*.28);voice(c,o,f*4.01,t,.18,g*.16)};
+function bar(c,o,k,i,t){ // เล่นหนึ่งห้อง แล้วคืนความยาวเป็นวินาที
+ const q=SONGS[k],b=60/q.bpm,[r,...h]=CH[q.ch[i]];
+ voice(c,o,hz(r),t,b*q.beats*.9,.16,'triangle',.02);
+ if(k=='cozy')[1,2].forEach(n=>h.forEach(x=>voice(c,o,hz(x),t+n*b,.45,.035,'triangle')));
+ else if(k=='dream')rep8(8,n=>voice(c,o,hz(h[[0,1,2,1][n%4]]+(n==4?12:0)),t+n*b/2,1.1,.045));
+ else{[.5,1.5,2.5,3.5].forEach(n=>h.forEach(x=>voice(c,o,hz(x),t+n*b,.22,.035,'triangle')));voice(c,o,hz(r+7),t+2*b,b*1.2,.12,'triangle',.02);rep8(8,n=>voice(c,o,n%2?6800:5200,t+n*b/2,.035,.012,'square',.002))}
+ const m=q.m[i];let p=0;for(let n=0;n<m.length;n+=2){if(m[n])box(c,o,m[n],t+p*b,m[n+1]*b,.15);p+=m[n+1]}
+ return b*q.beats;
+}
+function rep8(n,f){for(let i=0;i<n;i++)f(i)}
+function bus(c,vol){const g=c.createGain(),d=c.createDelay(1),f=c.createGain(),w=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;g.gain.value=vol;d.delayTime.value=.27;f.gain.value=.28;w.gain.value=.22;g.connect(lp).connect(c.destination);g.connect(d);d.connect(f).connect(d);d.connect(w).connect(c.destination);return g}
+let mus=null;
+const songFor=()=>({fairy:'dream',magic:'dream',gala:'dream',concert:'pop',gym:'pop',street:'pop',beach:'pop'})[job().boss?'concert':job().t]||'cozy';
+function stopMusic(){if(!mus)return;clearInterval(mus.id);const g=mus.g,c=mus.c;try{g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.12);setTimeout(()=>g.disconnect(),1500)}catch(e){}mus=null}
+function startMusic(){
+ if(!sv.mus||view=='start'){stopMusic();return}
+ const k=songFor();if(mus?.k==k)return;stopMusic();
+ try{ac=ac||new AudioContext();if(ac.state!='running')ac.resume().catch(()=>{});
+  const m=mus={k,c:ac,g:bus(ac,1.25),i:0,t:ac.currentTime+.15};
+  const tick=()=>{if(m.c.state!='running')return;if(m.t<m.c.currentTime)m.t=m.c.currentTime+.05;while(m.t<m.c.currentTime+1.2){m.t+=bar(m.c,m.g,m.k,m.i,m.t);m.i=(m.i+1)%16}};
+  m.id=setInterval(tick,200);tick()}catch(e){mus=null}
+}
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})});
+addEventListener('pointerdown',()=>{if(ac&&ac.state!='running'&&!document.hidden)ac.resume().catch(()=>{});if(sv.mus&&!mus&&view!='start')startMusic()});
+const CAPS=['วันนี้ดูดีเป็นพิเศษ ขอลงรูปหน่อย','ตายแล้ว... สวยตายแล้ว','ไม่ได้นอนมาร้อยปี แต่หน้าใสมาก','ใครเห็นแขนซ้ายบ้าง เมื่อกี้ยังอยู่เลย','กดไลก์ให้ด้วย ไม่งั้นคืนนี้ไปหาถึงบ้าน'];
+const capsOf=j=>[j.c,...CAPS];
+const TALL={witch:-40,moontiara:14,tiara:14,straw:20,beret:14};
+const dolled=()=>{const top=Math.min(TALL[s.head]??44,/topbun|twotone|crown|curl|buns/.test(s.hair)?6:44);$('doll').setAttribute('viewBox',`${innerWidth<820?-34:-8} ${top} 360 ${452-top}`);$('doll').innerHTML=`<g filter="url(#wob)">${bgi(s.bg)}${doll({...s,pose:{spa:'',post:'peace'}[tab]??'brush',tool:tab=='spa'?tool:''})}</g>`};
+// ---------- แมวครู: ดูว่ายังขาดอะไร แล้วบอกขั้นต่อไป ----------
+const themeFits=k=>(k=='fit'?AFIT():AACC()).filter(a=>has([a],a[0],job().t)&&!isLk(k=='fit'?'fit':a[3],a[0]));
+function guide(){
+ const j=job(),w=wl(j).filter(w=>s[w[0]]!=w[1]),W2=k=>({hc:'hair',lip:'face',sha:'face',blu:'face'})[k];
+ if(s.bl.length){const n=s.bl.filter(q=>NEED[q.k]==tool).length,T=TOOLS.find(q=>q[0]==(n?tool:NEED[s.bl[0].k]));if(!n)return {t:'spa',m:two(`ชิ้นนี้ใช้หมดแล้ว เปลี่ยนไปหยิบ${T[1]}นะ`,`Nothing left for that one. Switch to the ${tr(T[1]).toLowerCase()}`)};return {t:'spa',m:two(`ถือ${T[1]}อยู่ ถูตรงที่มีวงกะพริบได้เลย เหลืออีก ${n} จุด`,`You are holding the ${tr(T[1]).toLowerCase()}. Rub the glowing circles, ${n} to go`)}}
+ const f=w.find(q=>W2(q[0])=='face');if(f)return {t:'face',m:two(`ลูกค้า${f[2]} เลือกสีในแท็บแต่งหน้านะ`,`The client asked for ${tr(f[2]).toLowerCase()}. Find it in Makeup`)};
+ const miss=[!s.lip&&two('ปาก','lips'),!s.sha&&two('ตา','eyes'),!s.blu&&two('แก้ม','cheeks')].filter(Boolean);if(miss.length)return {t:'face',m:two('แต่งหน้าต่อ ยังขาด: ','Makeup time. Still missing: ')+miss.join(', ')};
+ if(s.hair=='mess')return {t:'hair',m:two('ผมยังยุ่งอยู่ เลือกทรงที่ชอบเลย','That hair is a mess. Pick any style you like')};
+ const h=w.find(q=>W2(q[0])=='hair');if(h)return {t:'hair',m:two(`ลูกค้า${h[2]} กดปุ่มสีผมด้านล่าง`,`The client asked for ${tr(h[2]).toLowerCase()}. Tap Hair colour below`)};
+ if(!has(AFIT(),s.fit,j.t))return {t:'fit',m:two('หาชุดเข้าธีม ลอง','Find an outfit that fits. Try: ')+tr(themeFits('fit')[0][1])};
+ if(!SK.some(k=>has(AACC(),s[k],j.t)))return {t:'acc',m:two('เติมของแต่งเข้าธีมสักชิ้น ลอง','Add one matching extra. Try: ')+tr(themeFits('acc')[0][1])};
+ if(s.bg!=(j.bg||j.t))return {t:'post',m:two('ได้เวลาถ่ายรูป! ใช้ฉาก','Photo time! Use this background: ')+tr(BG.find(b=>b[0]==(j.bg||j.t))[1])};
+ if(s.cap<0)return {t:'post',m:two('เลือกแคปชั่นเด็ดๆ แล้วโพสต์เลย','Pick a fun caption, then post it')};
+ return {t:'post',m:two('เป๊ะเวอร์! กดโพสต์ได้เลย เมี้ยว','Purrfect! Hit Post it'),go:1};
+}
+let tt,held=0;
+const speak=()=>{if(!held){const q=guide();$('bub').textContent=q.m;$('bub').className='';}};
+const toast=m=>{held=1;$('bub').textContent=tr(m);$('bub').className='warn';clearTimeout(tt);tt=setTimeout(()=>{held=0;speak()},2200)};
+const TICK=ok=>`<svg viewBox="0 0 20 20" aria-hidden="true"><g class="ink"><circle cx="10" cy="10" r="8" fill="${ok?'#a9cf95':'#fffaf0'}" stroke-width="2.2"/>${ok?L('M6 10l3 3 5-6',2.6):''}</g></svg>`;
+function needs(){const j=job();return [[!s.bl.length,two('หน้าสะอาด','Clean face')],[s.lip&&s.sha&&s.blu,two('แต่งหน้าครบ','Full makeup')],[s.hair!='mess',two('ทำผม','New hair')],...wl(j).map(w=>[s[w[0]]==w[1],tr(w[2])]),[has(AFIT(),s.fit,j.t),two('ชุดเข้าธีม','Outfit on theme')],[SK.some(k=>has(AACC(),s[k],j.t)),two('ของแต่งเข้าธีม','Matching extra')],[s.bg==(j.bg||j.t),two('ฉากหลัง','Background')]]}
+function paint(){
+ dolled();$('order').innerHTML=`<b>${stage(sv.cur)}</b>`+needs().map(([ok,n])=>`<span class="${ok?'ok':''}">${TICK(ok)}${n}</span>`).join('');
+ $('stage').classList.toggle('wash',tab=='spa'&&!!s.bl.length);if(tab!='spa'||!s.bl.length)$('cur').className='';speak();
+}
+const btn=(k,v,name,vb,art,no)=>`<button class="it${no?' lk'+(no=='ถัดไป'?' soon':''):''}" data-k="${k}" data-v="${v}" aria-pressed="${s[k]==v}" ${no?`data-lk="1" aria-label="${tr(name)} (${tr(no)})"`:''}><svg viewBox="${vb}" preserveAspectRatio="xMidYMid ${k=='bg'?'slice':'meet'}" aria-hidden="true"><g class="ink">${art}</g></svg>${tr(no||name)}</button>`;
+const fitArt=v=>[WEAR[v].big?'-40 290 440 440':WEAR[v].b?'0 230 360 360':'20 284 320 320',(WEAR[v].b||'')+limbs({fit:v,pose:'down'},'',1)+WEAR[v].d],accArt=([v,,,k,,b])=>[pad(b),(k=='hold'?HOLD[v]:ACCS[v]).replaceAll('@A','#b5d9b4')];
+const AFIT=()=>FIT,AACC=()=>ACC;
+const sw=(k,o,n,none)=>(none?btn(k,'','ไม่ทา','0 0 100 100',MK.none()):'')+srt(k,Object.entries(o)).map(([v,c])=>btn(k,v,n[v],'-6 -4 112 112',MK[k](Array.isArray(c)?c[0]:c),lk(k,v))).join('');
+const pad=b=>{const [x,y,w,h]=b.split(' ').map(Number),m=Math.max(w,h)*1.16;return [x+w/2-m/2,y+h/2-m/2,m,m].join(' ')};
+const FACE='<path d="M112 170C106 98 254 98 248 170C250 216 232 240 206 254Q180 268 154 254C128 240 110 216 112 170Z" fill="#fff6e2"/>';
+const cnt=(k,A,f)=>{const n=A.filter(a=>Q.indexOf((f?f(a):k)+':'+a[0])<sv.un).length;return two(`ปลดล็อกแล้ว ${n}/${A.length}`,`${n} of ${A.length} unlocked`)};
+function tray(){
+ const G0=guide();
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-t="${k}" class="${G0.t==k&&tab!=k?'hint':''}" aria-selected="${tab==k}"><svg viewBox="0 0 33 33" aria-hidden="true"><g class="ink">${TABI[k]}</g></svg>${tr(n)}</button>`).join('');
+ const TR={
+  spa:[['',()=>TOOLS.map(([k,n,d])=>`<button class="it tl" data-tool="${k}" aria-pressed="${tool==k}"><svg viewBox="-20 0 400 360" aria-hidden="true"><g class="ink">${TI[k]}</g></svg><b>${tr(n)}</b><br>${tr(d)}</button>`).join(''),two('แตะเลือก แล้วถูบนหน้า','Pick one, rub the face')]],
+  face:[['ปาก',()=>sw('lip',LIP,LIPN,1)],['ตา',()=>sw('sha',SHA,SHAN,1)],['แก้ม',()=>sw('blu',BLU,BLUN,1)],['ผิว',()=>sw('skin',SKIN,SKN)]],
+  hair:[['ทรงผม',()=>srt('hair',HAIR).map(([v,n])=>btn('hair',v,n,'20 30 320 320',hB(v,HC[s.hc])+FACE+hF(v,HC[s.hc]),lk('hair',v))).join('')],['สีผม',()=>sw('hc',HC,HCN)]],
+  fit:[['',()=>srt('fit',FIT).map(([v,n])=>btn('fit',v,n,...fitArt(v),lk('fit',v))).join(''),cnt('fit',FIT)]],
+  acc:[['',()=>[...ACC].sort((a,b)=>Math.max(-1,waitN(a[3],a[0]))-Math.max(-1,waitN(b[3],b[0]))).map(a=>btn(a[3],a[0],a[1],...accArt(a),lk(a[3],a[0]))).join(''),cnt('',ACC,a=>a[3])]],
+  post:[['ฉากหลัง',()=>BG.map(([v,n])=>btn('bg',v,n,'-60 0 460 460',BGS[v])).join('')],['แคปชั่น',()=>capsOf(job()).map((c,i)=>`<button class="cap" data-c="${i}" aria-pressed="${s.cap==i}">${tr(c)}</button>`).join('')]]}[tab],n=Math.min(subs[tab]||0,TR.length-1);
+ $('chips').innerHTML=TR.length>1?TR.map((q,i)=>`<button data-s="${i}" aria-pressed="${i==n}">${tr(q[0])}</button>`).join(''):`<p>${TR[0][2]}</p>`;
+ $('tray').innerHTML=TR[n][1]();
+ $('next').textContent=tr(tab=='post'?'โพสต์เลย':'ถัดไป');$('next').classList.toggle('hint',tab=='post'?!!G0.go:G0.t!=tab);$('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.45;
+}
+const aim=()=>{ // เปิดหมวดย่อยที่ต้องทำต่อให้เลย
+ const j=job(),w=wl(j).find(w=>s[w[0]]!=w[1]&&['lip','sha','blu'].includes(w[0]));if(tab=='face')subs.face=w?['lip','sha','blu'].indexOf(w[0]):!s.lip?0:!s.sha?1:!s.blu?2:subs.face||0;
+ if(tab=='hair')subs.hair=s.hair=='mess'?0:wl(j).some(w=>w[0]=='hc'&&s.hc!=w[1])?1:subs.hair||0;if(tab=='post')subs.post=s.bg==(j.bg||j.t)?1:0};
+const go=t=>{tab=t;aim();$('chips').scrollLeft=0;$('tray').scrollLeft=0;$('tray').scrollTop=0;held=0;paint();tray()};
+$('chips').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const x=$('chips').scrollLeft;subs[tab]=+b.dataset.s;$('tray').scrollLeft=0;$('tray').scrollTop=0;tray();$('chips').scrollLeft=x;beep(460)}};
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':fmt(n);
+const wt=j=>wl(j).map(w=>tr(w[2])).join(two(' ',', ')),stage=i=>two((JOB[i].boss?'บอสด่าน ':'ด่าน ')+(i+1),(JOB[i].boss?'Boss stage ':'Stage ')+(i+1))+'/'+JOB.length;
+function hud(){
+ document.documentElement.lang=sv.lang;$('logo').innerHTML=LOGO();$('fol').textContent=kfmt(sv.fol)+' '+tr('ฟอล');
+ $('snd').innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g class="ink">'+S('M4 12H10L18 5V27L10 20H4Z','#f6d489')+L(sv.snd?'M22 11Q26 16 22 21M25 7Q32 16 25 25':'M22 12L30 20M30 12L22 20',2.6)+'</g></svg>';
+ $('snd').setAttribute('aria-pressed',sv.snd);$('snd').setAttribute('aria-label',two('เสียงเอฟเฟกต์','Sound effects'));
+ $('mus').innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g class="ink">'+L('M12 24V7L26 4V21',3)+C(8.5,24,4,'#eea6ae','stroke-width="2.4"')+C(22.5,21,4,'#eea6ae','stroke-width="2.4"')+(sv.mus?'':L('M4 5L28 28',3.4,'#c63c40'))+'</g></svg>';$('mus').setAttribute('aria-pressed',sv.mus);$('mus').setAttribute('aria-label',two('เพลงประกอบ','Music'));
+ $('lang').textContent=two('EN','ไทย');$('lang').setAttribute('aria-label',two('Switch to English','เปลี่ยนเป็นภาษาไทย'));
+ $('undo').innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g class="ink">'+L('M10 6L4 13L11 19M5 13H19C29 13 29 27 18 27H11',3.4)+'</g></svg>';$('undo').setAttribute('aria-label',tr('ย้อนกลับ'));$('cat').setAttribute('aria-label',two('ดูโจทย์ของลูกค้า','See the client brief'));$('mapb').textContent=tr('แผนที่');
+}
+const all=()=>{hud();paint();tray()};
+const push=()=>{hist.push(clone(s));if(hist.length>40)hist.shift()};
+// ---------- ใบงานจากแมว ----------
+function sheet(){
+ const j=job();$('sheet').hidden=false;
+ $('sheet').innerHTML=`<div class="card" role="dialog" aria-modal="true">${CATSVG}<h2>${stage(sv.cur)}: ${tr(j.title)}</h2><p class="q">${tr(j.n)}: “${tr(j.d)}”</p><ul>${wl(j).map(w=>`<li><b>${two('ลูกค้า','Client wish: ')}${tr(w[2])}</b></li>`).join('')}<li>${two('ฉากหลัง: ','Background: ')}${tr(BG.find(b=>b[0]==(j.bg||j.t))[1])}</li><li>${two(`ผ่านที่ ${j.boss?80:50} คะแนน`,`${j.boss?80:50} points to pass`)}</li></ul>${sv.max?'':`<p style="margin-bottom:12px">${two('เมี้ยว~ ฉันคือครูแมว จะคอยบอกทีละขั้นอยู่ด้านบน แท็บที่กะพริบคือที่ที่ต้องไปต่อ','Meow~ I am your cat coach. Follow my tips at the top, and go to the tab that glows')}</p>`}<button class="go" id="ok">${two('ลุยเลย','Let’s go')}</button></div>`;
+ $('ok').onclick=()=>{$('sheet').hidden=true;beep(620);s.met=1;paint()};
+ $('ok').focus({preventScroll:true});
+}
+// ---------- ควบคุม ----------
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){go(b.dataset.t);beep(420)}};
+$('tray').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.lk){const n=waitN(d.k,d.v);toast(n<3?'ชิ้นนี้ใกล้ปลดล็อกแล้ว ผ่านด่านนี้ให้ได้':'ยังล็อกอยู่ ผ่านด่านไปเรื่อยๆ เพื่อปลดล็อก');beep(180,.12,'square');return}
+ held=0;
+ if(d.tool)tool=d.tool;
+ else if(d.c)s.cap=+d.c;
+ else{push();s[d.k]=s[d.k]==d.v&&SK.includes(d.k)?'':d.v}
+ const x=$('tray').scrollLeft,y=$('tray').scrollTop;paint();tray();$('tray').scrollLeft=x;$('tray').scrollTop=y;
+ const q=Object.entries(d).map(([k,v])=>`[data-${k}="${v}"]`).join('');$('tray').querySelector(q)?.focus({preventScroll:true});beep(560);
+};
+$('undo').onclick=()=>{if(hist.length){const bl=s.bl,c=s.cap;s={...hist.pop(),bl,cap:c};paint();tray();beep(300)}};
+$('next').onclick=()=>{const i=TABS.findIndex(t=>t[0]==tab);if(i<TABS.length-1){go(TABS[i+1][0]);beep(480)}else if(s.cap<0){subs.post=1;tray();toast('เลือกแคปชั่นก่อนโพสต์')}else finish()};
+const setLang=()=>{sv.lang=sv.lang=='en'?'th':'en';held=0;save();all();if(!$('sheet').hidden)sheet();beep(520)};
+$('lang').onclick=setLang;
+$('mus').onclick=()=>{sv.mus=!sv.mus;save();hud();if(sv.mus){startMusic();toast(two('เพลง: '+SONGS[songFor()].n[0],'Now playing: '+SONGS[songFor()].n[1]))}else{stopMusic();toast(two('ปิดเพลงแล้ว','Music off'))}};
+$('mapb').onclick=()=>map(play);
+$('snd').onclick=()=>{sv.snd=!sv.snd;save();hud();beep(600)};
+$('order').onclick=sheet;
+$('cat').onclick=()=>{$('cat').classList.remove('hop');void $('cat').offsetWidth;$('cat').classList.add('hop');beep(900,.16,'triangle');sheet()};
+$('bub').onclick=()=>{const q=guide();go(q.t);beep(700)};
+let rub=false,warn=0,pops=0;
+const cur=e=>{ // เครื่องมือวิ่งตามนิ้วหรือเมาส์
+ const c=$('cur');if(tab!='spa'||!s.bl.length){c.className='';return}
+ if(c.dataset.t!=tool){c.dataset.t=tool;c.innerHTML=`<svg viewBox="-20 0 400 360"><g class="ink">${TI[tool]}</g></svg>`}
+ const r=$('stage').getBoundingClientRect(),up=e.pointerType=='touch'?62:tool=='tweeze'?70:38;
+ c.style.transform=`translate(${e.clientX-r.left-38}px,${e.clientY-r.top-up}px)`;c.className='on'+(rub?' rub':'')};
+const bubble=e=>{if(pops>9||tool=='tweeze')return;pops++;const r=$('stage').getBoundingClientRect(),d=document.createElement('i');d.className='pop';d.style.cssText=`left:${e.clientX-r.left-7}px;top:${e.clientY-r.top-7}px;--dx:${Math.round(Math.random()*60-30)}px`;$('stage').append(d);setTimeout(()=>{d.remove();pops--},700)};
+function clean(e,tap){
+ if(tab!='spa'||!s.bl.length)return;
+ const m=$('doll').getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
+ const near=s.bl.map(q=>[Math.hypot(q.x-p.x,q.y-p.y)-(NEED[q.k]==tool?8:0),q]).filter(q=>q[0]<34).sort((a,b)=>a[0]-b[0])[0];
+ if(!near)return;const q=near[1];
+ if(NEED[q.k]!=tool){if(Date.now()-warn>900){warn=Date.now();toast(two('อันนี้ต้องใช้','This one needs: ')+tr(TOOLS.find(t=>t[0]==NEED[q.k])[1]));if(tap)beep(160,.12,'square')}return}
+ q.hp-=tool=='tweeze'?(tap?1:0):(tap?.25:.07);if(tap||Math.random()<.4)bubble(e);
+ if(q.hp<=0){
+  s.bl=s.bl.filter(o=>o!=q);beep(700,.12);held=0;
+  if(!s.bl.length){rub=false;[700,900,1200].forEach((f,i)=>beep(f,.15,'sine',i*.1))}
+  else if(!s.bl.some(o=>NEED[o.k]==tool)){tool=NEED[s.bl[0].k];beep(980,.12,'triangle')} // หมดแล้วหยิบชิ้นถัดไปให้
+  paint();tray();cur(e)}
+ else{const g=$('doll').querySelector(`[data-b="${q.i}"]>g`);if(g)g.setAttribute('opacity',.35+.65*q.hp)}
+}
+$('stage').onpointerdown=e=>{if(e.target.closest('button'))return;rub=true;cur(e);clean(e,true)};
+$('stage').onpointermove=e=>{if(e.pointerType!='touch'||rub)cur(e);if(rub)clean(e)};
+$('stage').onpointerleave=()=>{$('cur').className=''};
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{rub=false;const c=$('cur');c.classList.remove('rub');if(e.pointerType=='touch')c.className=''});
+// ---------- ให้คะแนน ----------
+const has=(A,v,t)=>(A.find(x=>x[0]==v)?.[2]||'').split(' ').includes(t);
+function rate(){
+ const j=job();
+ return [['ความสะอาด',20*(1-s.bl.length/10),20],['แต่งหน้า',(s.lip?7:0)+(s.sha?7:0)+(s.blu?6:0),20],['ทำผม',s.hair=='mess'?0:10,10],['ชุดตรงโจทย์',s.fit=='torn'?0:has(FIT,s.fit,j.t)?20:6,20],['เครื่องประดับ',SK.some(k=>has(ACC,s[k],j.t))?10:SK.some(k=>s[k])?4:0,10],['คำขอลูกค้า',10*wl(j).filter(w=>s[w[0]]==w[1]).length/wl(j).length,10],['ฉากหลัง',s.bg==(j.bg||j.t)?5:0,5],['แคปชั่น',[5,3,3,4,4,3][s.cap]||0,5]];
+}
+function finish(){
+ const j=job(),r=rate(),n=sv.cur;
+ const sc=Math.round(r.reduce((a,b)=>a+b[1],0)),ok=sc>=(j.boss?80:50),stars=!ok?0:sc>=95?3:sc>=75?2:1,gain=Math.round(sc*sc*12*(1+n*.25)*(ok?1:.3)+Math.random()*900),old=sv.fol;
+ const good=[],bad=[];
+ [[0,'ผิวใสมาก ใช้ครีมอะไรคะ','มีอะไรดุ๊กดิ๊กอยู่บนหน้าอ่ะ'],[3,'ชุดนี้คือตรงคอนเซปต์สุดๆ','ชุดนี้ใส่ไปงานไหนนะ'],[5,'ลูกค้าบอกว่าปลื้มมาก','WISH'],[6,'โลเคชั่นปัง อยากไปตาม','ฉากหลังดูไม่เข้ากับงานเลย'],[1,'เมคอัพเป๊ะ ทำคลิปสอนหน่อย','ลืมแต่งหน้าบางส่วนหรือเปล่า']].forEach(([i,g,x])=>r[i][1]>=r[i][2]-.01?good.push(g):bad.push(x));
+ const us=['sleepy.pumpkin','ghost.bestie','mhoo.krob','bone.appetit'],com=[...bad.slice(0,2),...good].slice(0,4).map((c,i)=>[us[i],c]);
+ const give=!ok?0:(sc>=95?2:1)+(j.boss?1:0),won=Q.slice(sv.un,sv.un+give);sv.un+=won.length;
+ last={s:{...clone(s),pose:'peace'},before,r,sc,ok,stars,gain,com,won,job:n,old,likes:Math.round(gain*(.5+sc/140))};
+ sv.fol+=gain;if(ok){sv.stars[n]=Math.max(sv.stars[n]||0,stars);sv.max=Math.max(sv.max,n+1);if(n<JOB.length-1)sv.cur=n+1}
+ save();view='result';(ok?[500,650,800,1050]:[420,360,300]).forEach((f,i)=>beep(f,.14,'triangle',i*.12));result(true);
+}
+const STAR=(on,z=30)=>`<svg viewBox="-24 -24 48 48" width="${z}" height="${z}" aria-hidden="true"><g class="ink"><path d="M0-20l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="${on?'#f6cf6a':'#d9c3a0'}" stroke-width="4"/></g></svg>`,stars3=(n,z)=>`<span class="st3" role="img" aria-label="${n}/3">${[1,2,3].map(i=>STAR(n>=i,z)).join('')}</span>`;
+function prize(x){const [k,v]=x.split(':'),b=(n,vb,a)=>btn('x',v,n,vb,a);
+ if(k=='fit')return b(AFIT().find(f=>f[0]==v)[1],...fitArt(v));
+ if(k=='hair')return b(HAIR.find(h=>h[0]==v)[1],'20 30 320 320',hB(v,HC.brown)+FACE+hF(v,HC.brown));
+ const m={lip:[LIP,LIPN],sha:[SHA,SHAN],blu:[BLU,BLUN]}[k];if(m)return b(m[1][v],'-6 -4 112 112',MK[k](m[0][v]));
+ if(k=='nail')return b(NAIL[v][1],'-6 -4 112 112',MK.nail(NAIL[v][0]));
+ const o={lash:LASH,brow:BROW,fin:FIN}[k];if(o)return b(o.find(q=>q[0]==v)[1],'-6 -4 112 112',MK[k](v));
+ const a=AACC().find(q=>q[0]==v);return b(a[1],...accArt(a))}
+function result(anim){
+ const o=last,j=JOB[o.job],un=o.won.map(prize),end=o.ok&&o.job==JOB.length-1;
+ const title=j.boss?(o.ok?'ปราบบอสสำเร็จ!':'บอสยังไม่ยอมรับ!'):!o.ok?'ยังไม่ผ่าน ลองใหม่ได้เลย':o.sc>=90?'ไวรัลทั้งสุสาน!':o.sc>=70?'ขึ้นหน้าฟีดแล้ว':'พอมีคนเหลียวมอง';
+ const cap=capsOf(j)[o.s.cap];
+ $('over').hidden=false;$('app').inert=true;
+ $('over').innerHTML=`<div class="res"><article class="post"><div class="who">${pic(o.s,'85 70 190 190')}<div><b>${j.h}</b><small>${tr(BG.find(b=>b[0]==o.s.bg)?.[1]||'ห้องแต่งตัว')}</small></div></div>
+ <div class="ba" id="ba" style="--x:0%">${pic(o.s,'-10 24 380 456')}${pic(o.before,'-10 24 380 456','bf')}</div>
+ <label class="sl">${tr('หลัง')}<input type="range" id="cmp" min="0" max="100" value="0" aria-label="${two('เลื่อนดูรูปก่อนแปลงโฉม','Slide to see the before photo')}">${tr('ก่อน')}</label>
+ <div class="txt"><div class="num"><span id="lk">${fmt(o.likes)}</span> ${tr('ถูกใจ')}</div><p><b>${j.h}</b> ${tr(cap)}</p><ul class="com">${o.com.map(c=>`<li><b>${c[0]}</b> ${c[1]=='WISH'?two('ลูกค้าทักมาว่า: '+wt(j)+'ไปนะคะ','Client here: we asked for '+wt(j).toLowerCase()):tr(c[1])}</li>`).join('')}</ul></div></article>
+ <section class="side"><p class="num">${stage(o.job)}</p><h2>${tr(title)}</h2>${stars3(o.stars,52)}<p class="gain">${two(`${o.sc} คะแนน (ผ่านที่ ${j.boss?80:50}) ผู้ติดตามเพิ่ม ${fmt(o.gain)} คน รวม ${fmt(sv.fol)}`,`${o.sc} points (${j.boss?80:50} to pass). ${fmt(o.gain)} new followers, ${fmt(sv.fol)} in total`)}</p>
+ ${o.r.map(b=>`<div class="bar"><span>${tr(b[0])}</span><i style="--w:${b[1]/b[2]*100}%"></i><span>${Math.round(b[1])}/${b[2]}</span></div>`).join('')}
+ ${o.old<1e6&&sv.fol>=1e6?`<p class="new">${tr('ครบหนึ่งล้านผู้ติดตาม! เอเจนซี่ของคุณดังที่สุดในสุสานแล้ว เล่นต่อได้เรื่อยๆ')}</p>`:''}${un.length?`<div class="new"><b>${tr('ปลดล็อกใหม่!')}</b><div class="grid">${un.join('').replaceAll('<button','<div').replaceAll('</button>','</div>').replaceAll(/ data-k="x" data-v="\w+" aria-pressed="\w+"/g,'')}</div></div>`:''}
+ <button class="go" id="nx">${tr(end?'ดูฉากจบ':o.ok?'ด่านต่อไป':'ลองใหม่อีกครั้ง')}</button><div class="duo">${o.ok&&o.stars<3?`<button class="lg" id="again">${tr('เล่นซ้ำเก็บดาว')}</button>`:''}<button class="lg" id="rmap">${tr('แผนที่ด่าน')}</button></div></section></div>`;
+ $('over').scrollTop=0;
+ $('cmp').oninput=e=>$('ba').style.setProperty('--x',e.target.value+'%');
+ $('nx').onclick=()=>{if(end)ending();else{fresh();play()}};
+ if($('again'))$('again').onclick=()=>{sv.cur=o.job;save();fresh();play()};
+ $('rmap').onclick=()=>map(()=>result());
+ if(anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now(),el=$('lk'),f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=fmt(o.likes*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+}
+const total=()=>JOB.reduce((a,_,i)=>a+(sv.stars[i]||0),0);
+function map(back){
+ $('over').hidden=false;$('app').inert=true;
+ $('over').innerHTML=`<div class="mapw"><div class="maph"><h2>${tr('แผนที่ด่าน')}</h2><span class="num">${STAR(1,24)} ${total()}/${JOB.length*3}</span><button class="lg" id="mx">${tr('ปิด')}</button></div><p>${tr('แตะด่านที่ผ่านแล้วเพื่อเล่นซ้ำเก็บดาว')}</p><div class="mapg">${JOB.map((j,i)=>{const lk=i>sv.max;return `<button data-n="${i}" class="nd${j.boss?' bs':''}${lk?' lkd':''}${i==sv.cur?' now':''}" aria-label="${stage(i)}: ${tr(j.title)}${lk?' ('+tr('ล็อกอยู่')+')':''}"><svg viewBox="0 60 360 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="ink">${BGS[j.bg||j.t]}</g></svg><b>${i+1}</b>${j.boss?'<em>BOSS</em>':''}<span class="nt">${lk?tr('ล็อกอยู่'):tr(j.title)}</span>${stars3(sv.stars[i]||0,18)}</button>`}).join('')}</div></div>`;
+ $('over').scrollTop=0;document.querySelector('.now')?.scrollIntoView({block:'center'});
+ $('mx').onclick=back;
+ document.querySelector('.mapg').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(n>sv.max){beep(180,.12,'square');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');return}if(n!=sv.cur||view!='play'){sv.cur=n;save();fresh()}beep(600);play()};
+}
+function ending(){
+ view='end';$('over').hidden=false;$('app').inert=true;const e={...last.s,bg:'newyear',bl:[],pose:'peace'};
+ $('over').innerHTML=`<div class="start"><div class="sign plank"><h2 class="logo">${two('จบบริบูรณ์','The End')}</h2></div>${pic(e,'-20 24 400 400')}<p style="max-width:40ch">${two(`จากซอมบี้เปื้อนโคลนในหลุม สู่เอเจนซี่อันดับหนึ่งแห่งโลกหลังความตาย ลูกค้าทั้ง ${JOB.length} รายส่งดอกไม้มาให้เต็มสุสาน ส่วนแมวยังคงนอนทับพวงมาลาเหมือนเดิม`,`From mud-covered zombies to the top agency in the afterlife. All ${JOB.length} clients filled the graveyard with flowers, and the cat is asleep on the best wreath.`)}</p><p class="num" style="font-size:22px">${STAR(1,28)} ${total()}/${JOB.length*3} &nbsp; ${fmt(sv.fol)} ${tr('ฟอล')}</p><button class="go" id="em" style="font-size:20px;min-height:56px;padding:0 36px">${tr('เล่นซ้ำเก็บดาว')}</button></div>`;
+ $('over').scrollTop=0;[523,659,784,1047,784,1047,1319].forEach((f,i)=>beep(f,.2,'triangle',i*.14));$('em').onclick=()=>map(ending);
+}
+function play(){view='play';$('sheet').hidden=true;$('over').hidden=true;$('over').innerHTML='';$('app').inert=false;held=0;all();startMusic();if(!s.met)sheet()}
+function start(){
+ view='start';$('app').inert=true;const st=sv.sex=='m'?{sex:'m',skin:'mint',hc:'blonde',hair:'twoblock',fit:'prince',lens:'aqua',head:'laurel',ear:'elf',bg:'fairy',pose:'peace',bl:[]}:{skin:'mint',hc:'pink',hair:'wave',fit:'butter',sha:'aurora',lip:'pink',blu:'pink',lash:'mascara',head:'fcrown',bg:'fairy',pose:'peace',bl:[]},go=sv.max||sv.fol;
+ $('over').innerHTML=`<div class="start"><div class="sign plank"><h2 class="logo">${LOGO()}</h2></div>${pic(st,'-20 24 400 400')}<p>${two(`ขุดซอมบี้ขึ้นจากหลุม จับแปลงโฉมให้ตรงโจทย์ลูกค้า ผ่านให้ครบ ${JOB.length} ด่าน แล้วคว้ารางวัลแห่งโลกหลังความตาย`,`Dig up a zombie, style it to match the client brief, clear all ${JOB.length} stages and win the Afterlife Awards.`)}</p><button class="go" id="st" style="font-size:20px;min-height:56px;padding:0 36px">${go?`${tr('เล่นต่อ')} ${stage(sv.cur)}`:tr('เริ่มแปลงโฉม')}</button><div class="duo"><button id="sm" class="lg">${tr('แผนที่ด่าน')}</button><button id="l2" class="lg">${two('English','ภาษาไทย')}</button></div>${go?'<button id="rs">'+tr('เริ่มใหม่ตั้งแต่ศูนย์')+'</button>':''}</div>`;
+ $('l2').onclick=()=>{setLang();start()};$('sm').onclick=()=>map(start);
+ $('st').onclick=()=>{beep(600);play()};
+ if($('rs'))$('rs').onclick=()=>{Object.assign(sv,NEW());save();fresh();play()};
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({subs,s,before,tab,tool,view,last,sv}));
+const boot=d=>{fresh();if(d?.s){const f=s;({s,before,tab,tool,view,last}=d);subs=d.subs||{};s={...f,...s};for(const k of SK)if(s[k]&&!ACCS[s[k]]&&!HOLD[s[k]])s[k]='';if(!WEAR[s.fit])s.fit='torn';if(!TABS.some(q=>q[0]==tab))tab='spa';if(typeof d.sv?.un=='number')Object.assign(sv,d.sv);if(last&&!Array.isArray(last.won)){last=null;view='start'}}all();view=='play'?play():view=='result'&&last?result():start()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+<style>
+/* โหมดแอป: เว้นขอบจอมือถือ กันลากหน้าและกันเลือกข้อความ */
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.top{padding-top:calc(4px + env(safe-area-inset-top,0px))}
+.tabs{padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+.over{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+</style>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
